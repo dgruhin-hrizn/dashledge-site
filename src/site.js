@@ -106,6 +106,10 @@ export function go(id) {
   markCurrent();
   markNote();
 }
+// Fade the chip row's right end while more pages sit past it.
+const moreChips = () => chips.classList.toggle('overflowing', chips.scrollLeft + chips.clientWidth < chips.scrollWidth - 4);
+chips.addEventListener('scroll', moreChips, {passive: true});
+new ResizeObserver(moreChips).observe(chips);
 // The dashboard changes pages itself on a swipe: follow it.
 addEventListener('storage', e => { if (e.key === 'edge.current') markCurrent(); });
 setInterval(markCurrent, 1200);
@@ -246,14 +250,17 @@ function markNote() {
     status.textContent = `${list(follow.map(widgetName))} ${follow.length > 1 ? 'follow' : 'follows'} your colors`;
     note.textContent = `${list(own.map(widgetName))} ${own.length > 1 ? 'keep' : 'keeps'} ${own.length > 1 ? 'their' : 'its'} own palette, the way ${own.length > 1 ? 'they do' : 'it does'} in the app.`;
   } else {
-    status.textContent = `${list(own.map(widgetName)) || pageName(id)} ${own.length > 1 ? 'keep' : 'keeps'} ${own.length > 1 ? 'their' : 'its'} own colors`;
-    note.replaceChildren('Nothing on this page follows them, just as in the app. Try ');
+    // Lead with where the colors do show, not with what this page won't do.
+    status.textContent = 'Pick a page that follows your colors';
+    note.replaceChildren('Try ');
     followingPages.slice(0, 4).forEach((f, i, all) => {
       const a = document.createElement('button');
       a.type = 'button'; a.className = 'inline'; a.textContent = pageName(f);
       a.onclick = () => go(f);
-      note.append(a, i < all.length - 2 ? ', ' : i === all.length - 2 ? ' or ' : '.');
+      note.append(a, i < all.length - 2 ? ', ' : i === all.length - 2 ? ' or ' : '. ');
     });
+    const keeps = list(own.map(widgetName)) || pageName(id);
+    note.append(`${keeps} ${own.length > 1 ? 'keep their' : 'keeps its'} own colors, the way ${own.length > 1 ? 'they do' : 'it does'} in the app.`);
   }
 }
 markColors(); markNote();
