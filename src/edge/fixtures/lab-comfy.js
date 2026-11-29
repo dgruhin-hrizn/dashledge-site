@@ -5,4 +5,4 @@ export const sources = [
   {id: 'lab-comfy-atelier', kind: 'comfy', name: 'Atelier', address: 'http://atelier.lab:8188'},
   {id: 'lab-comfy-kiln', kind: 'comfy', name: 'Kiln', address: 'http://kiln.lab:8188'},
 ];
-export const pages = [page('comfy', 'Render Lab', 'One', [slot('lab-s-comfy', 'comfy', {source: 'lab-comfy-atelier'})], 64)];
+export const pages = [page('comfy', 'ComfyUI', 'One', [slot('lab-s-comfy', 'comfy', {source: 'lab-comfy-atelier'})], 64)];

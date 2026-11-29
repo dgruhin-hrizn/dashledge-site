@@ -48,8 +48,8 @@
     <nav aria-label="Sections">
       <a href="#live">Try it</a>
       <a href="#widgets">Widgets</a>
-      <a href="#plugins">Plugins</a>
       <a href="/marketplace">Marketplace</a>
+      <a href="#plugins">Build one</a>
       <a href="/xeneon-edge-mac">Mac setup</a>
       <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a>
       <a class="nav-get" data-download href="/download">Download</a>
@@ -81,6 +81,7 @@
           </div>
         </div>
       </div>
+      <p class="caption"><b>This is the real app.</b> It’s running in your browser on made-up data, so go ahead: drag across it to change pages, skip a song, check off a reminder.<span class="phone-only"> On a phone, the corner button turns it sideways and full size.</span></p>
       <div class="deck">
         <div class="pages" id="chips" role="tablist" aria-label="Pages on the Edge"></div>
         <div class="steppers">
@@ -100,7 +101,6 @@
           <div class="swatches small" id="texts" role="radiogroup" aria-label="Text color"></div>
         </div>
       </div>
-      <p class="caption">That’s the actual app, running in your browser on made-up data. Drag across it to change pages, skip a song, check off a reminder.<span class="phone-only"> On a phone, the corner button turns it sideways and full size.</span></p>
     </section>
 
     <section class="why" aria-labelledby="why-title">
@@ -137,6 +137,29 @@
       </div>
     </section>
 
+    <section class="market" id="marketplace" aria-labelledby="market-title">
+      <div class="market-head">
+        <h2 id="market-title">The Marketplace</h2>
+        <p>More widgets, from Dashledge and from people who build their own. Every listing is reviewed before it goes up, installs in a tap from Settings, and runs in the same sandbox as the rest. Pick one to see it on the Edge.</p>
+      </div>
+      <figure class="feature">
+        <div class="feature-device"><div class="feature-glass" id="feature-shots"></div></div>
+        <figcaption>
+          <span class="feature-label" id="feature-label">Featured</span>
+          <h3 id="feature-name"></h3>
+          <span id="feature-by"></span>
+          <p id="feature-sum"></p>
+          <div class="feature-dots" id="feature-dots" aria-hidden="true"></div>
+          <a class="more dark" id="feature-link" href="/marketplace">Details</a>
+        </figcaption>
+      </figure>
+      <ul class="listings" id="listings" role="listbox" aria-label="Marketplace plugins"></ul>
+      <div class="market-foot">
+        <a class="button" href="/marketplace">Browse the Marketplace</a>
+        <p class="submit">Built something? <a href="/marketplace#list-yours">List it in the Marketplace</a>. Widget Studio packs it and opens the pull request for you.</p>
+      </div>
+    </section>
+
     <section class="plugins" id="plugins" aria-labelledby="plugins-title">
       <div class="plugins-inner">
         <div class="plugins-copy">
@@ -166,29 +189,6 @@
       <span class="p">"path"</span>: <span class="s">"/api/job/pause"</span> }
   ]
 }</code></pre>
-      </div>
-    </section>
-
-    <section class="market" id="marketplace" aria-labelledby="market-title">
-      <div class="market-head">
-        <h2 id="market-title">The Marketplace</h2>
-        <p>More widgets, from Dashledge and from people who build their own. Every listing is reviewed before it goes up, installs in a tap from Settings, and runs in the same sandbox as the rest. Pick one to see it on the Edge.</p>
-      </div>
-      <figure class="feature">
-        <div class="feature-device"><div class="feature-glass" id="feature-shots"></div></div>
-        <figcaption>
-          <span class="feature-label" id="feature-label">Featured</span>
-          <h3 id="feature-name"></h3>
-          <span id="feature-by"></span>
-          <p id="feature-sum"></p>
-          <div class="feature-dots" id="feature-dots" aria-hidden="true"></div>
-          <a class="more dark" id="feature-link" href="/marketplace">Details</a>
-        </figcaption>
-      </figure>
-      <ul class="listings" id="listings" role="listbox" aria-label="Marketplace plugins"></ul>
-      <div class="market-foot">
-        <a class="button" href="/marketplace">Browse the Marketplace</a>
-        <p class="submit">Built something? <a href="/marketplace#list-yours">List it in the Marketplace</a>. Widget Studio packs it and opens the pull request for you.</p>
       </div>
     </section>
 
