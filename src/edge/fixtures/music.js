@@ -361,5 +361,5 @@ try {
 
 export const pages = [
   page('spotify', 'Now Playing', 'One', [slot('music-spotify', 'spotify')], 10),
-  page('studio', 'Studio', 'Featured', [slot('music-studio-spotify', 'spotify'), slot('music-studio-cpu', 'cpu'), slot('music-studio-gpu', 'gpu')], 15),
+  page('studio', 'Music + Mac', 'Featured', [slot('music-studio-spotify', 'spotify'), slot('music-studio-cpu', 'cpu'), slot('music-studio-gpu', 'gpu')], 15),
 ];
