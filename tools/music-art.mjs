@@ -1,5 +1,5 @@
 // Generates the demo's playlist covers as SVG files (album covers are real; see fetch-music.mjs).
-// usage: node site/tools/music-art.mjs site/src/edge/art/music
+// usage: node tools/music-art.mjs src/edge/art/music
 import {mkdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 const out = process.argv[2];

@@ -1,6 +1,6 @@
-// The demo's real music, resolved from the iTunes Search API by site/tools/fetch-music.mjs.
+// The demo's real music, resolved from the iTunes Search API by tools/fetch-music.mjs.
 // Edit `artist`, `album`, `bpm` (drives the spectrum only) and `tracks`; `resolved` is written by the script.
-// Cover images are not committed: they download to site/.media-cache/music/.
+// Cover images are not committed: they download to .media-cache/music/.
 export default {
   "albums": [
     {

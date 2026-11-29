@@ -1,0 +1,11 @@
+# Build output and the app checkout the build downloads
+dist/
+.app-cache/
+.vercel/
+node_modules/
+
+# Local secrets (TVDB_API_KEY)
+.env.local
+
+# Third-party artwork fetched by tools/fetch-*.mjs; never committed
+.media-cache/

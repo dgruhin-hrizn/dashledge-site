@@ -1,19 +1,59 @@
-// Builds dashledge.com into site/dist.
+// Builds dashledge.com into dist/.
 //
 // The live Edge on the page runs Dashledge's real dashboard (ui/) and real widget views
 // (widgets/packages/<kind>/view/), served the way the app serves them, with a demo host
-// (site/src/edge/host.js) answering the app's commands with made-up data. Nothing here is
-// a hand-drawn copy of a widget, so the site tracks the app as it changes.
-import {cp, mkdir, readFile, readdir, rm, writeFile, stat} from 'node:fs/promises';
+// (src/edge/host.js) answering the app's commands with made-up data. Nothing here is a
+// hand-drawn copy of a widget, so the site tracks the app as it changes.
+//
+// Those files come from the app repository, dgruhin-hrizn/dashledge:
+//   node build.mjs                      the latest release, so the demo matches the download
+//   node build.mjs --app-ref main       any branch, tag or commit (or DASHLEDGE_APP_REF)
+//   node build.mjs --app ../edge-workbench   a local checkout (or DASHLEDGE_APP)
+// Set GITHUB_TOKEN to lift GitHub's anonymous API rate limit (shared build machines hit it).
+import {cp, mkdir, readFile, readdir, rm, writeFile, stat, rename} from 'node:fs/promises';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const repo = join(here, '..');
+const arg = name => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
 // `--out <dir>` builds somewhere else, so several builds can run side by side.
-const flag = process.argv.indexOf('--out');
-const out = flag > 0 ? resolve(process.argv[flag + 1]) : join(here, 'dist');
+const out = arg('--out') ? resolve(arg('--out')) : join(here, 'dist');
+const APP_REPO = 'dgruhin-hrizn/dashledge';
+const ghHeaders = {'user-agent': 'dashledge.com build', accept: 'application/vnd.github+json',
+  ...(process.env.GITHUB_TOKEN ? {authorization: `Bearer ${process.env.GITHUB_TOKEN}`} : {})};
+const latestRelease = await fetch(`https://api.github.com/repos/${APP_REPO}/releases/latest`, {headers: ghHeaders})
+  .then(r => r.ok ? r.json() : null).catch(() => null);
+
+// The app's ui/, widgets/packages/ and docs/brand/, from a local checkout or GitHub.
+async function appSource() {
+  const local = arg('--app') || process.env.DASHLEDGE_APP;
+  if (local) {
+    const dir = resolve(local);
+    await stat(join(dir, 'widgets/packages')).catch(() => { throw new Error(`${dir} is not a Dashledge checkout`); });
+    console.log(`App: local checkout ${dir}`);
+    return dir;
+  }
+  const ref = arg('--app-ref') || process.env.DASHLEDGE_APP_REF || latestRelease?.tag_name;
+  if (!ref) throw new Error(`Could not find ${APP_REPO}'s latest release; pass --app-ref <ref> or --app <dir>`);
+  const dir = join(here, '.app-cache', ref.replace(/[^\w.-]/g, '_'));
+  // A release tag never changes, so its download is kept; anything else is fetched fresh.
+  const isTag = ref === latestRelease?.tag_name || /^v\d+\.\d+\.\d+/.test(ref);
+  if (isTag && await stat(join(dir, 'widgets/packages')).then(() => true, () => false)) {
+    console.log(`App: ${APP_REPO}@${ref} (cached)`);
+    return dir;
+  }
+  const res = await fetch(`https://codeload.github.com/${APP_REPO}/tar.gz/${encodeURIComponent(ref)}`, {headers: {'user-agent': ghHeaders['user-agent']}});
+  if (!res.ok) throw new Error(`Downloading ${APP_REPO}@${ref} failed: ${res.status}`);
+  const tmp = dir + '.part', tarball = dir + '.tar.gz';
+  await rm(tmp, {recursive: true, force: true}); await mkdir(tmp, {recursive: true});
+  await writeFile(tarball, Buffer.from(await res.arrayBuffer()));
+  execFileSync('tar', ['-xzf', tarball, '-C', tmp, '--strip-components=1']);
+  await rm(tarball); await rm(dir, {recursive: true, force: true}); await rename(tmp, dir);
+  console.log(`App: ${APP_REPO}@${ref}`);
+  return dir;
+}
+const repo = await appSource();
 const pkgs = join(repo, 'widgets/packages');
 const snapshots = join(here, 'src/edge/snapshots');
 
@@ -22,7 +62,7 @@ await mkdir(out, {recursive: true});
 for (const entry of await readdir(out)) if (entry !== '.vercel') await rm(join(out, entry), {recursive: true, force: true});
 
 // 0. Real album covers for the Spotify demo are label artwork, so they stay out of git in
-// site/.media-cache/music/ (ignored). If that cache is empty, fill it with
+// the .media-cache/music/ (ignored). If that cache is empty, fill it with
 // tools/fetch-music.mjs (needs the network) before step 1 copies src/, since a first fetch
 // may also update src/edge/music-catalog.js. Offline, the build goes on without covers.
 const musicCache = join(here, '.media-cache/music');
@@ -33,9 +73,9 @@ if (!cached.length) {
 }
 
 // 0b. Emby demo posters and backdrops: real titles from TheTVDB, also kept out of git, in
-// site/.media-cache/tv/. If that cache is empty, fill it with tools/fetch-tv.mjs, which
+// the .media-cache/tv/. If that cache is empty, fill it with tools/fetch-tv.mjs, which
 // downloads from the URLs stored in src/edge/tv-catalog.json and only needs TVDB_API_KEY
-// (site/.env.local) to resolve new titles. Without network or key the build goes on, and
+// (.env.local) to resolve new titles. Without network or key the build goes on, and
 // step 3b copies whatever is cached.
 const tvCache = join(here, '.media-cache/tv');
 if (!(await readdir(tvCache).catch(() => [])).length) {
@@ -97,7 +137,7 @@ await writeFile(join(out, 'edge/packages.js'), 'export default ' + JSON.stringif
 // 3b. The cached Emby artwork (step 0b) joins the committed avatars in the view's art/,
 // where the demo snapshot.js refers to it as art/<32 hex>.jpg.
 try { await cp(tvCache, join(out, 'widget-view/emby/art'), {recursive: true}); }
-catch { console.warn('warning: no TV artwork in site/.media-cache/tv/'); }
+catch { console.warn('warning: no TV artwork in the .media-cache/tv/'); }
 
 // 4. Every module in src/edge/fixtures/ adds command handlers and demo pages.
 const fixtures = (await readdir(join(here, 'src/edge/fixtures'))).filter(f => f.endsWith('.js')).sort();
@@ -107,14 +147,14 @@ await writeFile(join(out, 'edge/fixtures/index.js'),
 
 console.log(`Built ${packages.length} widget packages into ${out}`);
 
-// 5. The Marketplace section reads site/.media-cache/marketplace/ (gitignored), filled from the
+// 5. The Marketplace section reads the .media-cache/marketplace/ (gitignored), filled from the
 // registry by tools/fetch-marketplace.mjs. Fetch it when empty; offline, the section hides itself.
 {
   const cache = join(here, '.media-cache/marketplace');
   let have = false;
   try { have = (await readdir(cache)).includes('listings.json'); } catch {}
   if (!have) {
-    try { (await import('node:child_process')).execFileSync('node', [join(here, 'tools/fetch-marketplace.mjs')], {stdio: 'inherit'}); }
+    try { execFileSync(process.execPath, [join(here, 'tools/fetch-marketplace.mjs')], {stdio: 'inherit'}); }
     catch { console.warn('Marketplace listings unavailable; the section will hide itself.'); }
   }
   try { await cp(cache, join(out, 'marketplace'), {recursive: true}); } catch {}
@@ -138,9 +178,7 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
 {
   const SITE = 'https://dashledge.com';
   // The released version, as /api/release reports it; left out offline rather than guessed.
-  const version = await fetch('https://api.github.com/repos/dgruhin-hrizn/dashledge/releases/latest',
-    {headers: {'user-agent': 'dashledge.com build', accept: 'application/vnd.github+json'}})
-    .then(r => r.ok ? r.json() : null).then(r => r?.tag_name?.replace(/^v/, '')).catch(() => undefined);
+  const version = latestRelease?.tag_name?.replace(/^v/, '');
   const today = new Date().toISOString().slice(0, 10);
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
   const ld = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;

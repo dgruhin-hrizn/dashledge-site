@@ -1,9 +1,9 @@
 // Reads the Dashledge Marketplace (dgruhin-hrizn/dashledge-plugins) for the website: the newest
 // listed version of each plugin, its summary and screenshots, and, from the released package
-// itself, the title, category and icon. Writes site/.media-cache/marketplace/ (gitignored):
+// itself, the title, category and icon. Writes .media-cache/marketplace/ (gitignored):
 //   listings.json   [{id, title, version, publisher, firstParty, category, summary, icon, screenshots}]
 //   <id>.<ext>      icons and screenshots
-// usage: node site/tools/fetch-marketplace.mjs
+// usage: node tools/fetch-marketplace.mjs
 import {mkdir, writeFile, rm, mkdtemp, readFile, readdir} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {tmpdir} from 'node:os';
@@ -16,7 +16,8 @@ const REGISTRY = 'dgruhin-hrizn/dashledge-plugins';
 // Examples and templates stay out of the showcase.
 const SKIP = new Set(['plugin.dashledge.weather-example']);
 
-const headers = {'user-agent': 'dashledge.com build', accept: 'application/vnd.github+json'};
+const headers = {'user-agent': 'dashledge.com build', accept: 'application/vnd.github+json',
+  ...(process.env.GITHUB_TOKEN ? {authorization: `Bearer ${process.env.GITHUB_TOKEN}`} : {})};
 async function json(url) {
   const res = await fetch(url, {headers});
   if (!res.ok) throw new Error(`${url} answered ${res.status}`);

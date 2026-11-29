@@ -1,18 +1,18 @@
 // Resolves the Emby demo's real TV shows and movies against TheTVDB (API v4) and downloads
 // the posters and backdrops it shows.
 //
-// usage: node site/tools/fetch-tv.mjs [--refresh]
+// usage: node tools/fetch-tv.mjs [--refresh]
 //
-// site/src/edge/tv-catalog.json lists titles by search term, type and year (plus the episode
+// src/edge/tv-catalog.json lists titles by search term, type and year (plus the episode
 // shown, for a series). The first run logs in with TVDB_API_KEY (and optional TVDB_PIN) from
-// site/.env.local or the environment, searches for each title and writes what it found (TVDB
+// .env.local or the environment, searches for each title and writes what it found (TVDB
 // id, English name and overview, year, genres, US rating, runtime, episode name and overview,
 // artwork URLs and file names) back into the catalog under `resolved`, which is committed.
-// Later runs only download artwork missing from site/.media-cache/tv/, from the stored URLs,
+// Later runs only download artwork missing from .media-cache/tv/, from the stored URLs,
 // which needs no key, so a fresh checkout gets the same catalog. --refresh searches again.
 //
-// The artwork belongs to its owners, so it stays out of git: site/.media-cache/ is ignored,
-// and site/build.mjs copies it into dist/widget-view/emby/art/ (running this script first if
+// The artwork belongs to its owners, so it stays out of git: .media-cache/ is ignored,
+// and build.mjs copies it into dist/widget-view/emby/art/ (running this script first if
 // needed). The Emby view only shows art/<32 hex>.jpg, hence the hashed file names.
 import {mkdir, readFile, rm, stat, writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
@@ -46,7 +46,7 @@ async function credentials() {
 let token = null;
 async function login() {
   const {TVDB_API_KEY: apikey, TVDB_PIN: pin} = await credentials();
-  if (!apikey) throw new Error('TVDB_API_KEY is not set (site/.env.local)');
+  if (!apikey) throw new Error('TVDB_API_KEY is not set (.env.local)');
   const res = await fetch(api + '/login', {method: 'POST', headers: {'content-type': 'application/json'},
     body: JSON.stringify(pin ? {apikey, pin} : {apikey})});
   if (!res.ok) throw new Error(`TheTVDB login answered ${res.status}`);

@@ -1,17 +1,17 @@
 // Resolves the demo's real music catalog against Apple's public iTunes Search API and
 // downloads the album covers the Spotify demo shows.
 //
-// usage: node site/tools/fetch-music.mjs [--refresh]
+// usage: node tools/fetch-music.mjs [--refresh]
 //
-// site/src/edge/music-catalog.js lists albums by artist, album title and the tracks wanted
+// src/edge/music-catalog.js lists albums by artist, album title and the tracks wanted
 // (each under a short key the fixture uses). The first run searches iTunes for each album,
 // looks its tracks up, and writes what it found (IDs, names, genre, release date, durations,
 // artwork URL, cover filename) back into the catalog under `resolved`, which is committed.
-// Later runs only download covers missing from site/.media-cache/music/, from the stored
+// Later runs only download covers missing from .media-cache/music/, from the stored
 // artwork URLs, so a fresh checkout gets the same catalog. --refresh searches again.
 //
-// The covers are label artwork, so they stay out of git: site/.media-cache/ is ignored, and
-// site/build.mjs copies it to dist/edge/media/music/ (running this script first if needed).
+// The covers are label artwork, so they stay out of git: .media-cache/ is ignored, and
+// build.mjs copies it to dist/edge/media/music/ (running this script first if needed).
 import {mkdir, stat, writeFile} from 'node:fs/promises';
 import {dirname, join} from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
@@ -87,9 +87,9 @@ for (const entry of catalog.albums) {
   }
 }
 if (changed) {
-  await writeFile(catalogPath, '// The demo\'s real music, resolved from the iTunes Search API by site/tools/fetch-music.mjs.\n' +
+  await writeFile(catalogPath, '// The demo\'s real music, resolved from the iTunes Search API by tools/fetch-music.mjs.\n' +
     '// Edit `artist`, `album`, `bpm` (drives the spectrum only) and `tracks`; `resolved` is written by the script.\n' +
-    '// Cover images are not committed: they download to site/.media-cache/music/.\n' +
+    '// Cover images are not committed: they download to .media-cache/music/.\n' +
     'export default ' + JSON.stringify(catalog, null, 2) + ';\n');
 }
 console.log(`music: ${catalog.albums.length} albums, ${downloaded} covers downloaded${changed ? ', catalog updated' : ''}`);

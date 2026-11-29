@@ -1,8 +1,8 @@
 // Draws the demo Emby server's invented viewer avatars (abstract discs, no faces).
 // SVG sources go to src/edge/art/media/; the Emby view only shows art/<32 hex>.jpg next
 // to its snapshot, so each is also rendered to a JPEG in src/edge/snapshots/emby/art/.
-// Posters and backdrops are real titles from TheTVDB: see site/tools/fetch-tv.mjs.
-// Needs rsvg-convert and ImageMagick. Run: node site/tools/media-art.mjs
+// Posters and backdrops are real titles from TheTVDB: see tools/fetch-tv.mjs.
+// Needs rsvg-convert and ImageMagick. Run: node tools/media-art.mjs
 import {mkdir, writeFile} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';

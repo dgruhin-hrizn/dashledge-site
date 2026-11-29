@@ -1,6 +1,6 @@
 #!/bin/sh
 # Screenshot one demo page at the Edge's real 2560x720, headless.
-# usage: site/tools/shot.sh <built-dir> <page-id> <out.png> [wait-ms]
+# usage: tools/shot.sh <built-dir> <page-id> <out.png> [wait-ms]
 # Serves <built-dir> on a free port, opens demo.html?page=<id>&full=1, waits, saves the PNG.
 set -e
 dir=$1; page=$2; png=$3; wait=${4:-6000}
