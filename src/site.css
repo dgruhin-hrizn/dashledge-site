@@ -60,7 +60,7 @@ section[id] { scroll-margin-top: 80px; }
 .meta { font-style: italic; font-size: 16px; color: var(--ink-3); }
 
 /* The Edge, as an object on the page */
-.live { padding: clamp(36px, 5vh, 96px) var(--gutter) 0; }
+.live { padding: clamp(28px, 3.5vh, 96px) var(--gutter) 0; }
 .stage { position: relative; }
 .stage::after { /* contact shadow on the paper */ content: ""; position: absolute; left: 6%; right: 6%; bottom: -26px; height: 40px; border-radius: 50%; background: rgb(18 17 16 / .28); filter: blur(22px); z-index: -1; }
 .device { position: relative; padding: .75%; border-radius: clamp(10px, 1.3vw, 22px); background: #0a0a0a; box-shadow: inset 0 1px 0 rgb(255 255 255 / .14), inset 0 0 0 1px rgb(255 255 255 / .05), 0 2px 0 #000, 0 50px 80px -40px rgb(40 30 20 / .55); }
