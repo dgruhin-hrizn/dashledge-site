@@ -6,7 +6,7 @@
   --paper-2: #e9e3d7;
   --ink: #121110;
   --ink-2: rgb(18 17 16 / .72);
-  --ink-3: rgb(18 17 16 / .5);
+  --ink-3: rgb(18 17 16 / .64);
   --rule: rgb(18 17 16 / .16);
   --accent: #d9581c;
   --night: #0f0e0d;
@@ -182,7 +182,7 @@ section[id] { scroll-margin-top: 80px; }
 .points dd { font-size: 17px; line-height: 1.55; color: var(--night-2); }
 .more { display: inline-block; margin-top: 44px; font: 600 17px var(--display); text-decoration: none; padding-bottom: 3px; border-bottom: 3px solid var(--accent); }
 .code { margin: 0; padding: 30px 32px; border-radius: 6px; background: #1a1917; font: 14.5px/1.75 ui-monospace, "SF Mono", Menlo, monospace; color: var(--night-2); overflow-x: auto; position: sticky; top: 30px; }
-.code .c { color: rgb(243 239 231 / .38); font-style: italic; }
+.code .c { color: rgb(243 239 231 / .52); font-style: italic; }
 .code .p { color: #f3efe7; } .code .s { color: #f0a77c; } .code .n { color: #e9c46a; }
 
 /* Marketplace */
