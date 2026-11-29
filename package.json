@@ -2,7 +2,7 @@
   "name": "dashledge-site",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {"node": "22.x || 24.x || 26.x"},
   "scripts": {
     "build": "node build.mjs",
     "build:local": "node build.mjs --app ../edge-workbench",
