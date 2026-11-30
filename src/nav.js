@@ -15,6 +15,15 @@ document.addEventListener('click', e => {
     : link.closest('section')?.classList[0] || 'page';
   track('download_click', {download_location: where, download_outcome: touchDevice ? 'mac_note' : 'download'});
 }, true);
+// Links to GitHub: the app's repository, its releases and the plugins' source.
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[href^="https://github.com/"]');
+  if (!link) return;
+  const where = link.closest('.masthead') ? 'masthead' : link.closest('.colophon') ? 'footer'
+    : link.closest('.mp-item') ? 'marketplace_listing' : link.closest('section')?.classList[0] || 'page';
+  const path = new URL(link.href).pathname.split('/').filter(Boolean);
+  track('github_click', {link_url: link.href, github_repo: path.slice(0, 2).join('/'), github_location: where});
+}, true);
 
 // Menu
 const masthead = document.querySelector('.masthead');
