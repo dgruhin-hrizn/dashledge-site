@@ -182,6 +182,28 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
 
 // 6. Search and sharing: JSON-LD on each page, the Marketplace list rendered into its HTML (the
 // script replaces it on load), and a sitemap.
+// Every public page, in one place: its JSON-LD, sitemap entry, GTM tag and Vercel rewrite all come
+// from this list, and the build stops if a page is missing any of them.
+const PAGES = [
+  {file: 'index.html', path: '/', freq: 'weekly', priority: '1.0', images: ['/og.png']},
+  {file: 'xeneon-edge-mac.html', path: '/xeneon-edge-mac', priority: '0.9', images: ['/guide/edge-weather.jpg', '/guide/edge-system.jpg']},
+  {file: 'xeneon-edge-touch-mac.html', path: '/xeneon-edge-touch-mac'},
+  {file: 'xeneon-edge-mac-apps.html', path: '/xeneon-edge-mac-apps'},
+  {file: 'touch-monitor-mac.html', path: '/touch-monitor-mac', priority: '0.8'},
+  {file: 'homelab-dashboard-mac.html', path: '/homelab-dashboard-mac', priority: '0.8',
+    images: ['/homelab/unraid.jpg', '/homelab/proxmox.jpg', '/homelab/comfy.jpg']},
+  {file: 'marketplace.html', path: '/marketplace', freq: 'weekly', priority: '0.8', images: ['/og-marketplace.png']},
+];
+{
+  const vercel = JSON.parse(await readFile(join(here, 'vercel.json'), 'utf8'));
+  for (const p of PAGES) {
+    const html = await readFile(join(out, p.file), 'utf8').catch(() => '');
+    if (!html.includes('<!-- build:jsonld -->')) throw new Error(`PAGES: ${p.file} is missing or has no <!-- build:jsonld -->`);
+    if (!html.includes(`<link rel="canonical" href="https://dashledge.com${p.path}">`)) throw new Error(`PAGES: ${p.file} has no canonical for ${p.path}`);
+    if (p.path !== '/' && !vercel.rewrites.some(r => r.source === p.path && r.destination === '/' + p.file)) throw new Error(`PAGES: no rewrite ${p.path} → /${p.file} in vercel.json`);
+  }
+}
+
 {
   const SITE = 'https://dashledge.com';
   // The released version, as /api/release reports it; left out offline rather than guessed.
@@ -204,13 +226,13 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
   const site = {'@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Dashledge',
     inLanguage: 'en-US', publisher: {'@id': SITE + '/#org'}};
   const app = {'@type': 'SoftwareApplication', '@id': SITE + '/#app', name: 'Dashledge',
-    description: 'A touch dashboard for the CORSAIR XENEON EDGE on your Mac: music, live system stats, weather, mail and calendar, your homelab and more, with widgets from the Dashledge Marketplace.',
+    description: 'A touch dashboard for your Mac on the CORSAIR XENEON EDGE or another USB-C touch monitor: music, live system stats, weather, mail and calendar, your homelab and more, with widgets from the Dashledge Marketplace.',
     alternateName: ['Dashledge for Mac', 'Dashledge for XENEON EDGE'],
     url: SITE + '/', applicationCategory: 'UtilitiesApplication', applicationSubCategory: 'Dashboard',
     operatingSystem: 'macOS', processorRequirements: 'Apple silicon (M1 or later)',
-    keywords: 'CORSAIR XENEON EDGE, XENEON EDGE Mac, XENEON EDGE macOS, touch dashboard, Mac widgets, Apple silicon, second screen, touchscreen, USB-C touch monitor, portable touch monitor Mac',
+    keywords: 'CORSAIR XENEON EDGE, XENEON EDGE Mac, XENEON EDGE macOS, touch dashboard for Mac, Mac widgets, Apple silicon, second screen, touchscreen, USB-C touch monitor, portable touch monitor Mac, homelab dashboard, Unraid, Proxmox',
     featureList: ['Touch support for the CORSAIR XENEON EDGE on macOS', 'Direct touch for other USB-C touch monitors', 'Spotify and Apple Music controls', 'Live Mac CPU, GPU, memory and network stats',
-      'Weather, Mail, Calendar, Reminders and Shortcuts', 'Homelab widgets for Unraid, Proxmox, Emby and ComfyUI', 'Sandboxed plugin Marketplace'], ...(version ? {softwareVersion: version} : {}), downloadUrl: SITE + '/download',
+      'Weather, Mail, Calendar, Reminders and Shortcuts', 'Homelab widgets for Unraid, Proxmox, Emby, ComfyUI and Parallels Desktop', 'Marketplace plugins for Frigate, Sonarr, Radarr, SNMP devices and Lutron Caseta', 'Sandboxed plugin Marketplace'], ...(version ? {softwareVersion: version} : {}), downloadUrl: SITE + '/download',
     installUrl: SITE + '/download', license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true,
     image: SITE + '/og.png', screenshot: SITE + '/og.png',
     offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock'},
@@ -241,6 +263,13 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
     'Why taps on the CORSAIR XENEON EDGE land on the main display in macOS, and how to make its touchscreen work on a Mac.', 'Touch not working');
   const apps = article('/xeneon-edge-mac-apps', 'Article', 'XENEON EDGE apps for Mac: iCUE alternatives compared',
     'iCUE doesn’t support the CORSAIR XENEON EDGE on macOS. The Mac apps that put widgets and a touch dashboard on it, compared.', 'Apps for Mac');
+  const monitor = {...article('/touch-monitor-mac', 'TechArticle', 'Use a portable touch monitor as a Mac dashboard',
+    'Turn a USB-C or USB touch monitor into a touch dashboard for your Mac with Dashledge: what works, what to check, and how to set it up.', 'Touch monitors'),
+    breadcrumb: crumbs(['Dashledge', '/'], ['Touch monitors', '/touch-monitor-mac'])};
+  const homelab = {...article('/homelab-dashboard-mac', 'Article', 'A homelab dashboard for your Mac’s touchscreen',
+    'Unraid, Proxmox, Emby, ComfyUI, Frigate, Sonarr, Radarr and more on a touchscreen beside your Mac, with Dashledge.', 'Homelab dashboard'),
+    image: [SITE + '/homelab/unraid.jpg', SITE + '/homelab/proxmox.jpg', SITE + '/homelab/comfy.jpg'],
+    breadcrumb: crumbs(['Dashledge', '/'], ['Homelab dashboard', '/homelab-dashboard-mac'])};
   const guide = {'@type': 'TechArticle', '@id': SITE + '/xeneon-edge-mac#article', url: SITE + '/xeneon-edge-mac',
     headline: 'How to use the CORSAIR XENEON EDGE on a Mac', inLanguage: 'en-US', dateModified: today,
     description: 'Connect the CORSAIR XENEON EDGE to a Mac, make its touchscreen work on macOS and turn it into a touch dashboard.',
@@ -271,11 +300,15 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
     const html = await readFile(path, 'utf8');
     await writeFile(path, html.replace('<!-- build:jsonld -->', ld({'@context': 'https://schema.org', '@graph': graph})));
   };
-  await inject('index.html', [org, site, app, home, edge, faq]);
-  await inject('xeneon-edge-mac.html', [org, site, app, edge, guide, faqOf(await pageHtml('xeneon-edge-mac.html'), SITE + '/xeneon-edge-mac#faq')]);
-  await inject('xeneon-edge-touch-mac.html', [org, site, app, edge, touch, faqOf(await pageHtml('xeneon-edge-touch-mac.html'), SITE + '/xeneon-edge-touch-mac#faq')]);
-  await inject('xeneon-edge-mac-apps.html', [org, site, app, edge, apps, faqOf(await pageHtml('xeneon-edge-mac-apps.html'), SITE + '/xeneon-edge-mac-apps#faq')]);
-  await inject('marketplace.html', [org, site, market]);
+  const own = {'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
+    'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab],
+    'marketplace.html': [market]};
+  for (const p of PAGES) {
+    if (!own[p.file]) throw new Error(`PAGES: no JSON-LD for ${p.file}`);
+    // Pages other than the home page carry their own FAQ, read from their markup, when they have one.
+    const pageFaq = p.path === '/' ? null : faqOf(await pageHtml(p.file), SITE + p.path + '#faq');
+    await inject(p.file, [org, site, ...own[p.file], ...(pageFaq?.mainEntity.length ? [pageFaq] : [])]);
+  }
 
   // The Marketplace list in the HTML itself, for crawlers and for the first paint.
   const items = listings.map(l => `<article class="mp-item" id="${esc(l.id)}"><div class="mp-shots"><div class="feature-device"><div class="feature-glass">${
@@ -286,20 +319,30 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
   const mp = join(out, 'marketplace.html');
   await writeFile(mp, (await readFile(mp, 'utf8')).replace('<div class="mp-list" id="mp-list"></div>', `<div class="mp-list" id="mp-list">${items}</div>`));
 
+  // The home page's widget list in the HTML itself, read from site.js (its one source), for crawlers.
+  const siteJs = await readFile(join(here, 'src/site.js'), 'utf8');
+  const cards = [...siteJs.matchAll(/^\s*\['([a-z]+)', '([^']+)', '([^']+)',/gm)];
+  const also = siteJs.match(/\$\('#also'\)\.textContent = '([^']+)'/)?.[1];
+  if (cards.length < 8 || !also) throw new Error('Widget list: could not read the rows or the also line from site.js');
+  const homePath = join(out, 'index.html');
+  let homeOut = await readFile(homePath, 'utf8');
+  homeOut = homeOut.replace('<ol class="index" id="cards"></ol>', `<ol class="index" id="cards">${cards.map(([, , title, text]) =>
+    `<li><button type="button" class="row"><span class="ico"></span><h3>${esc(title)}</h3><p>${esc(text)}</p><span class="go">Show it ↑</span></button></li>`).join('')}</ol>`)
+    .replace('<span id="also"></span>', `<span id="also">${esc(also)}</span>`);
+  await writeFile(homePath, homeOut);
+
   await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>${SITE}/og.png</image:loc></image:image></url>
-  <url><loc>${SITE}/xeneon-edge-mac</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><image:image><image:loc>${SITE}/guide/edge-weather.jpg</image:loc></image:image><image:image><image:loc>${SITE}/guide/edge-system.jpg</image:loc></image:image></url>
-  <url><loc>${SITE}/xeneon-edge-touch-mac</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>${SITE}/xeneon-edge-mac-apps</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>${SITE}/marketplace</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority><image:image><image:loc>${SITE}/og-marketplace.png</image:loc></image:image>${
-    listings.flatMap(l => (l.previews || []).slice(0, 1)).map(p => `<image:image><image:loc>${SITE}${esc(p)}</image:loc></image:image>`).join('')}</url>
-</urlset>
+${PAGES.map(p => {
+    const images = [...(p.images || []), ...(p.path === '/marketplace' ? listings.flatMap(l => (l.previews || []).slice(0, 1)) : [])];
+    return `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod><changefreq>${p.freq || 'monthly'}</changefreq><priority>${p.priority || '0.7'}</priority>${
+      images.map(i => `<image:image><image:loc>${SITE}${esc(i)}</image:loc></image:image>`).join('')}</url>\n`;
+  }).join('')}</urlset>
 `);
-  console.log(`SEO: JSON-LD on 5 pages, ${listings.length} plugins prerendered, sitemap written (v${version})`);
+  console.log(`SEO: JSON-LD on ${PAGES.length} pages, ${listings.length} plugins prerendered, sitemap written (v${version})`);
 }
 
-// 7. Google Tag Manager, on the three public pages only (never the demo frames under
+// 7. Google Tag Manager, on the public pages in PAGES only (never the demo frames under
 // /app/ and /widget-view/, or demo.html). Production builds only, so Vercel previews and
 // local builds don't send hits; set GTM=1 to include it in another build.
 const GTM_ID = 'GTM-WWSFZJJF';
@@ -307,8 +350,7 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
   const head = `<link rel="preconnect" href="https://www.googletagmanager.com">
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>`;
   const body = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
-  const GTM_PAGES = ['index.html', 'marketplace.html', 'xeneon-edge-mac.html', 'xeneon-edge-touch-mac.html', 'xeneon-edge-mac-apps.html'];
-  for (const page of GTM_PAGES) {
+  for (const {file: page} of PAGES) {
     const path = join(out, page);
     const html = await readFile(path, 'utf8');
     const viewport = html.match(/<meta name="viewport"[^>]*>\n/);
@@ -316,5 +358,5 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
     if (!viewport || !bodyTag) throw new Error(`GTM: no viewport meta or <body> in ${page}`);
     await writeFile(path, html.replace(viewport[0], `${viewport[0]}  ${head}\n`).replace(bodyTag[0], `${bodyTag[0]}  ${body}\n`));
   }
-  console.log(`GTM: ${GTM_ID} on ${GTM_PAGES.length} pages`);
+  console.log(`GTM: ${GTM_ID} on ${PAGES.length} pages`);
 }

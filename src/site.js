@@ -160,9 +160,10 @@ const rows = [
   ['unraid', 'Unraid', 'Array health, disk temperatures, storage activity and your containers.', icon('unraid')],
   ['proxmox', 'Proxmox', 'Cluster nodes, virtual machines and guest GPU telemetry.', icon('proxmox')],
   ['comfy', 'ComfyUI', 'Render queues, worker load and your newest images as they finish.', icon('comfy')],
-  ['emby', 'Emby & Jellyfin', 'Who’s watching what, at what bitrate, on which screen.', icon('emby')],
+  ['emby', 'Emby', 'Who’s watching what, at what bitrate, on which screen, with playback controls.', icon('emby')],
 ];
 const index = $('#cards');
+index.replaceChildren(); // The build prerenders the list for crawlers; draw it again with icons.
 for (const [page, title, text, src] of rows) {
   if (!layout.pages.some(p => p.id === page)) continue;
   const li = document.createElement('li');
@@ -173,7 +174,7 @@ for (const [page, title, text, src] of rows) {
   b.onclick = () => { go(page); $('#live').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'}); };
   li.append(b); index.append(li);
 }
-$('#also').textContent = 'Apple Music, Slack, Apple Photos, world clocks, a focus timer, Run-DMD, Ember, a JSON widget for your own endpoint, and whatever people build next.';
+$('#also').textContent = 'Apple Music, Slack, Apple Photos, Parallels Desktop VMs, world clocks, a focus timer, Run-DMD, Ember, a JSON widget for your own endpoint, and whatever people build next.';
 
 // ── Layout presets: light up one section after another ───────────────────────
 const cells = [...document.querySelectorAll('.preset i')];
