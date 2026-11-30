@@ -22,8 +22,15 @@ const out = arg('--out') ? resolve(arg('--out')) : join(here, 'dist');
 const APP_REPO = 'dgruhin-hrizn/dashledge';
 const ghHeaders = {'user-agent': 'dashledge.com build', accept: 'application/vnd.github+json',
   ...(process.env.GITHUB_TOKEN ? {authorization: `Bearer ${process.env.GITHUB_TOKEN}`} : {})};
+// The API's anonymous limit is shared by everyone on a build machine's address, so when it
+// refuses, the tag comes from the web page's redirect (releases/latest → releases/tag/<tag>).
 const latestRelease = await fetch(`https://api.github.com/repos/${APP_REPO}/releases/latest`, {headers: ghHeaders})
-  .then(r => r.ok ? r.json() : null).catch(() => null);
+  .then(r => { if (!r.ok) console.warn(`GitHub API: releases/latest returned ${r.status}`); return r.ok ? r.json() : null; })
+  .catch(() => null)
+  || await fetch(`https://github.com/${APP_REPO}/releases/latest`, {method: 'HEAD', redirect: 'manual', headers: {'user-agent': ghHeaders['user-agent']}})
+    .then(r => r.headers.get('location')?.match(/\/releases\/tag\/([^/?#]+)$/)?.[1])
+    .then(tag => tag ? {tag_name: decodeURIComponent(tag)} : null)
+    .catch(() => null);
 
 // The app's ui/, widgets/packages/ and docs/brand/, from a local checkout or GitHub.
 async function appSource() {
