@@ -88,6 +88,7 @@
             <li><a href="#connect">Connect it</a></li>
             <li><a href="#touch">Make touch work</a></li>
             <li><a href="#pages">Build your pages</a></li>
+            <li><a href="#other-monitors">Another touch monitor</a></li>
           </ol>
           <ul>
             <li><a href="#specs">At a glance</a></li>
@@ -164,7 +165,7 @@
                 <text x="70" y="124" class="dg-note light start">The circle lands under your finger.</text>
               </svg>
             </figure>
-            <aside class="tip"><b>Using a different touch monitor?</b> Dashledge 0.17 and later can take over another USB-C or USB touchscreen. In <b>Display &amp; touch</b>, choose its screen under <b>Display</b> and its panel under <b>Touchscreen</b>; <b>Automatic</b> only ever means the EDGE. Pages are laid out for the EDGE’s 32:9 shape, so on a 16:9 screen split pages show smaller with empty bands, and full-screen widgets fill it.</aside>
+            <aside class="tip"><b>Using a different touch monitor?</b> Dashledge 0.17 and later can take over another USB-C or USB touchscreen. See <a href="#other-monitors">Use another touch monitor</a>.</aside>
             <aside class="tip"><b>No touchscreen at all?</b> <b>Show Window Preview</b> runs the same dashboard in a resizable window on any screen.</aside>
           </section>
 
@@ -185,6 +186,20 @@
               <div class="feature-device"><div class="feature-glass"><img class="on" src="/guide/edge-system.jpg" width="2560" height="720" alt="Dashledge on the CORSAIR XENEON EDGE showing live Mac CPU, GPU, memory, disk and network stats" loading="lazy" decoding="async"></div></div>
               <figcaption>Live stats from your Mac. <a href="/?widget=system">Try this page live</a></figcaption>
             </figure>
+          </section>
+
+          <section class="chapter" id="other-monitors" aria-labelledby="other-monitors-title">
+            <p class="chapter-num" aria-hidden="true">04</p>
+            <h2 id="other-monitors-title">Use another touch monitor</h2>
+            <p class="chapter-lede">No EDGE? Since version 0.17, Dashledge can drive another touch monitor, such as a portable USB-C touchscreen, as long as its touch panel connects to your Mac over USB as a standard touchscreen.</p>
+            <ol class="steps">
+              <li><b>Connect it like the EDGE.</b> One USB-C cable with DisplayPort Alt Mode for picture and touch, or HDMI for the picture plus a USB cable for touch. Arrange it in <b>System Settings › Displays</b> as an extended display.</li>
+              <li><b>Choose its screen.</b> In Settings › <b>Display &amp; touch</b>, turn on <b>Show on the Edge</b> and choose the monitor under <b>Display</b>.</li>
+              <li><b>Choose its panel.</b> Under <b>Touch › Touchscreen</b>, pick it from the list. Each connected touchscreen shows its name and USB ID. Switching panels takes effect right away, with no restart.</li>
+              <li><b>Turn on direct touch and test it.</b> Grant <b>Input Monitoring</b> if macOS asks, then use <b>Test touch</b> to check that taps land under your finger.</li>
+            </ol>
+            <aside class="tip"><b>Why isn’t it picked automatically?</b> Taking over a touchscreen takes it away from macOS, so <b>Automatic</b> only ever means the EDGE’s own panel. Another monitor is used only when you choose it. A panel that only acts as a mouse, with no touchscreen interface, won’t be listed.</aside>
+            <aside class="tip"><b>On other shapes.</b> Pages are laid out for the EDGE’s wide 32:9 shape. On a 16:9 screen, split pages show smaller with empty bands, while full-screen widgets fill the display.</aside>
           </section>
         </div>
       </div>
