@@ -44,6 +44,45 @@ section[id] { scroll-margin-top: 80px; }
 .masthead nav a:hover { color: var(--ink); }
 .masthead .nav-get { color: var(--ink); padding-bottom: 2px; border-bottom: 3px solid var(--ink); }
 
+/* The menu button only shows on narrow screens, where the links fold into a panel. */
+.nav-toggle { display: none; margin: -6px -10px -6px auto; width: 44px; height: 44px; padding: 0; place-items: center;
+  border: 0; border-radius: 4px; background: transparent; cursor: pointer; }
+.nav-toggle svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; }
+.nav-toggle path { transition: transform .25s; transform-origin: 12px 12px; }
+.masthead.open .nav-toggle .l1 { transform: translateY(4px) rotate(45deg); }
+.masthead.open .nav-toggle .l2 { transform: translateY(-4px) rotate(-45deg); }
+@media (max-width: 960px) {
+  .nav-toggle { display: grid; }
+  .masthead nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 6px var(--gutter) 18px;
+    background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 18px 40px -24px rgb(18 17 16 / .35);
+    font: 600 21px var(--display); letter-spacing: -.02em; }
+  .masthead.open nav { display: flex; }
+  .masthead.open { border-bottom-color: var(--rule); background: var(--paper); }
+  .masthead nav a, .masthead nav a:not(.nav-get) { display: flex; align-items: center; min-height: 54px; color: var(--ink);
+    border-bottom: 1px solid var(--rule); }
+  .masthead nav a:last-child { border-bottom: 0; }
+  .masthead .nav-get { padding-bottom: 0; }
+}
+/* Phones and tablets can't run Dashledge, so the masthead drops its Download link there. */
+.is-touch-device .masthead .nav-get { display: none !important; }
+.is-touch-device .masthead nav a:nth-last-child(2) { border-bottom: 0; }
+
+/* Shown instead of a download on phones and tablets. */
+.mac-note { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
+  max-width: 460px; margin-inline: auto; display: grid; gap: 10px; padding: 22px 22px 20px;
+  background: var(--night); color: var(--night-ink); border-radius: 6px; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .55);
+  font-size: 17px; line-height: 1.5; }
+.mac-note[hidden] { display: none; }
+.mac-note p { color: var(--night-2); }
+.mac-note .mac-note-title { font: 700 22px/1.1 var(--display); letter-spacing: -.03em; color: var(--night-ink); }
+.mac-note-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.mac-note-actions .button { padding: 13px 20px; min-height: 44px; font-size: 16px; border: 0; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .mac-note:not([hidden]) { animation: note-in .28s cubic-bezier(.2,.8,.2,1); }
+  @keyframes note-in { from { opacity: 0; transform: translateY(16px); } }
+}
+
 /* Hero: the headline sits on a black ledge that runs off the page. */
 .hero { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); align-items: end; gap: 24px 56px; padding: clamp(28px, 5vh, 72px) var(--gutter) 0; }
 /* Capped by height too, so the whole Edge sits above the fold on a laptop screen. */
@@ -303,7 +342,6 @@ section[id] { scroll-margin-top: 80px; }
 }
 
 @media (max-width: 960px) {
-  .masthead nav a:not(.nav-get) { display: none; }
   .hero, .why, .layouts, .plugins-inner { grid-template-columns: 1fr; }
   .hero-aside { max-width: 520px; padding-top: 22px; }
   .row { grid-template-columns: 44px 1fr; gap: 6px 18px; }
