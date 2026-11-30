@@ -4,6 +4,18 @@ const ua = navigator.userAgent;
 const touchDevice = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 document.documentElement.classList.toggle('is-touch-device', touchDevice);
 
+// Analytics: Google Tag Manager (added by the production build) reads these from the
+// dataLayer. Pushing without it loaded is harmless.
+window.dataLayer = window.dataLayer || [];
+const track = (event, data) => window.dataLayer.push({event, ...data});
+document.addEventListener('click', e => {
+  const link = e.target.closest('a[data-download]');
+  if (!link) return;
+  const where = link.closest('.masthead') ? 'masthead' : link.closest('.toc') ? 'toc'
+    : link.closest('section')?.classList[0] || 'page';
+  track('download_click', {download_location: where, download_outcome: touchDevice ? 'mac_note' : 'download'});
+}, true);
+
 // Menu
 const masthead = document.querySelector('.masthead');
 const toggle = masthead?.querySelector('.nav-toggle');
@@ -50,6 +62,7 @@ function macNote() {
   send.addEventListener('click', async () => {
     const url = 'https://dashledge.com/';
     try {
+      track('mac_note_share', {share_method: canShare ? 'share_sheet' : 'copy'});
       if (canShare) await navigator.share({title: 'Dashledge for Mac', url});
       else { await navigator.clipboard.writeText(url); send.textContent = 'Link copied'; }
     } catch { /* The share sheet was dismissed. */ }
