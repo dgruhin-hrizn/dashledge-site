@@ -442,6 +442,28 @@ section[id] { scroll-margin-top: 80px; }
 .dg-cross { stroke: rgb(243 239 231 / .5); stroke-width: 1.5; }
 .tip { margin-top: 30px; padding: 18px 22px; border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0; background: var(--paper-2); color: var(--ink-2); }
 .tip b { font-family: var(--display); color: var(--ink); }
+/* Comparison tables (what works on a Mac, the Mac apps), bullet lists and app entries in guides. */
+.works { padding: clamp(80px, 11vh, 130px) var(--gutter) 0; scroll-margin-top: 90px; }
+.works h2 { font-size: clamp(38px, 4.6vw, 68px); letter-spacing: -.045em; margin-bottom: 30px; }
+.works > .meta { margin-top: 16px; max-width: 80ch; color: var(--ink-3); }
+.compare-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: rgb(255 255 255 / .35); }
+.compare { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 16px; line-height: 1.45; }
+.compare th, .compare td { padding: 16px 18px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rule); }
+.compare thead th { font: 600 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); background: var(--paper-2); }
+.compare tbody th { font: 700 17px var(--display); color: var(--ink); }
+.compare tbody tr:last-child > * { border-bottom: 0; }
+.compare td { color: var(--ink-2); }
+.compare td.yes { color: var(--ink); }
+.compare td.yes::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+.compare td.no::before { content: "✕ "; color: var(--ink-3); }
+.compare tr.ours > * { background: rgb(217 88 28 / .07); }
+.chapter ul.steps.plain li::before { content: ""; top: 34px; left: 18px; width: 8px; height: 8px; background: var(--accent); }
+.app-list { display: grid; }
+.app-entry { padding: 24px 0; border-top: 1px solid var(--rule); }
+.app-entry:last-child { border-bottom: 1px solid var(--rule); }
+.app-entry h3 { font: 700 clamp(22px, 2vw, 28px)/1.2 var(--display); letter-spacing: -.02em; margin-bottom: 8px; }
+.app-entry p { color: var(--ink-2); max-width: 66ch; }
+.guide-faq { scroll-margin-top: 90px; }
 .mini-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
 .mini-presets .preset { width: auto; margin: 0; }
 .mini-presets .preset i.lit { background: var(--accent); }

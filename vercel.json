@@ -15,6 +15,14 @@
     {
       "source": "/xeneon-edge-mac",
       "destination": "/xeneon-edge-mac.html"
+    },
+    {
+      "source": "/xeneon-edge-touch-mac",
+      "destination": "/xeneon-edge-touch-mac.html"
+    },
+    {
+      "source": "/xeneon-edge-mac-apps",
+      "destination": "/xeneon-edge-mac-apps.html"
     }
   ],
   "headers": [
@@ -82,6 +90,16 @@
     {
       "source": "/xeneon-edge-mac.html",
       "destination": "/xeneon-edge-mac",
+      "permanent": true
+    },
+    {
+      "source": "/xeneon-edge-touch-mac.html",
+      "destination": "/xeneon-edge-touch-mac",
+      "permanent": true
+    },
+    {
+      "source": "/xeneon-edge-mac-apps.html",
+      "destination": "/xeneon-edge-mac-apps",
       "permanent": true
     }
   ],
