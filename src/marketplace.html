@@ -38,6 +38,7 @@
   <link rel="stylesheet" href="/site.css">
   <!-- build:jsonld -->
   <script type="module" src="/marketplace.js"></script>
+  <script type="module" src="/nav.js"></script>
 </head>
 <body class="market-page">
   <header class="masthead">
@@ -45,7 +46,10 @@
       <img src="/brand/dashledge-icon.svg" width="36" height="36" alt="">
       <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
     </a>
-    <nav aria-label="Sections">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg>
+    </button>
+    <nav id="site-nav" aria-label="Sections">
       <a href="/#live">Try it</a>
       <a href="/#widgets">Widgets</a>
       <a href="/marketplace" aria-current="page">Marketplace</a>
