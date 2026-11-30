@@ -273,3 +273,22 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
 `);
   console.log(`SEO: JSON-LD on 3 pages, ${listings.length} plugins prerendered, sitemap written (v${version})`);
 }
+
+// 7. Google Tag Manager, on the three public pages only (never the demo frames under
+// /app/ and /widget-view/, or demo.html). Production builds only, so Vercel previews and
+// local builds don't send hits; set GTM=1 to include it in another build.
+const GTM_ID = 'GTM-WWSFZJJF';
+if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
+  const head = `<link rel="preconnect" href="https://www.googletagmanager.com">
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>`;
+  const body = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
+  for (const page of ['index.html', 'marketplace.html', 'xeneon-edge-mac.html']) {
+    const path = join(out, page);
+    const html = await readFile(path, 'utf8');
+    const viewport = html.match(/<meta name="viewport"[^>]*>\n/);
+    const bodyTag = html.match(/<body[^>]*>\n?/);
+    if (!viewport || !bodyTag) throw new Error(`GTM: no viewport meta or <body> in ${page}`);
+    await writeFile(path, html.replace(viewport[0], `${viewport[0]}  ${head}\n`).replace(bodyTag[0], `${bodyTag[0]}  ${body}\n`));
+  }
+  console.log(`GTM: ${GTM_ID} on 3 pages`);
+}
