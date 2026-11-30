@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Use a Portable Touch Monitor with a Mac as a Touch Dashboard · Dashledge</title>
+  <meta name="description" content="Turn a portable USB-C touch monitor into a touch dashboard for your Mac. Which touchscreens work, how to set one up with Dashledge, and what touch does and doesn’t do on macOS.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://dashledge.com/touch-monitor-mac">
+  <meta name="author" content="Dashledge">
+  <meta name="application-name" content="Dashledge">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="Dashledge">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dashledge.com/touch-monitor-mac">
+  <meta property="og:title" content="Use a portable touch monitor as a Mac dashboard">
+  <meta property="og:description" content="Turn a USB-C touch monitor into a touch dashboard for your Mac: music, stats, calendar and your servers, a tap away.">
+  <meta property="og:image" content="https://dashledge.com/og.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dashledge on the XENEON EDGE: weather, Mac system stats, and mail with the calendar on three long touchscreens.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Use a portable touch monitor as a Mac dashboard">
+  <meta name="twitter:description" content="Turn a USB-C touch monitor into a touch dashboard for your Mac: music, stats, calendar and your servers, a tap away.">
+  <meta name="twitter:image" content="https://dashledge.com/og.png?v=2">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/brand/dashledge-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preload" href="/fonts/fonts.css" as="style">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <!-- build:jsonld -->
+  <script type="module" src="/guide.js"></script>
+  <script type="module" src="/nav.js"></script>
+</head>
+<body class="guide-page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Dashledge home">
+      <img src="/brand/dashledge-icon.svg" width="36" height="36" alt="">
+      <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg>
+    </button>
+    <nav id="site-nav" aria-label="Sections">
+      <a href="/#live">Try it</a>
+      <a href="/#widgets">Widgets</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/#plugins">Build one</a>
+      <a href="/xeneon-edge-mac">Mac setup</a>
+      <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a>
+      <a class="nav-get" data-download href="/download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="guide" aria-labelledby="guide-title">
+      <header class="guide-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dashledge</a> › <span aria-current="page">Touch monitors</span></nav>
+        <div class="guide-head">
+          <h1 id="guide-title">Turn a touch monitor into a Mac&nbsp;<span class="ledge">dashboard.</span></h1>
+          <div>
+            <p class="lede"><b>Dashledge isn’t only for the XENEON EDGE.</b> Since version 0.17 it can take over another touch monitor, such as a portable USB-C touchscreen, and fill it with a touch dashboard: your music, your Mac’s stats, your calendar and your servers. It works with any touch panel that connects to your Mac over USB as a standard touchscreen.</p>
+            <ul class="facts-row" aria-label="Before you start">
+              <li><b>USB</b><span>standard touchscreen</span></li>
+              <li><b>M1+</b><span>Apple silicon</span></li>
+              <li><b>$0</b><span>open source</span></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <section class="works" id="what-works" aria-labelledby="works-title">
+        <h2 id="works-title">What you get, and what you don’t</h2>
+        <div class="compare-wrap">
+          <table class="compare">
+            <thead><tr><th scope="col"></th><th scope="col">Touch monitor on its own</th><th scope="col">Touch monitor with Dashledge</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Picture</th><td class="yes">Yes, as an extra display</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Taps land where you touch</th><td class="no">No: macOS can’t tie a USB touchscreen to its own display</td><td class="yes">Yes, on the Dashledge dashboard</td></tr>
+              <tr><th scope="row">Widgets and pages you swipe between</th><td class="no">No</td><td class="yes">Yes: music, stats, weather, calendar, homelab and more</td></tr>
+              <tr><th scope="row">Touch for other apps on that screen</th><td>Depends on the monitor</td><td class="no">No: Dashledge holds the touch panel while it runs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta">Dashledge makes the monitor a touch dashboard. It doesn’t turn your whole Mac into a touchscreen: while Dashledge drives a panel, macOS gets no touch from it, and turning <b>Show on the Edge</b> off hands it back.</p>
+      </section>
+
+      <div class="guide-layout">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol>
+            <li><a href="#which">Which monitors work</a></li>
+            <li><a href="#setup">Set it up</a></li>
+            <li><a href="#shape">Shape and layout</a></li>
+          </ol>
+          <ul>
+            <li><a href="#what-works">What you get</a></li>
+            <li><a href="#questions">Questions</a></li>
+            <li><a href="/xeneon-edge-mac">The XENEON EDGE guide</a></li>
+          </ul>
+          <a class="button toc-get" data-download href="/download">Download for Mac</a>
+        </nav>
+
+        <div class="guide-main">
+          <section class="chapter" id="which" aria-labelledby="which-title">
+            <p class="chapter-num" aria-hidden="true">01</p>
+            <h2 id="which-title">Which touch monitors work</h2>
+            <p class="chapter-lede">What matters is how the touch panel talks to your Mac, not the brand or the size.</p>
+            <ul class="steps plain">
+              <li><b>Touch over USB.</b> The panel has to connect to the Mac over USB, either inside a single USB-C cable or with a separate USB cable beside HDMI.</li>
+              <li><b>A standard touchscreen.</b> It has to identify itself as a standard USB touchscreen, which most portable USB-C touch monitors do. A panel that only presents itself as a mouse isn’t listed.</li>
+              <li><b>The quick test.</b> Plug it in, open Dashledge’s Settings › <b>Display &amp; touch</b> and look under <b>Touch › Touchscreen</b>. If the panel appears there by name and USB ID, Dashledge can drive it.</li>
+            </ul>
+            <aside class="tip"><b>Tried one?</b> We haven’t tested every monitor. <a href="https://github.com/dgruhin-hrizn/dashledge/issues">Tell us on GitHub</a> which panel you used and how it went.</aside>
+          </section>
+
+          <section class="chapter" id="setup" aria-labelledby="setup-title">
+            <p class="chapter-num" aria-hidden="true">02</p>
+            <h2 id="setup-title">Set it up</h2>
+            <ol class="steps">
+              <li><b>Connect it.</b> One USB-C cable to a port that carries video (DisplayPort Alt Mode), or HDMI for the picture plus a USB cable for touch.</li>
+              <li><b>Arrange it.</b> In <b>System Settings › Displays</b>, keep it as an extended display and drag it where it sits on your desk.</li>
+              <li><b>Install Dashledge.</b> <a href="/download">Download it</a>, move <b>Dashledge.app</b> to Applications and open it.</li>
+              <li><b>Choose its screen.</b> In Settings › <b>Display &amp; touch</b>, turn on <b>Show on the Edge</b> and choose the monitor under <b>Display</b>.</li>
+              <li><b>Choose its panel.</b> Under <b>Touch › Touchscreen</b>, pick it from the list. Switching panels takes effect right away.</li>
+              <li><b>Turn on direct touch and test it.</b> Allow <b>Input Monitoring</b> when macOS asks, then use <b>Test touch</b> to check that taps land under your finger.</li>
+            </ol>
+            <aside class="tip"><b>Why isn’t it picked automatically?</b> Taking over a touchscreen takes it away from macOS, so <b>Automatic</b> only ever means a XENEON EDGE. Another monitor is used only when you choose it.</aside>
+          </section>
+
+          <section class="chapter" id="shape" aria-labelledby="shape-title">
+            <p class="chapter-num" aria-hidden="true">03</p>
+            <h2 id="shape-title">Shape and layout</h2>
+            <p class="chapter-lede">Dashledge’s pages are designed for the XENEON EDGE’s wide 32:9 strip, so the shape of your monitor changes how they fit.</p>
+            <ul class="steps plain">
+              <li><b>Full-screen widgets fill it.</b> A page with one widget, such as Weather, Spotify or Unraid, uses the whole display at any shape.</li>
+              <li><b>Split pages letterbox.</b> On a 16:9 screen, pages split into sections show smaller, with empty bands above and below.</li>
+              <li><b>Landscape is best.</b> Portrait runs, but widgets are designed for a wide panel.</li>
+            </ul>
+            <aside class="tip"><b>No touchscreen at all?</b> <b>Show Window Preview</b> runs the same dashboard in a resizable window on any screen, and <a href="/">the homepage demo</a> runs it in your browser.</aside>
+          </section>
+        </div>
+      </div>
+
+      <section class="faq guide-faq" id="questions" aria-labelledby="questions-title">
+        <div class="faq-head">
+          <h2 id="questions-title">Touch monitors on a Mac, answered.</h2>
+          <p>Before you plug one in. Using a XENEON EDGE? See <a href="/xeneon-edge-mac">its Mac guide</a>.</p>
+        </div>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>Does a touchscreen monitor work with a Mac?</h3>
+            <p>The picture does: macOS shows it as another display. Touch is the hard part, because macOS has no setting that ties a USB touchscreen to the display it’s built into, so taps tend to move the pointer on your main screen. Dashledge reads the panel itself and maps every tap to its own dashboard on that monitor.</p>
+          </div>
+          <div class="qa">
+            <h3>Will Dashledge make my whole Mac a touchscreen?</h3>
+            <p>No. It turns the monitor into a touch dashboard. Taps go to Dashledge’s pages on that screen, and while Dashledge holds the panel, other apps on that monitor don’t get touch.</p>
+          </div>
+          <div class="qa">
+            <h3>Which portable touch monitors does Dashledge support?</h3>
+            <p>Any whose touch panel connects over USB as a standard touchscreen. Check by plugging it in and looking for it under Settings › Display &amp; touch › Touch › Touchscreen in Dashledge.</p>
+          </div>
+          <div class="qa">
+            <h3>Can I use a 16:9 touch monitor?</h3>
+            <p>Yes. Full-screen widgets fill it. Pages split into sections are designed for a 32:9 strip, so on 16:9 they show smaller, with empty bands.</p>
+          </div>
+          <div class="qa">
+            <h3>Do I need a driver?</h3>
+            <p>No. Dashledge talks to the touch panel itself. macOS asks once for Input Monitoring.</p>
+          </div>
+          <div class="qa">
+            <h3>Is it free?</h3>
+            <p>Yes. Dashledge is free and open source under the MIT license, for Macs with Apple silicon.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="get" aria-labelledby="get-title">
+      <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
+      <h2 id="get-title"><a data-download href="/download">Download for&nbsp;Mac</a></h2>
+      <p>Free and open source. Needs a Mac with Apple silicon and a USB touch monitor, or just a window on the screen you have. <a href="/">Try it in your browser</a></p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR or Apple. CORSAIR, iCUE and XENEON EDGE are trademarks of CORSAIR. Mac, macOS and Apple silicon are trademarks of Apple Inc.</p>
+    <p><a href="/">Home</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-touch-mac">Fix touch on a Mac</a> · <a href="/homelab-dashboard-mac">Homelab dashboard</a> · <a href="/marketplace">Marketplace</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Homelab Dashboard for Mac: Unraid, Proxmox, Emby on a Touchscreen · Dashledge</title>
+  <meta name="description" content="Put your homelab on a touchscreen beside your Mac: Unraid, Proxmox, Emby, ComfyUI, Parallels Desktop, Frigate, Sonarr, Radarr, SNMP devices and more, live on a XENEON EDGE or USB-C touch monitor. Free and open source.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://dashledge.com/homelab-dashboard-mac">
+  <meta name="author" content="Dashledge">
+  <meta name="application-name" content="Dashledge">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="Dashledge">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dashledge.com/homelab-dashboard-mac">
+  <meta property="og:title" content="A homelab dashboard for your Mac’s touchscreen">
+  <meta property="og:description" content="Unraid, Proxmox, Emby, ComfyUI, Frigate, Sonarr, Radarr and more, live on a touchscreen beside your Mac.">
+  <meta property="og:image" content="https://dashledge.com/homelab/unraid.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="450">
+  <meta property="og:image:alt" content="Dashledge’s Unraid widget: array health, performance graphs, disk health and Docker containers.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A homelab dashboard for your Mac’s touchscreen">
+  <meta name="twitter:description" content="Unraid, Proxmox, Emby, ComfyUI, Frigate, Sonarr, Radarr and more, live on a touchscreen beside your Mac.">
+  <meta name="twitter:image" content="https://dashledge.com/homelab/unraid.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/brand/dashledge-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preload" href="/fonts/fonts.css" as="style">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <!-- build:jsonld -->
+  <script type="module" src="/guide.js"></script>
+  <script type="module" src="/nav.js"></script>
+</head>
+<body class="guide-page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Dashledge home">
+      <img src="/brand/dashledge-icon.svg" width="36" height="36" alt="">
+      <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg>
+    </button>
+    <nav id="site-nav" aria-label="Sections">
+      <a href="/#live">Try it</a>
+      <a href="/#widgets">Widgets</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/#plugins">Build one</a>
+      <a href="/xeneon-edge-mac">Mac setup</a>
+      <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a>
+      <a class="nav-get" data-download href="/download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="guide" aria-labelledby="guide-title">
+      <header class="guide-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dashledge</a> › <span aria-current="page">Homelab dashboard</span></nav>
+        <div class="guide-head">
+          <h1 id="guide-title">Your homelab, a tap&nbsp;<span class="ledge">away.</span></h1>
+          <div>
+            <p class="lede"><b>Dashledge puts your servers on a touchscreen beside your Mac.</b> Array health from Unraid, your Proxmox cluster, who’s streaming from Emby, ComfyUI renders, Frigate cameras and your Sonarr and Radarr queues, live on a CORSAIR XENEON EDGE or another USB-C touch monitor. No browser tabs, no Grafana to build, nothing to host.</p>
+            <ul class="facts-row" aria-label="At a glance">
+              <li><b>6</b><span>built-in server widgets</span></li>
+              <li><b>9</b><span>Marketplace plugins</span></li>
+              <li><b>$0</b><span>open source</span></li>
+            </ul>
+          </div>
+        </div>
+        <figure class="guide-shot">
+          <div class="feature-device"><div class="feature-glass"><img class="on" src="/homelab/unraid.jpg" width="1600" height="450" alt="Dashledge’s Unraid widget showing free space on the array, array I/O, disk health and Docker containers" fetchpriority="high"></div></div>
+          <figcaption>Unraid on the EDGE, with demo data. <a href="/?widget=unraid">Try it live</a></figcaption>
+        </figure>
+      </header>
+
+      <div class="guide-layout">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol>
+            <li><a href="#built-in">Built in</a></li>
+            <li><a href="#marketplace">From the Marketplace</a></li>
+            <li><a href="#safe">Your keys stay yours</a></li>
+          </ol>
+          <ul>
+            <li><a href="#questions">Questions</a></li>
+            <li><a href="/marketplace">Browse the Marketplace</a></li>
+          </ul>
+          <a class="button toc-get" data-download href="/download">Download for Mac</a>
+        </nav>
+
+        <div class="guide-main">
+          <section class="chapter" id="built-in" aria-labelledby="built-in-title">
+            <p class="chapter-num" aria-hidden="true">01</p>
+            <h2 id="built-in-title">Built into Dashledge</h2>
+            <p class="chapter-lede">Each connects in <b>Settings › Connections</b>, which tells you where to find the address and key. A widget can fill the whole screen or share a page with up to five others.</p>
+            <div class="app-list">
+              <div class="app-entry" id="unraid">
+                <h3>Unraid dashboard</h3>
+                <p>Array health and free space, parity, disk temperatures and alerts, storage I/O, CPU, memory and network, and your Docker containers by load. It reads from the <a href="https://github.com/tinkerologie/unraid-management-agent">Unraid Management Agent</a> plugin: install it from Apps in Unraid, then give Dashledge its address on port 8043, ending in <code>/api/v1/</code>, plus a token if you set one. <a href="/?widget=unraid">Try it live</a></p>
+              </div>
+              <div class="app-entry" id="proxmox">
+                <h3>Proxmox dashboard</h3>
+                <p>Cluster nodes with CPU and memory, running VMs and containers, cluster load over time, and GPU telemetry for the guests you choose. It connects with a Proxmox API token that has only the <b>PVEAuditor</b> role, so Dashledge can read and never change anything. Self-signed certificates work: add your cluster’s CA from <code>/etc/pve/pve-root-ca.pem</code>. <a href="/?widget=proxmox">Try it live</a></p>
+              </div>
+              <figure class="guide-shot inline">
+              <div class="feature-device"><div class="feature-glass"><img class="on" src="/homelab/proxmox.jpg" width="1600" height="450" alt="Dashledge’s Proxmox widget with running VMs, cluster load, utilization rings and three nodes" loading="lazy" decoding="async"></div></div>
+              <figcaption>Proxmox on the EDGE, with demo data.</figcaption>
+            </figure>
+              <div class="app-entry" id="emby">
+                <h3>Emby now playing</h3>
+                <p>Who’s watching what, on which device and at what bitrate, with artwork and playback controls, plus your libraries. It connects with an API key from Emby’s dashboard. <a href="/?widget=emby">Try it live</a></p>
+              </div>
+              <div class="app-entry" id="comfyui">
+                <h3>ComfyUI render monitor</h3>
+                <p>Render queues and worker activity for one or more ComfyUI machines, with GPU load and previews of each new image. Add each worker as its own connection, on port 8188; start ComfyUI with <code>--listen</code> if it runs on another machine. <a href="/?widget=comfy">Try it live</a></p>
+              </div>
+              <figure class="guide-shot inline">
+              <div class="feature-device"><div class="feature-glass"><img class="on" src="/homelab/comfy.jpg" width="1600" height="450" alt="Dashledge’s ComfyUI widget with two workers rendering, their GPUs and queues" loading="lazy" decoding="async"></div></div>
+              <figcaption>ComfyUI on the EDGE, with demo data.</figcaption>
+            </figure>
+              <div class="app-entry" id="omlx">
+                <h3>oMLX</h3>
+                <p>Live decode speed from your local <a href="https://github.com/jundot/omlx">oMLX</a> model server, memory split by loaded model, cache hits and a week of usage, with controls to load and unload models. <a href="/?widget=omlx">Try it live</a></p>
+              </div>
+              <div class="app-entry" id="parallels">
+                <h3>Parallels Desktop</h3>
+                <p>The virtual machines on your Mac: whether each is running, the load it puts on the Mac and a live screenshot, with start, suspend, shut down and snapshots a tap away. It uses Parallels’ command-line tool, which comes with the Pro and Business editions.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="chapter" id="marketplace" aria-labelledby="marketplace-title">
+            <p class="chapter-num" aria-hidden="true">02</p>
+            <h2 id="marketplace-title">From the Marketplace</h2>
+            <p class="chapter-lede">Free plugins you install from <b>Settings › Marketplace</b>. Each is reviewed before it’s listed and runs sandboxed. <a href="/marketplace">See them all with previews</a></p>
+            <ul class="steps plain">
+              <li><b>Frigate.</b> Live video from your Frigate cameras, one full size or several in a grid, with detections.</li>
+              <li><b>Sonarr and Radarr.</b> Your download queues with progress and time left, beside the episodes and movies coming up.</li>
+              <li><b>Downloads.</b> SABnzbd, NZBGet and qBittorrent queues in one place: speed, what’s left, pause and resume.</li>
+              <li><b>SNMP.</b> Traffic, load, memory, storage and health from switches, servers, UPSes and printers, over SNMP v2c or v3.</li>
+              <li><b>CrowdSec.</b> Live attacks on your servers on a threat map, with top attackers and bans.</li>
+              <li><b>Dispatcharr.</b> Live TV from your Dispatcharr, one channel or two side by side, with the guide.</li>
+              <li><b>Lutron Caseta.</b> Your lights by room, drawn as their dimmers, switches and Pico remotes, plus scenes and fans.</li>
+            </ul>
+            <aside class="tip"><b>Running something else?</b> Anyone can build a plugin for their own server, and <a href="https://github.com/dgruhin-hrizn/dashledge/blob/main/widgets/README.md">the widget guide</a> shows how. Most only need a manifest that names the server’s API.</aside>
+          </section>
+
+          <section class="chapter" id="safe" aria-labelledby="safe-title">
+            <p class="chapter-num" aria-hidden="true">03</p>
+            <h2 id="safe-title">Your keys stay yours</h2>
+            <ul class="steps plain">
+              <li><b>In the Keychain.</b> API keys and tokens are stored in the macOS Keychain, never in layouts or files.</li>
+              <li><b>Never shown to widgets.</b> Dashledge adds your key to each request itself, only for that server’s address, and scrubs any echo of it from the reply. Widget and plugin code never sees it.</li>
+              <li><b>Nothing in between.</b> Your Mac talks to your servers directly. There’s no Dashledge account and no cloud service.</li>
+              <li><b>Read-only where it can be.</b> The Proxmox setup uses an auditor token, so the dashboard can’t change your cluster.</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+
+      <section class="faq guide-faq" id="questions" aria-labelledby="questions-title">
+        <div class="faq-head">
+          <h2 id="questions-title">Homelab on a touchscreen, answered.</h2>
+          <p>Need the screen first? See <a href="/xeneon-edge-mac">the XENEON EDGE on a Mac</a> or <a href="/touch-monitor-mac">other touch monitors</a>.</p>
+        </div>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>Is there a Mac app that shows my Unraid server on a dashboard?</h3>
+            <p>Yes. Dashledge’s Unraid widget shows array health, disks, containers and activity, read from the Unraid Management Agent plugin, on a touchscreen beside your Mac or in a window.</p>
+          </div>
+          <div class="qa">
+            <h3>Can I monitor Proxmox from my Mac without opening the web UI?</h3>
+            <p>Yes. Dashledge shows your Proxmox nodes, VMs and guest GPU load live, using a read-only API token with the PVEAuditor role.</p>
+          </div>
+          <div class="qa">
+            <h3>Do I need Home Assistant, Grafana or Docker for this?</h3>
+            <p>No. Dashledge is a Mac app that talks to each server’s own API. There’s nothing to host or build.</p>
+          </div>
+          <div class="qa">
+            <h3>Do I need a touchscreen?</h3>
+            <p>No. It’s made for a XENEON EDGE or another USB touch monitor, but Show Window Preview runs the same dashboard in a window on any screen.</p>
+          </div>
+          <div class="qa">
+            <h3>Where are my API keys kept?</h3>
+            <p>In the macOS Keychain. Dashledge adds them to requests for that server only, and widget and plugin code never sees them.</p>
+          </div>
+          <div class="qa">
+            <h3>Is it free?</h3>
+            <p>Yes. Dashledge and every Marketplace plugin are free, and Dashledge is open source under the MIT license.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="get" aria-labelledby="get-title">
+      <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
+      <h2 id="get-title"><a data-download href="/download">Download for&nbsp;Mac</a></h2>
+      <p>Free and open source, for Macs with Apple silicon. Works with the XENEON EDGE, another USB-C touch monitor, or a window on the screen you have. <a href="/">Try it in your browser</a></p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR or Apple. CORSAIR, iCUE and XENEON EDGE are trademarks of CORSAIR. Mac, macOS and Apple silicon are trademarks of Apple Inc.</p>
+    <p><a href="/">Home</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-touch-mac">Fix touch on a Mac</a> · <a href="/touch-monitor-mac">Other touch monitors</a> · <a href="/marketplace">Marketplace</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a></p>
+  </footer>
+</body>
+</html>

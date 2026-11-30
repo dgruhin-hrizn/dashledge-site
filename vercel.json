@@ -23,6 +23,14 @@
     {
       "source": "/xeneon-edge-mac-apps",
       "destination": "/xeneon-edge-mac-apps.html"
+    },
+    {
+      "source": "/touch-monitor-mac",
+      "destination": "/touch-monitor-mac.html"
+    },
+    {
+      "source": "/homelab-dashboard-mac",
+      "destination": "/homelab-dashboard-mac.html"
     }
   ],
   "headers": [
@@ -100,6 +108,16 @@
     {
       "source": "/xeneon-edge-mac-apps.html",
       "destination": "/xeneon-edge-mac-apps",
+      "permanent": true
+    },
+    {
+      "source": "/touch-monitor-mac.html",
+      "destination": "/touch-monitor-mac",
+      "permanent": true
+    },
+    {
+      "source": "/homelab-dashboard-mac.html",
+      "destination": "/homelab-dashboard-mac",
       "permanent": true
     }
   ],
