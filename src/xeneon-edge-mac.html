@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>How to Use the CORSAIR XENEON EDGE on a Mac (macOS Setup Guide) · Dashledge</title>
-  <meta name="description" content="Set up the CORSAIR XENEON EDGE on macOS: connect it by USB-C or HDMI, arrange it in System Settings, make the touchscreen work on your Mac, and turn it into a touch dashboard with Dashledge.">
+  <title>Does the CORSAIR XENEON EDGE Work with a Mac? macOS Setup Guide · Dashledge</title>
+  <meta name="description" content="Yes, the CORSAIR XENEON EDGE works with a Mac, as a 2560 × 720 display over USB-C or HDMI. How to set it up on macOS, make its touchscreen work, and what replaces iCUE’s widgets on a Mac.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://dashledge.com/xeneon-edge-mac">
   <meta name="author" content="Dashledge">
@@ -67,7 +67,7 @@
         <div class="guide-head">
           <h1 id="guide-title">Use the CORSAIR XENEON EDGE on a&nbsp;<span class="ledge">Mac.</span></h1>
           <div>
-            <p class="lede">The XENEON EDGE is a 14.5-inch, 2560 by 720 touchscreen that sits under your monitor. macOS treats it as one more display. Here’s how to connect it, make its touchscreen work on your Mac, and give it something worth looking at.</p>
+            <p class="lede"><b>Yes, the XENEON EDGE works with a Mac.</b> macOS treats the 14.5-inch, 2560 by 720 touchscreen as one more display, over USB-C or HDMI. Two things don’t come with it: touch that lands on the EDGE, and CORSAIR’s iCUE widgets, which are Windows only. Here’s how to connect it, make its touchscreen work on your Mac, and give it something worth looking at.</p>
             <ul class="facts-row" aria-label="Before you start">
               <li><b>10</b><span>minutes</span></li>
               <li><b>M1+</b><span>Apple silicon</span></li>
@@ -81,6 +81,23 @@
         </figure>
       </header>
 
+      <section class="works" id="what-works" aria-labelledby="works-title">
+        <h2 id="works-title">What works on a Mac</h2>
+        <div class="compare-wrap">
+          <table class="compare">
+            <thead><tr><th scope="col">XENEON EDGE feature</th><th scope="col">Mac on its own</th><th scope="col">Mac with Dashledge</th><th scope="col">Windows with iCUE</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Picture, 2560 × 720 at 60 Hz</th><td class="yes">Yes, over USB-C or HDMI</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Touch that lands on the EDGE</th><td class="no">No: taps land on the main display</td><td class="yes">Yes, mapped by Dashledge</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Widgets and dashboards</th><td class="no">No: iCUE for macOS doesn’t support the EDGE</td><td class="yes">Yes: music, stats, weather, calendar, homelab</td><td class="yes">Yes, iCUE widgets</td></tr>
+              <tr><th scope="row">Swipe between pages</th><td class="no">No</td><td class="yes">Yes, from the bezel</td><td class="yes">Yes</td></tr>
+              <tr><th scope="row">Price</th><td>—</td><td class="yes">Free, open source</td><td>Free</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta">CORSAIR says the EDGE works with macOS as an extra touchscreen display but isn’t supported by iCUE for macOS (<a href="https://www.corsair.com/us/en/p/monitors/cc-9011306-ww/xeneon-edge-14-5-lcd-touchscreen-cc-9011306-ww">CORSAIR’s product page and FAQ</a>). Other Mac apps for the EDGE are compared in <a href="/xeneon-edge-mac-apps">XENEON EDGE apps for Mac</a>.</p>
+      </section>
+
       <div class="guide-layout">
         <nav class="toc" aria-label="On this page">
           <p class="toc-label">On this page</p>
@@ -91,8 +108,11 @@
             <li><a href="#other-monitors">Another touch monitor</a></li>
           </ol>
           <ul>
+            <li><a href="#what-works">What works on a Mac</a></li>
             <li><a href="#specs">At a glance</a></li>
+            <li><a href="#questions">Questions</a></li>
             <li><a href="#buy">Where to buy</a></li>
+            <li><a href="/xeneon-edge-touch-mac">Touch not working?</a></li>
           </ul>
           <a class="button toc-get" data-download href="/download">Download for Mac</a>
         </nav>
@@ -165,6 +185,7 @@
                 <text x="70" y="124" class="dg-note light start">The circle lands under your finger.</text>
               </svg>
             </figure>
+            <aside class="tip"><b>Taps still landing in the wrong place?</b> See <a href="/xeneon-edge-touch-mac">XENEON EDGE touch not working on a Mac</a> for the fixes, one at a time.</aside>
             <aside class="tip"><b>Using a different touch monitor?</b> Dashledge 0.17 and later can take over another USB-C or USB touchscreen. See <a href="#other-monitors">Use another touch monitor</a>.</aside>
             <aside class="tip"><b>No touchscreen at all?</b> <b>Show Window Preview</b> runs the same dashboard in a resizable window on any screen.</aside>
           </section>
@@ -216,6 +237,39 @@
         </dl>
       </section>
 
+      <section class="faq guide-faq" id="questions" aria-labelledby="questions-title">
+        <div class="faq-head">
+          <h2 id="questions-title">XENEON EDGE and macOS, answered.</h2>
+          <p>The questions Mac owners ask before and after plugging it in.</p>
+        </div>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>Does the CORSAIR XENEON EDGE work with a Mac?</h3>
+            <p>Yes. macOS shows the XENEON EDGE as an extra 2560 by 720 display over USB-C with DisplayPort Alt Mode, or over HDMI. Touch and widgets need an app: Dashledge adds both, for free.</p>
+          </div>
+          <div class="qa">
+            <h3>Does the XENEON EDGE work with a MacBook?</h3>
+            <p>Yes. Any MacBook Air or MacBook Pro with a USB-C or Thunderbolt port that carries video can drive it, and one USB-C cable carries the picture and touch together. Dashledge runs on Macs with Apple silicon (M1 or later).</p>
+          </div>
+          <div class="qa">
+            <h3>Does iCUE work with the XENEON EDGE on macOS?</h3>
+            <p>No. CORSAIR says the XENEON EDGE isn’t supported by iCUE for macOS, so iCUE’s widgets and dashboards for the EDGE are Windows only. On a Mac, an app such as Dashledge puts widgets on it.</p>
+          </div>
+          <div class="qa">
+            <h3>Why does a tap on the XENEON EDGE click my main display?</h3>
+            <p>macOS can’t tie a USB touchscreen to a particular display, so it maps the EDGE’s touch panel onto your main screen. Dashledge takes the panel over and maps each tap to the EDGE itself. <a href="/xeneon-edge-touch-mac">The touch fix, step by step</a></p>
+          </div>
+          <div class="qa">
+            <h3>Do I need a driver for the XENEON EDGE on a Mac?</h3>
+            <p>Not for the picture. For touch, Dashledge reads the panel itself, with nothing else to install or build. It asks once for Input Monitoring in System Settings.</p>
+          </div>
+          <div class="qa">
+            <h3>Can I use one USB-C cable?</h3>
+            <p>Yes, if the port on your Mac carries video (DisplayPort Alt Mode, which every Thunderbolt port does). One cable then carries the picture and touch. With HDMI, add the USB-C cable for touch.</p>
+          </div>
+        </div>
+      </section>
+
       <section class="buy" id="buy" aria-labelledby="buy-title">
         <div>
           <h2 id="buy-title">Don’t have one yet?</h2>
@@ -245,7 +299,7 @@
   <footer class="colophon">
     <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
     <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR. CORSAIR and XENEON EDGE are trademarks of CORSAIR. Mac, macOS and Apple silicon are trademarks of Apple Inc.</p>
-    <p><a href="/">Home</a> · <a href="/marketplace">Marketplace</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a> · <a href="https://github.com/dgruhin-hrizn/dashledge/releases">Releases</a></p>
+    <p><a href="/">Home</a> · <a href="/xeneon-edge-touch-mac">Fix touch on a Mac</a> · <a href="/xeneon-edge-mac-apps">XENEON EDGE apps for Mac</a> · <a href="/marketplace">Marketplace</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a> · <a href="https://github.com/dgruhin-hrizn/dashledge/releases">Releases</a></p>
   </footer>
 </body>
 </html>

@@ -225,8 +225,22 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
   // The homepage FAQ, read from its own markup so the two never drift.
   const homeHtml = await readFile(join(out, 'index.html'), 'utf8');
   const strip = h => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
-  const faq = {'@type': 'FAQPage', '@id': SITE + '/#faq', mainEntity: [...homeHtml.matchAll(/<div class="qa">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
-    .map(([, q, a]) => ({'@type': 'Question', name: strip(q), acceptedAnswer: {'@type': 'Answer', text: strip(a)}}))};
+  // Each page's FAQ, read from its own markup so the two never drift.
+  const faqOf = (html, id) => ({'@type': 'FAQPage', '@id': id, mainEntity: [...html.matchAll(/<div class="qa">\s*<h3>([\s\S]*?)<\/h3>\s*<p>([\s\S]*?)<\/p>/g)]
+    .map(([, q, a]) => ({'@type': 'Question', name: strip(q), acceptedAnswer: {'@type': 'Answer', text: strip(a)}}))});
+  const faq = faqOf(homeHtml, SITE + '/#faq');
+  const pageHtml = file => readFile(join(out, file), 'utf8');
+  const crumbs = (...items) => ({'@type': 'BreadcrumbList', itemListElement: items.map(([name, path], i) =>
+    ({'@type': 'ListItem', position: i + 1, name, item: SITE + path}))});
+  // An article page: its headline, description and breadcrumb, about the EDGE and Dashledge.
+  const article = (path, type, headline, description, trail) => ({'@type': type, '@id': SITE + path + '#article', url: SITE + path,
+    headline, description, inLanguage: 'en-US', dateModified: today, image: [SITE + '/og.png?v=2'],
+    author: {'@id': SITE + '/#org'}, publisher: {'@id': SITE + '/#org'}, about: [{'@id': SITE + '/#edge'}, {'@id': SITE + '/#app'}],
+    isPartOf: {'@id': SITE + '/#website'}, breadcrumb: crumbs(['Dashledge', '/'], ['XENEON EDGE on Mac', '/xeneon-edge-mac'], [trail, path])});
+  const touch = article('/xeneon-edge-touch-mac', 'TechArticle', 'XENEON EDGE touch not working on a Mac? How to fix it',
+    'Why taps on the CORSAIR XENEON EDGE land on the main display in macOS, and how to make its touchscreen work on a Mac.', 'Touch not working');
+  const apps = article('/xeneon-edge-mac-apps', 'Article', 'XENEON EDGE apps for Mac: iCUE alternatives compared',
+    'iCUE doesn’t support the CORSAIR XENEON EDGE on macOS. The Mac apps that put widgets and a touch dashboard on it, compared.', 'Apps for Mac');
   const guide = {'@type': 'TechArticle', '@id': SITE + '/xeneon-edge-mac#article', url: SITE + '/xeneon-edge-mac',
     headline: 'How to use the CORSAIR XENEON EDGE on a Mac', inLanguage: 'en-US', dateModified: today,
     description: 'Connect the CORSAIR XENEON EDGE to a Mac, make its touchscreen work on macOS and turn it into a touch dashboard.',
@@ -258,7 +272,9 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
     await writeFile(path, html.replace('<!-- build:jsonld -->', ld({'@context': 'https://schema.org', '@graph': graph})));
   };
   await inject('index.html', [org, site, app, home, edge, faq]);
-  await inject('xeneon-edge-mac.html', [org, site, app, edge, guide]);
+  await inject('xeneon-edge-mac.html', [org, site, app, edge, guide, faqOf(await pageHtml('xeneon-edge-mac.html'), SITE + '/xeneon-edge-mac#faq')]);
+  await inject('xeneon-edge-touch-mac.html', [org, site, app, edge, touch, faqOf(await pageHtml('xeneon-edge-touch-mac.html'), SITE + '/xeneon-edge-touch-mac#faq')]);
+  await inject('xeneon-edge-mac-apps.html', [org, site, app, edge, apps, faqOf(await pageHtml('xeneon-edge-mac-apps.html'), SITE + '/xeneon-edge-mac-apps#faq')]);
   await inject('marketplace.html', [org, site, market]);
 
   // The Marketplace list in the HTML itself, for crawlers and for the first paint.
@@ -274,11 +290,13 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url><loc>${SITE}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><image:image><image:loc>${SITE}/og.png</image:loc></image:image></url>
   <url><loc>${SITE}/xeneon-edge-mac</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.9</priority><image:image><image:loc>${SITE}/guide/edge-weather.jpg</image:loc></image:image><image:image><image:loc>${SITE}/guide/edge-system.jpg</image:loc></image:image></url>
+  <url><loc>${SITE}/xeneon-edge-touch-mac</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>${SITE}/xeneon-edge-mac-apps</loc><lastmod>${today}</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>${SITE}/marketplace</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority><image:image><image:loc>${SITE}/og-marketplace.png</image:loc></image:image>${
     listings.flatMap(l => (l.previews || []).slice(0, 1)).map(p => `<image:image><image:loc>${SITE}${esc(p)}</image:loc></image:image>`).join('')}</url>
 </urlset>
 `);
-  console.log(`SEO: JSON-LD on 3 pages, ${listings.length} plugins prerendered, sitemap written (v${version})`);
+  console.log(`SEO: JSON-LD on 5 pages, ${listings.length} plugins prerendered, sitemap written (v${version})`);
 }
 
 // 7. Google Tag Manager, on the three public pages only (never the demo frames under
@@ -289,7 +307,8 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
   const head = `<link rel="preconnect" href="https://www.googletagmanager.com">
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');</script>`;
   const body = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
-  for (const page of ['index.html', 'marketplace.html', 'xeneon-edge-mac.html']) {
+  const GTM_PAGES = ['index.html', 'marketplace.html', 'xeneon-edge-mac.html', 'xeneon-edge-touch-mac.html', 'xeneon-edge-mac-apps.html'];
+  for (const page of GTM_PAGES) {
     const path = join(out, page);
     const html = await readFile(path, 'utf8');
     const viewport = html.match(/<meta name="viewport"[^>]*>\n/);
@@ -297,5 +316,5 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
     if (!viewport || !bodyTag) throw new Error(`GTM: no viewport meta or <body> in ${page}`);
     await writeFile(path, html.replace(viewport[0], `${viewport[0]}  ${head}\n`).replace(bodyTag[0], `${bodyTag[0]}  ${body}\n`));
   }
-  console.log(`GTM: ${GTM_ID} on 3 pages`);
+  console.log(`GTM: ${GTM_ID} on ${GTM_PAGES.length} pages`);
 }
