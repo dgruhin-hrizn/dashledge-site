@@ -1,3 +1,5 @@
+# Everyone may crawl, index and quote Dashledge's pages, including AI search and assistants.
+# No Content-Signal line: Lighthouse reports it as an unknown directive and marks this file invalid.
 User-agent: *
 Allow: /
 Disallow: /demo.html

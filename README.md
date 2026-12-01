@@ -28,6 +28,7 @@ Album covers (iTunes), TV posters (TheTVDB) and Marketplace screenshots are down
 | `src/` | The pages, styles and scripts, copied into `dist/` |
 | `src/edge/` | The demo host, its layout and per-widget fixtures |
 | `api/` | Vercel Functions: `/download` (newest macOS ZIP) and `/api/release` |
+| `/llms.txt`, `/*.md` (built) | Not in `src/`: the build writes `/llms.txt`, `/llms-full.txt` and a Markdown copy of every page for AI agents, served to `Accept: text/markdown` |
 | `tools/` | Artwork fetchers, share-card renderer (`npm run og`), screenshot helpers and `subset-fonts.py`, which narrows the variable fonts to the weights and sizes the site uses |
 | `build.mjs` | The build |
 
