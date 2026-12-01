@@ -275,9 +275,10 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     if (p.path === '/mac-system-monitor') await stat(join(out, 'app/system-look.js')).catch(() => {
       throw new Error('PAGES: /mac-system-monitor needs Dashledge 0.23 or later (app/system-look.js is missing)'); });
     if (p.path !== '/' && !vercel.rewrites.some(r => r.source === p.path && r.destination === '/' + p.file)) throw new Error(`PAGES: no rewrite ${p.path} → /${p.file} in vercel.json`);
-    // Agents asking for Markdown (Accept: text/markdown) get the page's .md copy (step 6b).
-    const md = p.path === '/' ? '/index.md' : p.path + '.md';
-    if (!vercel.rewrites.some(r => r.source === p.path && r.destination === md && r.has?.[0]?.key === 'accept')) throw new Error(`PAGES: no Markdown rewrite ${p.path} → ${md} in vercel.json`);
+    // Agents asking for Markdown (Accept: text/markdown) get the page's .md copy (step 6b). Not
+    // the home page: Vercel serves index.html before any rewrite, so / links /index.md instead.
+    const md = p.path + '.md';
+    if (p.path !== '/' && !vercel.rewrites.some(r => r.source === p.path && r.destination === md && r.has?.[0]?.key === 'accept')) throw new Error(`PAGES: no Markdown rewrite ${p.path} → ${md} in vercel.json`);
   }
 }
 
