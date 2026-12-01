@@ -35,6 +35,10 @@
     {
       "source": "/mac-system-monitor",
       "destination": "/mac-system-monitor.html"
+    },
+    {
+      "source": "/setup",
+      "destination": "/setup.html"
     }
   ],
   "headers": [
@@ -127,6 +131,11 @@
     {
       "source": "/mac-system-monitor.html",
       "destination": "/mac-system-monitor",
+      "permanent": true
+    },
+    {
+      "source": "/setup.html",
+      "destination": "/setup",
       "permanent": true
     }
   ],
