@@ -12,7 +12,8 @@ import {page, slot} from '../layout.js';
 import catalog from '../music-catalog.js';
 
 const art = name => new URL(`../art/music/${name}.svg`, import.meta.url).href;
-const cover = file => new URL(`../media/music/${file}`, import.meta.url).href;
+// The build serves every cover as WebP beside the original.
+const cover = file => new URL(`../media/music/${file.replace(/\.(jpe?g|png)$/i, ".webp")}`, import.meta.url).href;
 
 // A stable 22-character Spotify-style ID for each item.
 function sid(text) {

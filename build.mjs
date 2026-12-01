@@ -441,3 +441,64 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
   }
   console.log(`GTM: ${GTM_ID} on ${PAGES.length} pages`);
 }
+
+// 8. Images: every JPEG and PNG the pages show is served as WebP, with narrower copies for
+// phones (srcset), and the pages, the Marketplace listings and the demo's covers point at them.
+// Share cards (og:image, twitter:image), JSON-LD and the sitemap keep the originals, which
+// every crawler reads. The menu previews are already the size the menu shows, and swap by src.
+{
+  const sharp = (await import('sharp')).default;
+  const DIRS = ['guide', 'homelab', 'setup', 'system', 'menu', 'marketplace', 'marketplace-previews', 'edge/media/music'];
+  const WIDTHS = [480, 720, 960, 1280, 1920];
+  const files = [];
+  for (const dir of DIRS) {
+    const entries = await readdir(join(out, dir), {recursive: true}).catch(() => []);
+    for (const f of entries) if (/\.(jpe?g|png)$/i.test(f)) files.push(`/${dir}/${f}`);
+  }
+  const images = new Map(); // original URL → {webp, srcset}
+  const queue = [...files];
+  await Promise.all(Array.from({length: 6}, async () => {
+    for (let f; (f = queue.shift());) {
+      const base = f.replace(/\.(jpe?g|png)$/i, ''), input = await readFile(join(out, f));
+      const {width} = await sharp(input).metadata();
+      await sharp(input).webp({quality: 80, effort: 5}).toFile(join(out, base + '.webp'));
+      const set = [];
+      if (!f.startsWith('/menu/') && !f.startsWith('/edge/')) for (const w of WIDTHS.filter(w => w < width * 0.9)) {
+        await sharp(input).resize({width: w}).webp({quality: 80, effort: 5}).toFile(join(out, `${base}-${w}.webp`));
+        set.push(`${base}-${w}.webp ${w}w`);
+      }
+      images.set(f, {webp: base + '.webp', srcset: set.length ? [...set, `${base}.webp ${width}w`].join(', ') : ''});
+    }
+  }));
+  // How wide an image shows: the Marketplace's Edge is the column's width, the rest fill the
+  // page's text column (about 1300 px at most, nearly the full width on a phone).
+  const sizesFor = url => url.startsWith('/marketplace') ? '(min-width: 961px) 820px, 96vw' : '(min-width: 1440px) 1300px, 88vw';
+  const swap = url => images.get(url)?.webp || url;
+  const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  const rewrite = html => html
+    .replace(/<img\b[^>]*>/g, tag => {
+      const src = attr(tag, 'src'), image = images.get(src);
+      if (!image) return tag;
+      tag = tag.replace(` src="${src}"`, ` src="${image.webp}"`);
+      if (image.srcset && !attr(tag, 'srcset')) tag = tag.replace(/\s*\/?>$/, ` srcset="${image.srcset}" sizes="${attr(tag, 'sizes') || sizesFor(src)}">`);
+      return tag;
+    })
+    .replace(/\b(data-img|data-src)="([^"]+)"/g, (_, name, value) => `${name}="${swap(value)}"`);
+  for (const {file} of PAGES) {
+    const path = join(out, file);
+    await writeFile(path, rewrite(await readFile(path, 'utf8')));
+  }
+  try {
+    const file = join(out, 'marketplace/listings.json');
+    const listings = JSON.parse(await readFile(file, 'utf8'));
+    for (const l of listings) {
+      l.srcsets = (l.previews || []).map(p => images.get(p)?.srcset || '');
+      l.sizes = sizesFor('/marketplace');
+      l.previews = (l.previews || []).map(swap);
+    }
+    await writeFile(file, JSON.stringify(listings, null, 2));
+  } catch {}
+  let before = 0, after = 0;
+  for (const [f, {webp}] of images) { before += (await stat(join(out, f))).size; after += (await stat(join(out, webp))).size; }
+  console.log(`Images: ${images.size} as WebP (${(before / 1048576).toFixed(1)} MB → ${(after / 1048576).toFixed(1)} MB), with narrower copies for phones`);
+}
