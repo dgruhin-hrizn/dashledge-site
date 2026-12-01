@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plugin preview harness</title><meta name="robots" content="noindex">
+<style>html,body{margin:0;background:#000;overflow:hidden}iframe{display:block;width:2560px;height:720px;border:0}</style></head>
+<body><script type="module">
+// Hosts one first-party plugin view and gives it a recorded state and data over the same
+// postMessage protocol Dashledge uses. ?view=<entry>&shot=<json>. Unlike the app, the frame
+// isn't sandboxed: the sandboxed frame's messages didn't reach this harness under headless
+// Chrome, and this only renders screenshots of the official plugins on this Mac.
+const q = new URLSearchParams(location.search);
+const {state, data} = await (await fetch(q.get('shot'))).json();
+const frame = document.createElement('iframe');
+frame.src = q.get('view');
+document.body.append(frame);
+const post = message => frame.contentWindow.postMessage({dashledge: 1, ...message}, '*');
+addEventListener('message', e => {
+  if (e.source !== frame.contentWindow || e.data?.dashledge !== 1) return;
+  const m = e.data;
+  if (m.type === 'ready') {
+    post({type: 'state', state: {instanceID: 'preview', touchMode: false, viewport: 'native',
+      theme: {mode: 'dark', primary: '#edf0e6', accent: '#f88d4f'}, permissions: [], ...state}});
+    // A list is a series of readings, oldest first, as the connector emitted them over time.
+    (Array.isArray(data) ? data : [data]).forEach((d, i) => post({type: 'data', rev: i + 1, data: d, error: null}));
+  } else if (m.id) post({type: 'reply', id: m.id, value: null});
+});
+</script></body></html>

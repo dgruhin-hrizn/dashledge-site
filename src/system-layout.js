@@ -27,9 +27,13 @@ export function normalize(raw = {}) {
 }
 export const sectionCount = preset => LAYOUTS.find(([id]) => id === preset)[2].reduce((a, b) => a + b, 0);
 // Each section's size on the EDGE, in its 2560 × 720 pixels: [[width, height], …] in slot order.
+// Featured gives its first column two thirds of the width, as ui/model.js regions() does.
 export function sectionSizes(preset) {
-  const cols = LAYOUTS.find(([id]) => id === preset)[2];
-  return cols.flatMap(rows => Array.from({length: rows}, () => [Math.round(2560 / cols.length), Math.round(720 / rows)]));
+  const cols = LAYOUTS.find(([id]) => id === preset)[2], units = preset === 'Featured' ? 3 : cols.length;
+  return cols.flatMap((rows, i) => {
+    const share = (preset === 'Featured' && i === 0 ? 2 : 1) / units;
+    return Array.from({length: rows}, () => [Math.round(2560 * share), Math.round(720 / rows)]);
+  });
 }
 // The widgets in each section: the lead first, then the others in order, round again if needed.
 export function kindsFor(state) {
