@@ -12,6 +12,7 @@
     "og": "node build.mjs && node tools/og/render.mjs"
   },
   "dependencies": {
+    "esbuild": "^0.25.12",
     "sharp": "^0.34.5"
   }
 }

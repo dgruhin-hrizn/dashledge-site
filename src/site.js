@@ -72,9 +72,12 @@ function boot() {
   fit();
 }
 
-// Start the dashboard as it nears the viewport.
+// Start the dashboard as it nears the viewport, once the page itself has loaded and the
+// browser is idle, so the demo never holds up the page's first paint or its first tap.
+const settled = new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r, {once: true})))
+  .then(() => new Promise(r => ('requestIdleCallback' in window ? requestIdleCallback(r, {timeout: 1200}) : setTimeout(r, 200))));
 new IntersectionObserver(entries => {
-  for (const e of entries) if (e.isIntersecting) boot();
+  for (const e of entries) if (e.isIntersecting) settled.then(boot);
 }, {rootMargin: '400px'}).observe(glass);
 
 
@@ -284,7 +287,7 @@ import('/market.js').then(async ({listings, byline, detailsUrl, icon, previewer}
     if (byHand) { clearInterval(auto); auto = 0; }
     chosen = i;
     const l = all[i];
-    items.forEach((b, j) => b.setAttribute('aria-selected', j === i));
+    items.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
     view.show(l);
     $('#feature-label').textContent = byHand ? l.category : 'Featured';
     $('#feature-name').textContent = l.title;
@@ -297,7 +300,7 @@ import('/market.js').then(async ({listings, byline, detailsUrl, icon, previewer}
   all.forEach((l, i) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
-    b.type = 'button'; b.className = 'listing'; b.role = 'option';
+    b.type = 'button'; b.className = 'listing';
     const text = document.createElement('span'); text.className = 'l-text';
     text.innerHTML = '<span class="l-head"><b></b></span><span class="l-sum"></span><span class="l-meta"></span>';
     text.querySelector('b').textContent = l.title;

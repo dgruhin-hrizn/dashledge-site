@@ -32,7 +32,9 @@ for (const l of all) {
     const t = document.createElement('button');
     t.type = 'button'; t.className = 'mp-thumb';
     t.setAttribute('aria-label', `${l.title}, preview ${i + 1}`);
-    t.style.backgroundImage = `url("${src}")`;
+    // A thumbnail needs only the build's narrowest copy, the first in the listing's srcset.
+    const small = l.srcsets?.[i]?.split(',')[0].trim().split(' ')[0];
+    t.style.backgroundImage = `url("${small || src}")`;
     t.onclick = () => view.go(i);
     thumbs.append(t);
   });

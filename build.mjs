@@ -11,6 +11,7 @@
 //   node build.mjs --app ../edge-workbench   a local checkout (or DASHLEDGE_APP)
 // Set GITHUB_TOKEN to lift GitHub's anonymous API rate limit (shared build machines hit it).
 import {cp, mkdir, readFile, readdir, rm, writeFile, stat, rename} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -392,8 +393,9 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   }
 
   // The Marketplace list in the HTML itself, for crawlers and for the first paint.
-  const items = listings.map(l => `<article class="mp-item" id="${esc(l.id)}"><div class="mp-shots"><div class="feature-device"><div class="feature-glass">${
-    l.previews?.[0] ? `<img class="on" src="${esc(l.previews[0])}" alt="${esc(l.title)} on the Edge" width="2560" height="720">` : ''}</div></div></div>` +
+  // Only the first listing's preview loads up front; the rest wait until they're near the screen.
+  const items = listings.map((l, n) => `<article class="mp-item" id="${esc(l.id)}"><div class="mp-shots"><div class="feature-device"><div class="feature-glass">${
+    l.previews?.[0] ? `<img class="on" src="${esc(l.previews[0])}" alt="${esc(l.title)} on the Edge" width="2560" height="720"${n ? ' loading="lazy"' : ''} decoding="async">` : ''}</div></div></div>` +
     `<div class="mp-info"><div class="mp-head"><div><h2>${esc(l.title)}</h2><span class="badge${l.firstParty ? ' first' : ''}">by ${esc(byline(l))}</span></div></div>` +
     `<p class="mp-sum">${esc(l.summary)}</p><p class="mp-how">Install it from <b>Settings › Widgets › Marketplace</b> in Dashledge.</p>` +
     (l.homepage ? `<a class="more dark" href="${esc(l.homepage)}">Source and docs</a>` : '') + `</div></article>`).join('');
@@ -460,14 +462,19 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
   await Promise.all(Array.from({length: 6}, async () => {
     for (let f; (f = queue.shift());) {
       const base = f.replace(/\.(jpe?g|png)$/i, ''), input = await readFile(join(out, f));
-      const {width} = await sharp(input).metadata();
-      await sharp(input).webp({quality: 80, effort: 5}).toFile(join(out, base + '.webp'));
+      const {width, height} = await sharp(input).metadata();
+      // A content hash on every URL, so the images can be cached for a year (vercel.json).
+      const v = '?v=' + createHash('sha1').update(input).digest('hex').slice(0, 8);
+      // The demo's album covers show at most about 400 px wide.
+      await (f.startsWith('/edge/media/music/') ? sharp(input).resize({width: 400, withoutEnlargement: true}) : sharp(input))
+        .webp({quality: 80, effort: 5}).toFile(join(out, base + '.webp'));
       const set = [];
       if (!f.startsWith('/menu/') && !f.startsWith('/edge/')) for (const w of WIDTHS.filter(w => w < width * 0.9)) {
         await sharp(input).resize({width: w}).webp({quality: 80, effort: 5}).toFile(join(out, `${base}-${w}.webp`));
-        set.push(`${base}-${w}.webp ${w}w`);
+        set.push(`${base}-${w}.webp${v} ${w}w`);
       }
-      images.set(f, {webp: base + '.webp', srcset: set.length ? [...set, `${base}.webp ${width}w`].join(', ') : ''});
+      images.set(f, {webp: base + '.webp' + (f.startsWith('/edge/') ? '' : v), width, height,
+        srcset: set.length ? [...set, `${base}.webp${v} ${width}w`].join(', ') : ''});
     }
   }));
   // How wide an image shows: the Marketplace's Edge is the column's width, the rest fill the
@@ -480,6 +487,8 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
       const src = attr(tag, 'src'), image = images.get(src);
       if (!image) return tag;
       tag = tag.replace(` src="${src}"`, ` src="${image.webp}"`);
+      // An image without both dimensions gets them from the file, so it reserves its space.
+      if (!attr(tag, 'height')) tag = tag.replace(/\s(width)="[^"]*"/, '').replace(/^<img\b/, `<img width="${image.width}" height="${image.height}"`);
       if (image.srcset && !attr(tag, 'srcset')) tag = tag.replace(/\s*\/?>$/, ` srcset="${image.srcset}" sizes="${attr(tag, 'sizes') || sizesFor(src)}">`);
       return tag;
     })
@@ -499,6 +508,36 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
     await writeFile(file, JSON.stringify(listings, null, 2));
   } catch {}
   let before = 0, after = 0;
-  for (const [f, {webp}] of images) { before += (await stat(join(out, f))).size; after += (await stat(join(out, webp))).size; }
+  for (const [f, {webp}] of images) { before += (await stat(join(out, f))).size; after += (await stat(join(out, webp.split('?')[0]))).size; }
   console.log(`Images: ${images.size} as WebP (${(before / 1048576).toFixed(1)} MB → ${(after / 1048576).toFixed(1)} MB), with narrower copies for phones`);
+}
+
+// 9. Speed: each page carries its CSS inline (minified), so nothing blocks its first paint, and
+// preloads the two fonts its text opens with. The site's and the demo's scripts are minified.
+{
+  const {transform} = await import('esbuild');
+  const fontsCss = await readFile(join(out, 'fonts/fonts.css'), 'utf8');
+  const css = (await transform(fontsCss + '\n' + await readFile(join(out, 'site.css'), 'utf8'), {loader: 'css', minify: true})).code.trim();
+  // The Latin faces: Familjen Grotesk for headings, Newsreader (upright) for the text.
+  const latin = (family, style) => fontsCss.match(new RegExp(`/\\* latin \\*/\\s*@font-face \\{[^}]*font-family: '${family}';[^}]*font-style: ${style};[^}]*src: url\\(([^)]+)\\)`))?.[1];
+  const preloads = [latin('Familjen Grotesk', 'normal'), latin('Newsreader', 'normal')];
+  if (preloads.some(p => !p)) throw new Error('Speed: no Latin face for Familjen Grotesk or Newsreader in fonts.css');
+  const links = /  <link rel="preload" href="\/fonts\/fonts.css" as="style">\n  <link rel="stylesheet" href="\/fonts\/fonts.css">\n  <link rel="stylesheet" href="\/site.css">\n/;
+  for (const {file} of PAGES) {
+    const path = join(out, file), html = await readFile(path, 'utf8');
+    if (!links.test(html)) throw new Error(`Speed: ${file} doesn't link fonts.css and site.css as expected`);
+    await writeFile(path, html.replace(links, () => preloads.map(p => `  <link rel="preload" href="${p}" as="font" type="font/woff2" crossorigin>\n`).join('') +
+      `  <style>${css.replace(/<\/style/gi, '<\\/style')}</style>\n`));
+  }
+  let before = 0, after = 0, count = 0;
+  for (const dir of ['', 'app', 'edge']) {
+    const entries = dir ? await readdir(join(out, dir), {recursive: true}) : await readdir(out);
+    for (const f of entries.filter(f => f.endsWith('.js'))) {
+      const path = join(out, dir, f), code = await readFile(path, 'utf8');
+      const min = (await transform(code, {loader: 'js', minify: true, target: 'es2022', legalComments: 'none'})).code;
+      before += code.length; after += min.length; count++;
+      await writeFile(path, min);
+    }
+  }
+  console.log(`Speed: CSS inline on ${PAGES.length} pages, ${count} scripts minified (${(before / 1024).toFixed(0)} KB → ${(after / 1024).toFixed(0)} KB)`);
 }

@@ -55,7 +55,7 @@ export function previewer(glass, {interval = 3600, onShot = null} = {}) {
     glass.replaceChildren();
     shots = (l.previews || []).map((src, i) => {
       const img = document.createElement('img');
-      img.src = src; img.alt = `${l.title} on the Edge`; img.decoding = 'async';
+      img.src = src; img.alt = `${l.title} on the Edge`; img.decoding = 'async'; img.loading = 'lazy';
       // The build's narrower copies, so a phone doesn't download the full 2560-wide shot.
       if (l.srcsets?.[i]) { img.srcset = l.srcsets[i]; img.sizes = l.sizes; }
       if (i === 0) img.className = 'on';
