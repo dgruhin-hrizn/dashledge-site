@@ -512,23 +512,19 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
   console.log(`Images: ${images.size} as WebP (${(before / 1048576).toFixed(1)} MB → ${(after / 1048576).toFixed(1)} MB), with narrower copies for phones`);
 }
 
-// 9. Speed: each page carries its CSS inline (minified), so nothing blocks its first paint, and
-// preloads the two fonts its text opens with. The site's and the demo's scripts are minified.
+// 9. Speed: each page carries its CSS inline (minified), so nothing blocks its first paint. The
+// fonts aren't preloaded: text paints at once in the fallback and swaps in, and a preload put the
+// fonts in the way of the first paint (Lighthouse LCP 1.0 → 2.0–2.6 s on Vercel). The site's and
+// the demo's scripts are minified.
 {
   const {transform} = await import('esbuild');
   const fontsCss = await readFile(join(out, 'fonts/fonts.css'), 'utf8');
   const css = (await transform(fontsCss + '\n' + await readFile(join(out, 'site.css'), 'utf8'), {loader: 'css', minify: true})).code.trim();
-  // The Latin faces: Familjen Grotesk for headings, Newsreader (upright) for the text.
-  const latin = (family, style) => fontsCss.match(new RegExp(`/\\* latin \\*/\\s*@font-face \\{[^}]*font-family: '${family}';[^}]*font-style: ${style};[^}]*src: url\\(([^)]+)\\)`))?.[1];
-  const preloads = [latin('Familjen Grotesk', 'normal'), latin('Newsreader', 'normal')];
-  const PRELOAD_FONTS = false; // experiment: does preloading slow Lighthouse's LCP?
-  if (preloads.some(p => !p)) throw new Error('Speed: no Latin face for Familjen Grotesk or Newsreader in fonts.css');
   const links = /  <link rel="preload" href="\/fonts\/fonts.css" as="style">\n  <link rel="stylesheet" href="\/fonts\/fonts.css">\n  <link rel="stylesheet" href="\/site.css">\n/;
   for (const {file} of PAGES) {
     const path = join(out, file), html = await readFile(path, 'utf8');
     if (!links.test(html)) throw new Error(`Speed: ${file} doesn't link fonts.css and site.css as expected`);
-    await writeFile(path, html.replace(links, () => (PRELOAD_FONTS ? preloads.map(p => `  <link rel="preload" href="${p}" as="font" type="font/woff2" crossorigin>\n`).join('') : '') +
-      `  <style>${css.replace(/<\/style/gi, '<\\/style')}</style>\n`));
+    await writeFile(path, html.replace(links, () => `  <style>${css.replace(/<\/style/gi, '<\\/style')}</style>\n`));
   }
   let before = 0, after = 0, count = 0;
   for (const dir of ['', 'app', 'edge']) {
