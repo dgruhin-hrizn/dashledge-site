@@ -81,6 +81,7 @@
             <li><a href="#why">Why it happens</a></li>
             <li><a href="#fix">The fix</a></li>
             <li><a href="#still">Still not working?</a></li>
+            <li><a href="#whole-mac">Touch for your whole Mac?</a></li>
           </ol>
           <ul>
             <li><a href="#questions">Questions</a></li>
@@ -131,6 +132,24 @@
             <aside class="tip"><b>What about macOS 27?</b> Apple’s macOS 27 betas added touch features, and <a href="https://appleinsider.com/articles/26/11/04/macos-golden-gate-touch-features-work-with-external-displays-sidecar">AppleInsider reported in November 2026</a> that they worked with one of two third-party touch monitors it tested. Which external touchscreens macOS will support isn’t settled, so Dashledge keeps handling the EDGE’s touch itself.</aside>
             <aside class="tip"><b>Still stuck?</b> <a href="https://github.com/dgruhin-hrizn/dashledge/issues">Open an issue on GitHub</a> with your Mac model, macOS version and how the EDGE is connected.</aside>
           </section>
+
+          <section class="chapter" id="whole-mac" aria-labelledby="whole-mac-title">
+            <p class="chapter-num" aria-hidden="true">04</p>
+            <h2 id="whole-mac-title">Dashboard touch or whole-Mac touch?</h2>
+            <p class="chapter-lede">There are two ways to make the EDGE’s touch panel useful on a Mac, and they answer different questions. Pick the one that fits how you’ll use it.</p>
+            <div class="compare-wrap">
+              <table class="compare">
+                <thead><tr><th scope="col"></th><th scope="col">A dashboard app, like Dashledge</th><th scope="col">A touch driver, like Touchscreen Gestures</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">What a tap does</th><td>Taps the widget under your finger on the EDGE</td><td>Clicks the mouse pointer wherever you touch</td></tr>
+                  <tr><th scope="row">Your mouse pointer</th><td class="yes">Never moves</td><td>Jumps to each touch</td></tr>
+                  <tr><th scope="row">Tap any app’s window on the EDGE</th><td class="no">No, only the dashboard</td><td class="yes">Yes</td></tr>
+                  <tr><th scope="row">Widgets and pages</th><td class="yes">Yes</td><td class="no">No, bring your own windows</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <aside class="tip"><b>One at a time.</b> Both kinds of app take over the same touch panel, so only one can run. To switch from Dashledge to a driver, turn <b>Show on the Edge</b> off or quit Dashledge first, and quit the driver before turning Dashledge back on.</aside>
+          </section>
         </div>
       </div>
 
@@ -151,6 +170,14 @@
           <div class="qa">
             <h3>Do I need a touch driver for the XENEON EDGE on a Mac?</h3>
             <p>Not with Dashledge. It talks to the touch panel itself, with no kernel extension and nothing to build. macOS asks once for Input Monitoring.</p>
+          </div>
+          <div class="qa">
+            <h3>Can the XENEON EDGE be a touchscreen for my whole Mac?</h3>
+            <p>Not with Dashledge. It makes the EDGE a touch dashboard: taps go to its widgets, and other apps’ windows on the EDGE don’t get touch while it runs. For touch across the desktop, a touch driver that turns each touch into a mouse click, such as Touchscreen Gestures, is the other route. Only one of the two can hold the panel at a time.</p>
+          </div>
+          <div class="qa">
+            <h3>Can I use Touchscreen Gestures and Dashledge together?</h3>
+            <p>Not at the same time. Both take over the EDGE’s touch panel. Quit one before you turn the other on.</p>
           </div>
           <div class="qa">
             <h3>Does touch work over HDMI?</h3>
