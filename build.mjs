@@ -92,7 +92,7 @@ if (!(await readdir(tvCache).catch(() => [])).length) {
 }
 
 // 1. The marketing page and its assets.
-await cp(join(here, 'src'), out, {recursive: true, filter: src => !src.includes('/edge/snapshots')});
+await cp(join(here, 'src'), out, {recursive: true, filter: src => !src.includes('/edge/snapshots') && !src.endsWith('/_docs.html')});
 await mkdir(join(out, 'brand'), {recursive: true});
 for (const f of ['dashledge-icon.svg', 'dashledge-icon.png', 'dashledge-mark.svg', 'dashledge-wordmark.svg'])
   await cp(join(repo, 'docs/brand', f), join(out, 'brand', f));
@@ -216,7 +216,109 @@ const PAGES = [
   {file: 'homelab-dashboard-mac.html', path: '/homelab-dashboard-mac', priority: '0.8',
     images: ['/homelab/unraid.jpg', '/homelab/proxmox.jpg', '/homelab/comfy.jpg']},
   {file: 'marketplace.html', path: '/marketplace', freq: 'weekly', priority: '0.8', images: ['/og-marketplace.png']},
+  // The plugin docs, rendered from the released app's own author guides (step 6a).
+  {file: 'docs.html', path: '/docs', priority: '0.7', source: 'widgets/README.md'},
+  {file: 'docs/reference.html', path: '/docs/reference', priority: '0.6', source: 'widgets/example/README.md'},
 ];
+// 6a. The plugin docs: /docs (the walkthrough, widgets/README.md) and /docs/reference (the
+// manifest and API reference, widgets/example/README.md), from the same app release as the rest of
+// the site, so they describe what users can install. Links between the two stay on the site; links
+// to other files in the repository go to GitHub at that release's tag.
+const DOCS = {
+  '/docs': {title: 'Build plugins for Dashledge', heading: 'Build plugins for <span class="ledge">Dashledge.</span>', crumb: 'Docs',
+    description: 'How to build a Dashledge plugin: a widget for the XENEON EDGE or a touch monitor, with its manifest, view and optional connector. Set up, a walkthrough, real servers, artwork, live video and publishing to the Marketplace.'},
+  '/docs/reference': {title: 'Dashledge plugin reference: widget.json and APIs', heading: 'Plugin <span class="ledge">reference.</span>', crumb: 'Reference',
+    // In the example ZIP the guide opens by describing the ZIP; on the site it opens with this.
+    lede: 'Every <code>widget.json</code> field and every API a Dashledge plugin can use: the view API, capabilities, connector commands and the connector API.',
+    description: 'Reference for Dashledge plugin packages: every widget.json field, the view API (window.Dashledge), capabilities such as images, streams and media, connector commands, several connections and the connector API.'},
+};
+const appVersion = JSON.parse(await readFile(join(repo, 'package.json'), 'utf8')).version;
+{
+  const {Marked} = await import('marked');
+  const APP_REPO_URL = 'https://github.com/dgruhin-hrizn/dashledge';
+  const tag = 'v' + appVersion;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+  // GitHub's heading anchors, so the guides' own #links keep working.
+  const slugger = () => { const seen = new Map(); return text => {
+    let slug = text.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
+    const n = seen.get(slug) || 0; seen.set(slug, n + 1); return n ? `${slug}-${n}` : slug; }; };
+  const template = (await readFile(join(here, 'src/_docs.html'), 'utf8')).replace(/^<!--[\s\S]*?-->\n/, '');
+  const docs = PAGES.filter(p => p.source);
+  const sourceOf = path => docs.find(d => d.path === path).source;
+  for (const p of docs) {
+    const meta = DOCS[p.path];
+    let markdown = await readFile(join(repo, p.source), 'utf8');
+    const dir = p.source.split('/').slice(0, -1);
+    // Where a link in the guide goes on the site: the other guide, or GitHub at this release.
+    const target = href => {
+      if (/^([a-z]+:|#|\/)/i.test(href)) return href;
+      const [file, hash] = href.split('#');
+      const parts = [...dir];
+      for (const step of file.split('/')) step === '..' ? parts.pop() : step !== '.' && parts.push(step);
+      const resolved = parts.join('/');
+      const doc = docs.find(d => d.source === resolved);
+      return (doc ? doc.path : `${APP_REPO_URL}/blob/${tag}/${resolved}`) + (hash ? '#' + hash : '');
+    };
+    markdown = markdown
+      .replace(/^# .*\n+/, '')                                          // the page has its own h1
+      .replace(/^(- \[[^\]]+\]\(#[^)]+\)\n)+\n?/m, '')                 // its hand-written contents; the sidebar has them
+      .replace(/\[([^\]]*?)dgruhin-hrizn\/([^\]]*)\]/g, '[$1$2]')      // repo names in link text
+      .replace(/\(github\.com\/dgruhin-hrizn\/dashledge\)/g, '')
+      .replace(/see "Build widgets for Dashledge" in the `widgets` folder of the Dashledge repository on GitHub\s*\./,
+        'see [Build plugins for Dashledge](/docs).')
+      .replace(/^This ZIP is a working package/m, 'The example package is a working package')
+      .replace(/^This file is the reference/m, 'This page is the reference')
+      // A link whose text is the path of a published doc reads as the doc's name.
+      .replace(/\[`([^`\]]+\.md)`\]\(([^)#]+\.md)(#[^)]*)?\)/g, (m, text, href, hash = '') => {
+        const parts = [...dir]; for (const step of href.split('/')) step === '..' ? parts.pop() : step !== '.' && parts.push(step);
+        const doc = docs.find(d => d.source === parts.join('/'));
+        return doc ? `[${DOCS[doc.path].title.replace(/:.*/, '')}](${href}${hash})` : m;
+      });
+    const lede = meta.lede ? null : markdown.match(/^([^\n#-][^\n]+)\n/)?.[1];
+    if (lede) markdown = markdown.replace(lede, '').trimStart();
+    const slug = slugger(), toc = [];
+    const marked = new Marked({gfm: true, renderer: {
+      heading({tokens, depth}) {
+        const html = this.parser.parseInline(tokens), id = slug(html);
+        if (depth === 2) toc.push(`<li><a href="#${id}">${html.replace(/<\/?code>/g, '')}</a></li>`);
+        return `<h${depth} id="${id}">${html}</h${depth}>\n`;
+      },
+      link({href, title, tokens}) {
+        return `<a href="${esc(target(href))}"${title ? ` title="${esc(title)}"` : ''}>${this.parser.parseInline(tokens)}</a>`;
+      },
+    }});
+    let body = marked.parse(markdown);
+    // A #link to a bold run-in heading ("**Tell the user how to connect.**") rather than a real
+    // heading: give that paragraph the id, so the link lands (on GitHub it doesn't).
+    const ids = new Set([...body.matchAll(/ id="([^"]+)"/g)].map(m => m[1]));
+    for (const [, id] of body.matchAll(/href="#([^"]+)"/g)) {
+      if (ids.has(id)) continue;
+      body = body.replace(/<p><strong>([^<]+?)\.?<\/strong>/g, (m, text) =>
+        !ids.has(id) && slugger()(text.replace(/\.$/, '')) === id ? (ids.add(id), `<p id="${id}"><strong>${text}.</strong>`) : m);
+      if (!ids.has(id)) throw new Error(`Docs: ${p.path} links to #${id}, which isn't on the page`);
+    }
+    const lead = meta.lede || new Marked({gfm: true, renderer: {link({href, tokens}) { return `<a href="${esc(target(href))}">${this.parser.parseInline(tokens)}</a>`; }}}).parseInline(lede);
+    const crumbs = [['Dashledge', '/'], ['Docs', '/docs'], ...(p.path === '/docs' ? [] : [[meta.crumb, p.path]])];
+    const html = template
+      .replaceAll('{{title}}', esc(meta.title)).replaceAll('{{description}}', esc(meta.description)).replaceAll('{{path}}', p.path)
+      .replace('{{crumbs}}', crumbs.map(([name, href], i) => i === crumbs.length - 1 ? `<span aria-current="page">${name}</span>` : `<a href="${href}">${name}</a>`).join(' › '))
+      .replace('{{heading}}', meta.heading).replace('{{lede}}', lead).replace('{{version}}', esc(appVersion))
+      .replace('{{sourceUrl}}', `${APP_REPO_URL}/blob/${tag}/${p.source}`).replace('{{mdPath}}', p.path + '.md')
+      .replace('{{toc}}', toc.join(''))
+      .replace('{{docsNav}}', docs.map(d => `<li><a href="${d.path}"${d.path === p.path ? ' aria-current="page"' : ''}>${DOCS[d.path].title.replace(/:.*/, '')}</a></li>`).join(''))
+      .replace('{{body}}', body);
+    // The site never shows the maintainer's account name as text (it stays in links).
+    const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+    if (/hrizn/i.test(visible)) throw new Error(`Docs: ${p.path} shows "hrizn" as text: ${visible.match(/.{0,60}hrizn.{0,60}/i)[0]}`);
+    await mkdir(dirname(join(out, p.file)), {recursive: true});
+    await writeFile(join(out, p.file), html);
+    // Its Markdown copy is the guide itself, with the same links (step 6b keeps it).
+    p.markdown = `# ${meta.title}\n\n> ${meta.description}\n\nSource: https://dashledge.com${p.path} (Dashledge ${appVersion})\n\n${lede || lead.replace(/<\/?code>/g, '`')}\n\n` +
+      markdown.replace(/\]\(([^)\s]+)\)/g, (_, href) => `](${target(href).replace(/^\//, 'https://dashledge.com/')})`) + '\n';
+  }
+  console.log(`Docs: ${docs.map(d => d.path).join(', ')} from Dashledge ${appVersion}`);
+}
+
 // The masthead menu, written into every page at <!-- build:nav -->. Each group opens a panel
 // whose preview (src/menu, from tools/menu-images.mjs) follows the link under the pointer.
 // On narrow screens the groups fold into the menu sheet as lists.
@@ -236,7 +338,7 @@ const MENU = [
   ]},
   {id: 'plugins', label: 'Marketplace', links: [
     {href: '/marketplace', title: 'Browse the Marketplace', text: 'Sports, cameras, Sonarr, Radarr, live TV and more.', img: 'marketplace'},
-    {href: '/#plugins', title: 'Build a plugin', text: 'Bring any server to the Edge as a plugin.', img: 'build'},
+    {href: '/docs', title: 'Build a plugin', text: 'The plugin docs: a walkthrough and the full reference.', img: 'build'},
     {href: 'https://github.com/dgruhin-hrizn/dashledge-official-plugins', title: 'Plugin source', text: 'Every first-party plugin, open on GitHub.', img: 'plugins'},
   ]},
 ];
@@ -386,7 +488,11 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     'Every Dashledge Settings screen, explained: put it on the XENEON EDGE or a touch monitor, turn on touch, keep the Dock off it, build pages and connect services.', 'Set up Dashledge'),
     image: ['edge-system', 'display-on', 'overview'].map(n => `${SITE}/setup/${n}.jpg`), proficiencyLevel: 'Beginner',
     breadcrumb: crumbs(['Dashledge', '/'], ['Set up Dashledge', '/setup'])};
-  const own = {'setup.html': [app, edge, setup], 'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
+  const docArticle = p => ({...article(p.path, 'TechArticle', DOCS[p.path].title, DOCS[p.path].description, ''),
+    about: [{'@id': SITE + '/#app'}], proficiencyLevel: 'Expert',
+    breadcrumb: crumbs(['Dashledge', '/'], ['Docs', '/docs'], ...(p.path === '/docs' ? [] : [[DOCS[p.path].crumb, p.path]]))});
+  const own = {'docs.html': [app, docArticle(PAGES.find(p => p.path === '/docs'))],
+    'docs/reference.html': [app, docArticle(PAGES.find(p => p.path === '/docs/reference'))], 'setup.html': [app, edge, setup], 'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
     'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab],
     'marketplace.html': [market]};
   for (const p of PAGES) {
@@ -452,7 +558,8 @@ ${PAGES.map(p => {
     const body = md.translate(main)
       .replace(/\]\(\/(?!\/)/g, `](${SITE}/`)          // absolute links, so the file stands alone
       .replace(/\n{3,}/g, '\n\n').trim();
-    const doc = `# ${title}\n\n> ${description}\n\nSource: ${SITE}${p.path}\n\n${body}\n`;
+    const doc = p.markdown || `# ${title}\n\n> ${description}\n\nSource: ${SITE}${p.path}\n\n${body}\n`;
+    await mkdir(dirname(join(out, mdName(p))), {recursive: true});
     await writeFile(join(out, mdName(p)), doc);
     pages.push({...p, title, description, doc});
     // Let agents that read HTML find the Markdown copy.
@@ -480,7 +587,7 @@ Key facts:
 
 Each page is also available as Markdown at the link below, or by requesting its URL with \`Accept: text/markdown\`.
 
-${pages.map(line).join('\n')}
+${pages.filter(p => !p.source).map(line).join('\n')}
 
 ## Marketplace plugins
 
@@ -488,8 +595,9 @@ ${listings.map(l => `- [${l.title}](${SITE}/marketplace#${l.id}) (${l.firstParty
 
 ## Build a plugin
 
-- [Building a widget package](${APP}/blob/main/widgets/README.md): manifest, view, SDK, data and actions, connectors and capabilities, for authors outside the project.
-- [Example package](${APP}/blob/main/widgets/example/README.md): the reference plugin that ships in the downloadable example.
+- [Build plugins for Dashledge](${SITE}/docs.md): the walkthrough. Set up, your first plugin, choosing how a widget gets data, a worked example, connectors, real servers, artwork and live video, designing for the Edge, and publishing.
+- [Plugin reference](${SITE}/docs/reference.md): every widget.json field, the view API (\`window.Dashledge\`), capabilities, connector commands and the connector API.
+- [TypeScript declarations](${APP}/blob/v${appVersion}/widgets/example/dashledge.d.ts): every API a plugin can call.
 - [Widget packages, in depth](${APP}/blob/main/docs/widget-packages.md): how packages load, talk to Dashledge, store per-placement state and are trusted.
 - [Submitting to the Marketplace](https://github.com/dgruhin-hrizn/dashledge-plugins/blob/main/CONTRIBUTING.md): how a plugin gets reviewed and listed.
 

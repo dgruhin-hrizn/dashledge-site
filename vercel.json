@@ -94,6 +94,28 @@
       "destination": "/setup.md"
     },
     {
+      "source": "/docs",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/docs.md"
+    },
+    {
+      "source": "/docs/reference",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/docs/reference.md"
+    },
+    {
       "source": "/download",
       "destination": "/api/download"
     },
@@ -128,6 +150,14 @@
     {
       "source": "/setup",
       "destination": "/setup.html"
+    },
+    {
+      "source": "/docs",
+      "destination": "/docs.html"
+    },
+    {
+      "source": "/docs/reference",
+      "destination": "/docs/reference.html"
     }
   ],
   "headers": [
@@ -265,6 +295,16 @@
     {
       "source": "/setup.html",
       "destination": "/setup",
+      "permanent": true
+    },
+    {
+      "source": "/docs.html",
+      "destination": "/docs",
+      "permanent": true
+    },
+    {
+      "source": "/docs/reference.html",
+      "destination": "/docs/reference",
       "permanent": true
     }
   ]
