@@ -6,7 +6,7 @@ The live Edge on the homepage is the real app. The build downloads Dashledge's d
 
 ## Build
 
-Needs Node 22 or later. There are no dependencies to install.
+Needs Node 22 or later. Run `npm ci` once: the build uses `sharp` to serve every image as WebP, with narrower copies for phones.
 
 ```sh
 npm run build                       # the app's latest release, the same version /download serves

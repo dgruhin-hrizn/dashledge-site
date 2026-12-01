@@ -2,11 +2,16 @@
   "name": "dashledge-site",
   "private": true,
   "type": "module",
-  "engines": {"node": "22.x || 24.x || 26.x"},
+  "engines": {
+    "node": "22.x || 24.x || 26.x"
+  },
   "scripts": {
     "build": "node build.mjs",
     "build:local": "node build.mjs --app ../edge-workbench",
     "serve": "python3 -m http.server 8817 --directory dist",
     "og": "node build.mjs && node tools/og/render.mjs"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
   }
 }
