@@ -56,9 +56,11 @@ def main():
     before = after = 0
     for block in re.findall(r'@font-face \{[^}]*\}', css):
         family = re.search(r"font-family: '([^']+)'", block).group(1)
-        name = re.search(r'url\(/fonts/([^)]+)\)', block).group(1)
-        if family not in KEEP:
+        url = re.search(r'url\(/fonts/([^)]+)\)', block)
+        # Local fallbacks ('Newsreader Fallback') have no file to narrow.
+        if family not in KEEP or not url:
             continue
+        name = url.group(1)
         path = FONTS / name
         data = narrow(path, KEEP[family])
         if data is None:

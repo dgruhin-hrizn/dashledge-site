@@ -13,8 +13,8 @@
   --night-ink: #f3efe7;
   --night-2: rgb(243 239 231 / .66);
   --gutter: clamp(20px, 4vw, 64px);
-  --display: "Familjen Grotesk", ui-sans-serif, sans-serif;
-  --serif: "Newsreader", Georgia, serif;
+  --display: "Familjen Grotesk", "Familjen Grotesk Fallback", ui-sans-serif, sans-serif;
+  --serif: "Newsreader", "Newsreader Fallback", Georgia, serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; }
