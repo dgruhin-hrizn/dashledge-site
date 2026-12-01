@@ -20,6 +20,7 @@ document.addEventListener('click', e => {
   const link = e.target.closest('a[href^="https://github.com/"]');
   if (!link) return;
   const where = link.closest('.masthead') ? 'masthead' : link.closest('.colophon') ? 'footer'
+    : link.closest('.star-note') ? 'download_note'
     : link.closest('.mp-item') ? 'marketplace_listing' : link.closest('section')?.classList[0] || 'page';
   const path = new URL(link.href).pathname.split('/').filter(Boolean);
   track('github_click', {link_url: link.href, github_repo: path.slice(0, 2).join('/'), github_location: where});
@@ -169,6 +170,63 @@ if (touchDevice) {
     const n = macNote();
     n.hidden = false;
     n.querySelector('button').focus();
+  });
+}
+
+// After a download starts on a Mac: how to install it, and a request for a star on GitHub. It
+// shows only after a click on Download, never takes focus, and stays away once someone stars
+// (for good) or closes it (for a month).
+const STAR_KEY = 'dashledge-star-note';
+const starNoteSnoozed = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem(STAR_KEY) || 'null');
+    return v?.starred || (v?.closed && Date.now() - v.closed < 30 * 864e5);
+  } catch { return false; }
+};
+const rememberStarNote = v => { try { localStorage.setItem(STAR_KEY, JSON.stringify(v)); } catch {} };
+let starNote;
+function showStarNote() {
+  if (!starNote) {
+    starNote = document.createElement('aside');
+    starNote.className = 'star-note';
+    starNote.setAttribute('aria-labelledby', 'star-note-title');
+    starNote.setAttribute('role', 'status');
+    const title = document.createElement('p');
+    title.id = 'star-note-title';
+    title.className = 'star-note-title';
+    title.textContent = 'Your download has started';
+    const install = document.createElement('p');
+    install.textContent = 'Open the ZIP and drag Dashledge into your Applications folder.';
+    const ask = document.createElement('p');
+    ask.textContent = 'Dashledge is free and open source. If you like it, a star on GitHub helps other Mac owners find it.';
+    const actions = document.createElement('div');
+    actions.className = 'star-note-actions';
+    const star = document.createElement('a');
+    star.className = 'button light';
+    star.href = 'https://github.com/dgruhin-hrizn/dashledge';
+    star.target = '_blank';
+    star.rel = 'noopener';
+    star.insertAdjacentHTML('afterbegin', '<svg class="gh-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>');
+    star.append('Star on GitHub');
+    star.addEventListener('click', () => { rememberStarNote({starred: Date.now()}); starNote.hidden = true; });
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'button ghost';
+    close.textContent = 'Close';
+    close.addEventListener('click', () => { rememberStarNote({closed: Date.now()}); starNote.hidden = true; });
+    actions.append(star, close);
+    starNote.append(title, install, ask, actions);
+    document.body.append(starNote);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !starNote.hidden) close.click(); });
+  }
+  starNote.hidden = false;
+  track('star_note_shown', {});
+}
+if (!touchDevice) {
+  document.addEventListener('click', e => {
+    if (!e.target.closest('a[data-download]') || starNoteSnoozed()) return;
+    // Let the download start first.
+    setTimeout(showStarNote, 600);
   });
 }
 
