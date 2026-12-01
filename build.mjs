@@ -521,12 +521,13 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
   // The Latin faces: Familjen Grotesk for headings, Newsreader (upright) for the text.
   const latin = (family, style) => fontsCss.match(new RegExp(`/\\* latin \\*/\\s*@font-face \\{[^}]*font-family: '${family}';[^}]*font-style: ${style};[^}]*src: url\\(([^)]+)\\)`))?.[1];
   const preloads = [latin('Familjen Grotesk', 'normal'), latin('Newsreader', 'normal')];
+  const PRELOAD_FONTS = false; // experiment: does preloading slow Lighthouse's LCP?
   if (preloads.some(p => !p)) throw new Error('Speed: no Latin face for Familjen Grotesk or Newsreader in fonts.css');
   const links = /  <link rel="preload" href="\/fonts\/fonts.css" as="style">\n  <link rel="stylesheet" href="\/fonts\/fonts.css">\n  <link rel="stylesheet" href="\/site.css">\n/;
   for (const {file} of PAGES) {
     const path = join(out, file), html = await readFile(path, 'utf8');
     if (!links.test(html)) throw new Error(`Speed: ${file} doesn't link fonts.css and site.css as expected`);
-    await writeFile(path, html.replace(links, () => preloads.map(p => `  <link rel="preload" href="${p}" as="font" type="font/woff2" crossorigin>\n`).join('') +
+    await writeFile(path, html.replace(links, () => (PRELOAD_FONTS ? preloads.map(p => `  <link rel="preload" href="${p}" as="font" type="font/woff2" crossorigin>\n`).join('') : '') +
       `  <style>${css.replace(/<\/style/gi, '<\\/style')}</style>\n`));
   }
   let before = 0, after = 0, count = 0;
