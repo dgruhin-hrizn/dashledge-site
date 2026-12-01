@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "installCommand": "",
   "buildCommand": "node build.mjs",
   "outputDirectory": "dist",
   "rewrites": [
@@ -138,6 +139,5 @@
       "destination": "/setup",
       "permanent": true
     }
-  ],
-  "installCommand": ""
+  ]
 }
