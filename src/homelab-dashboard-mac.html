@@ -97,7 +97,7 @@
           <section class="chapter" id="built-in" aria-labelledby="built-in-title">
             <p class="chapter-num" aria-hidden="true">01</p>
             <h2 id="built-in-title">Built into Dashledge</h2>
-            <p class="chapter-lede">Each connects in <b>Settings › Connections</b>, which tells you where to find the address and key. A widget can fill the whole screen or share a page with up to five others.</p>
+            <p class="chapter-lede">Each connects in <b>Settings › Connections</b>, which tells you where to find the address and key. A widget can fill the whole screen or share a page with others.</p>
             <div class="app-list">
               <div class="app-entry" id="unraid">
                 <h3>Unraid dashboard</h3>
@@ -117,7 +117,7 @@
               </div>
               <div class="app-entry" id="comfyui">
                 <h3>ComfyUI render monitor</h3>
-                <p>Render queues and worker activity for one or more ComfyUI machines, with GPU load and previews of each new image. Add each worker as its own connection, on port 8188; start ComfyUI with <code>--listen</code> if it runs on another machine. <a href="/?widget=comfy">Try it live</a></p>
+                <p>Render queues and worker activity for one or two ComfyUI machines, with GPU load and previews of each new image. Add each worker as its own connection, on port 8188; start ComfyUI with <code>--listen</code> if it runs on another machine. <a href="/?widget=comfy">Try it live</a></p>
               </div>
               <figure class="guide-shot inline">
               <div class="feature-device"><div class="feature-glass"><img class="on" src="/homelab/comfy.jpg" width="1600" height="450" alt="Dashledge’s ComfyUI widget with two workers rendering, their GPUs and queues" loading="lazy" decoding="async"></div></div>
@@ -154,7 +154,7 @@
             <p class="chapter-num" aria-hidden="true">03</p>
             <h2 id="safe-title">Your keys stay yours</h2>
             <ul class="steps plain">
-              <li><b>In the Keychain.</b> API keys and tokens are stored in the macOS Keychain, never in layouts or files.</li>
+              <li><b>Encrypted on your Mac.</b> API keys and tokens are encrypted in Dashledge’s store, with its key in the macOS Keychain, and never saved in layouts.</li>
               <li><b>Never shown to widgets.</b> Dashledge adds your key to each request itself, only for that server’s address, and scrubs any echo of it from the reply. Widget and plugin code never sees it.</li>
               <li><b>Nothing in between.</b> Your Mac talks to your servers directly. There’s no Dashledge account and no cloud service.</li>
               <li><b>Read-only where it can be.</b> The Proxmox setup uses an auditor token, so the dashboard can’t change your cluster.</li>
@@ -187,7 +187,7 @@
           </div>
           <div class="qa">
             <h3>Where are my API keys kept?</h3>
-            <p>In the macOS Keychain. Dashledge adds them to requests for that server only, and widget and plugin code never sees them.</p>
+            <p>Encrypted on your Mac, with the key in the macOS Keychain. Dashledge adds them to requests for that server only, and widget and plugin code never sees them.</p>
           </div>
           <div class="qa">
             <h3>Is it free?</h3>

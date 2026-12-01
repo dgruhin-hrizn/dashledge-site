@@ -154,6 +154,21 @@ await writeFile(join(out, 'edge/fixtures/index.js'),
 
 console.log(`Built ${packages.length} widget packages into ${out}`);
 
+// An image's pixel size from its PNG or JPEG header.
+async function imageSize(file) {
+  const b = await readFile(file);
+  if (b.readUInt32BE(0) === 0x89504e47) return {width: b.readUInt32BE(16), height: b.readUInt32BE(20)};
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    for (let i = 2; i < b.length - 9;) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const marker = b[i + 1], length = b.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return {width: b.readUInt16BE(i + 7), height: b.readUInt16BE(i + 5)};
+      i += 2 + length;
+    }
+  }
+  throw new Error('Unknown image format: ' + file);
+}
+
 // 5. The Marketplace section reads the .media-cache/marketplace/ (gitignored), filled from the
 // registry by tools/fetch-marketplace.mjs. Fetch it when empty; offline, the section hides itself.
 {
@@ -170,11 +185,14 @@ console.log(`Built ${packages.length} widget packages into ${out}`);
   try {
     const file = join(out, 'marketplace/listings.json');
     const listings = JSON.parse(await readFile(file, 'utf8'));
+    // A preview fills a 32:9 Edge, so a listing's own screenshot counts only when it's that
+    // wide (a compact or tile shot would be cropped to a sliver). The site's own renders follow.
+    const wide = async file => { const size = await imageSize(join(out, 'marketplace', file)).catch(() => null); return !!size && size.width / size.height >= 3; };
     for (const l of listings) {
-      l.previews = (l.screenshots || []).filter(s => !/tile/.test(s)).map(s => '/marketplace/' + s);
-      if (l.previews.length) continue;
+      l.previews = [];
+      for (const s of l.screenshots || []) if (await wide(s)) l.previews.push('/marketplace/' + s);
       const dir = join(here, 'src/marketplace-previews', l.id);
-      try { l.previews = (await readdir(dir)).filter(f => /\.(jpe?g|png|webp)$/.test(f)).sort().map(f => `/marketplace-previews/${l.id}/${f}`); } catch {}
+      try { l.previews.push(...(await readdir(dir)).filter(f => /\.(jpe?g|png|webp)$/.test(f)).sort().map(f => `/marketplace-previews/${l.id}/${f}`)); } catch {}
     }
     await writeFile(file, JSON.stringify(listings, null, 2));
   } catch {}
@@ -241,12 +259,12 @@ const PAGES = [
     featureList: ['Touch support for the CORSAIR XENEON EDGE on macOS', 'Direct touch for other USB-C touch monitors', 'Spotify and Apple Music controls', 'Live Mac CPU, GPU, memory and network stats',
       'Weather, Mail, Calendar, Reminders and Shortcuts', 'Homelab widgets for Unraid, Proxmox, Emby, ComfyUI and Parallels Desktop', 'Marketplace plugins for Frigate, Sonarr, Radarr, SNMP devices and Lutron Caseta', 'Sandboxed plugin Marketplace'], ...(version ? {softwareVersion: version} : {}), downloadUrl: SITE + '/download',
     installUrl: SITE + '/download', license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true,
-    image: SITE + '/og.png', screenshot: SITE + '/og.png',
+    image: SITE + '/og.png?v=4', screenshot: SITE + '/og.png?v=4',
     offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock'},
     publisher: {'@id': SITE + '/#org'}, codeRepository: 'https://github.com/dgruhin-hrizn/dashledge'};
   const home = {'@type': 'WebPage', '@id': SITE + '/#page', url: SITE + '/', name: 'Dashledge: Touch Dashboard for the CORSAIR XENEON EDGE on Mac',
     isPartOf: {'@id': SITE + '/#website'}, about: [{'@id': SITE + '/#app'}, {'@id': SITE + '/#edge'}], inLanguage: 'en-US',
-    primaryImageOfPage: {'@type': 'ImageObject', url: SITE + '/og.png', width: 1200, height: 630}};
+    primaryImageOfPage: {'@type': 'ImageObject', url: SITE + '/og.png?v=4', width: 1200, height: 630}};
   // The hardware the site is about (CORSAIR's product, described, not sold here).
   const edge = {'@type': 'Thing', '@id': SITE + '/#edge', name: 'CORSAIR XENEON EDGE',
     alternateName: 'XENEON EDGE', sameAs: 'https://www.corsair.com/us/en/p/monitors/cc-9011306-ww/xeneon-edge-14-5-lcd-touchscreen-cc-9011306-ww',
@@ -263,7 +281,7 @@ const PAGES = [
     ({'@type': 'ListItem', position: i + 1, name, item: SITE + path}))});
   // An article page: its headline, description and breadcrumb, about the EDGE and Dashledge.
   const article = (path, type, headline, description, trail) => ({'@type': type, '@id': SITE + path + '#article', url: SITE + path,
-    headline, description, inLanguage: 'en-US', dateModified: today, image: [SITE + '/og.png?v=3'],
+    headline, description, inLanguage: 'en-US', dateModified: today, image: [SITE + '/og.png?v=4'],
     author: {'@id': SITE + '/#org'}, publisher: {'@id': SITE + '/#org'}, about: [{'@id': SITE + '/#edge'}, {'@id': SITE + '/#app'}],
     isPartOf: {'@id': SITE + '/#website'}, breadcrumb: crumbs(['Dashledge', '/'], ['XENEON EDGE on Mac', '/xeneon-edge-mac'], [trail, path])});
   const touch = article('/xeneon-edge-touch-mac', 'TechArticle', 'XENEON EDGE touch not working on a Mac? How to fix it',
@@ -280,7 +298,7 @@ const PAGES = [
   const guide = {'@type': 'TechArticle', '@id': SITE + '/xeneon-edge-mac#article', url: SITE + '/xeneon-edge-mac',
     headline: 'How to use the CORSAIR XENEON EDGE on a Mac', inLanguage: 'en-US', dateModified: today,
     description: 'Connect the CORSAIR XENEON EDGE to a Mac, make its touchscreen work on macOS and turn it into a touch dashboard.',
-    image: [SITE + '/guide/edge-weather.jpg', SITE + '/guide/edge-system.jpg', SITE + '/og.png?v=3'], author: {'@id': SITE + '/#org'}, publisher: {'@id': SITE + '/#org'},
+    image: [SITE + '/guide/edge-weather.jpg', SITE + '/guide/edge-system.jpg', SITE + '/og.png?v=4'], author: {'@id': SITE + '/#org'}, publisher: {'@id': SITE + '/#org'},
     about: [{'@id': SITE + '/#edge'}, {'@id': SITE + '/#app'}], proficiencyLevel: 'Beginner',
     isPartOf: {'@id': SITE + '/#website'},
     breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [

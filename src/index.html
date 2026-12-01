@@ -17,8 +17,8 @@
   <meta property="og:url" content="https://dashledge.com/">
   <meta property="og:title" content="Dashledge: a touch dashboard for the XENEON EDGE on Mac">
   <meta property="og:description" content="Turn the CORSAIR XENEON EDGE into a touch dashboard for macOS. Free, open source, for Apple silicon. Try the real app in your browser.">
-  <meta property="og:image" content="https://dashledge.com/og.png?v=3">
-  <meta property="og:image:secure_url" content="https://dashledge.com/og.png?v=3">
+  <meta property="og:image" content="https://dashledge.com/og.png?v=4">
+  <meta property="og:image:secure_url" content="https://dashledge.com/og.png?v=4">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -26,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dashledge: a touch dashboard for the XENEON EDGE on Mac">
   <meta name="twitter:description" content="Turn the CORSAIR XENEON EDGE into a touch dashboard for macOS. Free, open source, for Apple silicon. Try the real app in your browser.">
-  <meta name="twitter:image" content="https://dashledge.com/og.png?v=3">
+  <meta name="twitter:image" content="https://dashledge.com/og.png?v=4">
   <meta name="twitter:image:alt" content="Dashledge on the XENEON EDGE: weather, Mac system stats, and mail with the calendar on three long touchscreens.">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/brand/dashledge-icon.svg" type="image/svg+xml">
@@ -135,7 +135,7 @@
       </div>
       <div class="layout-copy">
         <h2 id="layouts-title">One widget, or six.</h2>
-        <p>Give a widget the whole panel, or split a page into sections. Full-screen widgets draw at the panel’s real 2560 by 720, so type stays sharp and every control is a fingertip wide. Swipe in from the bezel to change pages, or tap the edge for the page picker.</p>
+        <p>Give a widget the whole panel, or split a page into sections. Full-screen widgets draw at the panel’s real 2560 by 720, so type stays sharp and every control is a fingertip wide. Swipe sideways to change pages, or tap the middle of the left edge for the page picker.</p>
         <p>Each placement keeps its own settings. You arrange it all live from Settings on your main display, and a floating preview stands in when the Edge isn’t plugged in.</p>
         <p class="aside"><b>Standing it up?</b> Dashledge can run the Edge in portrait, but today’s widgets are designed for the wide panel. Vertical layouts are coming.</p>
       </div>
@@ -160,19 +160,19 @@
       <ul class="listings" id="listings" role="listbox" aria-label="Marketplace plugins"></ul>
       <div class="market-foot">
         <a class="button" href="/marketplace">Browse the Marketplace</a>
-        <p class="submit">Built something? <a href="/marketplace#list-yours">List it in the Marketplace</a>. <b>Submit to Marketplace…</b> in Dashledge packs it and opens the pull request for you.</p>
+        <p class="submit">Built something? <a href="/marketplace#list-yours">List it in the Marketplace</a>. <b>Submit to Marketplace…</b> in Dashledge packs it and walks you through the release and the listing pull request.</p>
       </div>
     </section>
 
     <section class="plugins" id="plugins" aria-labelledby="plugins-title">
       <div class="plugins-inner">
         <div class="plugins-copy">
-          <h2 id="plugins-title">Every widget is a plugin.</h2>
+          <h2 id="plugins-title">Build your own as a plugin.</h2>
           <p class="plugins-lede">A widget is a folder: a manifest, an HTML view and, when it needs one, a small connector. Give it a server’s address and a key, and Dashledge does the polling, the sign-in and the drawing.</p>
           <dl class="points">
             <div><dt>Sandboxed</dt><dd>Each view runs in an isolated frame with no network, no files and no other widgets. It gets what its manifest declares, nothing more.</dd></div>
             <div><dt>Declarative, or not</dt><dd>List the routes to poll and the actions a tap sends, and no plugin code runs outside the view. Need WebSockets or live video? Add a sandboxed connector.</dd></div>
-            <div><dt>Keys stay put</dt><dd>Credentials live in the macOS Keychain. Dashledge adds them on the connection’s own origin and scrubs any echo, so plugins never see them.</dd></div>
+            <div><dt>Keys stay put</dt><dd>Credentials are encrypted on your Mac with a key kept in the macOS Keychain. Dashledge adds them on the connection’s own origin and scrubs any echo, so plugins never see them.</dd></div>
             <div><dt>Shared</dt><dd>Install widgets built by Dashledge and by the community from the Marketplace, each reviewed before it’s listed.</dd></div>
           </dl>
           <a class="more" href="https://github.com/dgruhin-hrizn/dashledge/blob/main/widgets/README.md">Read the widget guide</a>

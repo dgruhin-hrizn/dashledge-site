@@ -34,7 +34,7 @@ const aliases = {music: 'spotify', nowplaying: 'spotify', player: 'spotify', met
   mac: 'system', stats: 'system', ai: 'plans', claude: 'plans', codex: 'plans', aiplans: 'plans', llm: 'omlx',
   mail: 'desk', calendar: 'desk', email: 'desk', mailcalendar: 'desk', stocks: 'markets', marketwatch: 'markets',
   todo: 'today', tasks: 'today', nas: 'unraid', server: 'unraid', homelab: 'proxmox', vm: 'proxmox', vms: 'proxmox',
-  render: 'comfy', jellyfin: 'emby', media: 'emby', movies: 'emby', tv: 'emby'};
+  render: 'comfy', media: 'emby', movies: 'emby', tv: 'emby'};
 function pageFor(value) {
   const want = slug(value);
   if (!want) return null;
@@ -174,7 +174,7 @@ for (const [page, title, text, src] of rows) {
   b.onclick = () => { go(page); $('#live').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'}); };
   li.append(b); index.append(li);
 }
-$('#also').textContent = 'Apple Music, Slack, Apple Photos, Parallels Desktop VMs, world clocks, a focus timer, Run-DMD, Ember, a JSON widget for your own endpoint, and whatever people build next.';
+$('#also').textContent = 'Apple Music, Slack, Apple Photos, Parallels Desktop VMs, battery and thermal state, network interfaces, storage volumes, world clocks, a focus timer, a scratchpad, Run-DMD with your own card image, Ember, a JSON widget for your own endpoint, and whatever people build next.';
 
 // ── Layout presets: light up one section after another ───────────────────────
 const cells = [...document.querySelectorAll('.preset i')];
