@@ -150,7 +150,7 @@ addEventListener('resize', () => requestAnimationFrame(fitImmersive));
 const icon = id => packages.find(p => p.id === id)?.iconData;
 const rows = [
   ['spotify', 'Spotify', 'The cover, the queue, your playlists and a live spectrum. Skip a track without leaving your work.', '/app/widget-icons/spotify.svg'],
-  ['system', 'Mac instruments', 'CPU, GPU, memory, disk and network, with ninety seconds of history and every core.', '/app/widget-icons/cpu.svg'],
+  ['system', 'Mac instruments', 'CPU, GPU, memory, disk and network in three looks, with ninety seconds of history and every core.', '/app/widget-icons/cpu.svg'],
   ['weather', 'Weather', 'Conditions over a live sky, the next 24 hours with the chance of rain, and the week ahead.', icon('weather')],
   ['plans', 'AI Plan Monitor', 'How much of your Claude or Codex allowance is left, when it resets, and whether your pace runs it out first.', icon('plans')],
   ['omlx', 'oMLX', 'Your local model’s decode speed as it writes, memory by loaded model, a week of usage.', icon('omlx')],

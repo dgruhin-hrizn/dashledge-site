@@ -190,6 +190,8 @@ const PAGES = [
   {file: 'xeneon-edge-touch-mac.html', path: '/xeneon-edge-touch-mac'},
   {file: 'xeneon-edge-mac-apps.html', path: '/xeneon-edge-mac-apps'},
   {file: 'touch-monitor-mac.html', path: '/touch-monitor-mac', priority: '0.8'},
+  {file: 'mac-system-monitor.html', path: '/mac-system-monitor', priority: '0.8',
+    images: ['family', 'orbit', 'console'].map(look => `/system/${look}-five.jpg`)},
   {file: 'homelab-dashboard-mac.html', path: '/homelab-dashboard-mac', priority: '0.8',
     images: ['/homelab/unraid.jpg', '/homelab/proxmox.jpg', '/homelab/comfy.jpg']},
   {file: 'marketplace.html', path: '/marketplace', freq: 'weekly', priority: '0.8', images: ['/og-marketplace.png']},
@@ -200,6 +202,9 @@ const PAGES = [
     const html = await readFile(join(out, p.file), 'utf8').catch(() => '');
     if (!html.includes('<!-- build:jsonld -->')) throw new Error(`PAGES: ${p.file} is missing or has no <!-- build:jsonld -->`);
     if (!html.includes(`<link rel="canonical" href="https://dashledge.com${p.path}">`)) throw new Error(`PAGES: ${p.file} has no canonical for ${p.path}`);
+    // The preview runs the app's own system tiles: a build from an app before 0.23 would show the old cards.
+    if (p.path === '/mac-system-monitor') await stat(join(out, 'app/system-look.js')).catch(() => {
+      throw new Error('PAGES: /mac-system-monitor needs Dashledge 0.23 or later (app/system-look.js is missing)'); });
     if (p.path !== '/' && !vercel.rewrites.some(r => r.source === p.path && r.destination === '/' + p.file)) throw new Error(`PAGES: no rewrite ${p.path} → /${p.file} in vercel.json`);
   }
 }
@@ -256,7 +261,7 @@ const PAGES = [
     ({'@type': 'ListItem', position: i + 1, name, item: SITE + path}))});
   // An article page: its headline, description and breadcrumb, about the EDGE and Dashledge.
   const article = (path, type, headline, description, trail) => ({'@type': type, '@id': SITE + path + '#article', url: SITE + path,
-    headline, description, inLanguage: 'en-US', dateModified: today, image: [SITE + '/og.png?v=2'],
+    headline, description, inLanguage: 'en-US', dateModified: today, image: [SITE + '/og.png?v=3'],
     author: {'@id': SITE + '/#org'}, publisher: {'@id': SITE + '/#org'}, about: [{'@id': SITE + '/#edge'}, {'@id': SITE + '/#app'}],
     isPartOf: {'@id': SITE + '/#website'}, breadcrumb: crumbs(['Dashledge', '/'], ['XENEON EDGE on Mac', '/xeneon-edge-mac'], [trail, path])});
   const touch = article('/xeneon-edge-touch-mac', 'TechArticle', 'XENEON EDGE touch not working on a Mac? How to fix it',
@@ -273,7 +278,7 @@ const PAGES = [
   const guide = {'@type': 'TechArticle', '@id': SITE + '/xeneon-edge-mac#article', url: SITE + '/xeneon-edge-mac',
     headline: 'How to use the CORSAIR XENEON EDGE on a Mac', inLanguage: 'en-US', dateModified: today,
     description: 'Connect the CORSAIR XENEON EDGE to a Mac, make its touchscreen work on macOS and turn it into a touch dashboard.',
-    image: [SITE + '/guide/edge-weather.jpg', SITE + '/guide/edge-system.jpg', SITE + '/og.png?v=2'], author: {'@id': SITE + '/#org'}, publisher: {'@id': SITE + '/#org'},
+    image: [SITE + '/guide/edge-weather.jpg', SITE + '/guide/edge-system.jpg', SITE + '/og.png?v=3'], author: {'@id': SITE + '/#org'}, publisher: {'@id': SITE + '/#org'},
     about: [{'@id': SITE + '/#edge'}, {'@id': SITE + '/#app'}], proficiencyLevel: 'Beginner',
     isPartOf: {'@id': SITE + '/#website'},
     breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
@@ -300,7 +305,11 @@ const PAGES = [
     const html = await readFile(path, 'utf8');
     await writeFile(path, html.replace('<!-- build:jsonld -->', ld({'@context': 'https://schema.org', '@graph': graph})));
   };
-  const own = {'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
+  const system = {...article('/mac-system-monitor', 'TechArticle', 'Mac system monitor widgets for a touchscreen',
+    'Live CPU, GPU, memory, disk and network for your Mac in three looks, Family, Orbit and Console, on a XENEON EDGE or touch monitor.', 'System monitor'),
+    image: ['family', 'orbit', 'console'].map(look => `${SITE}/system/${look}-five.jpg`),
+    breadcrumb: crumbs(['Dashledge', '/'], ['System monitor', '/mac-system-monitor'])};
+  const own = {'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
     'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab],
     'marketplace.html': [market]};
   for (const p of PAGES) {

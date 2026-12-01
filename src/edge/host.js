@@ -66,4 +66,10 @@ export function seed(pageId) {
   localStorage.setItem('edge.current', pageId || layout.pages[0].id);
   localStorage.setItem(APPEARANCE, JSON.stringify({...appearance(), ...defaultColors}));
 }
+// Seed a layout of the page's own (the system widget preview builds one), without the demo's pages.
+// Writing it again later remounts the dashboard frame through the storage event.
+export function seedLayout(own, pageId) {
+  localStorage.setItem('edge-workbench.layout.v1', JSON.stringify(own));
+  localStorage.setItem('edge.current', pageId);
+}
 export {layout};

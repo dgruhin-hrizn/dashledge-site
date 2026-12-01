@@ -31,6 +31,10 @@
     {
       "source": "/homelab-dashboard-mac",
       "destination": "/homelab-dashboard-mac.html"
+    },
+    {
+      "source": "/mac-system-monitor",
+      "destination": "/mac-system-monitor.html"
     }
   ],
   "headers": [
@@ -118,6 +122,11 @@
     {
       "source": "/homelab-dashboard-mac.html",
       "destination": "/homelab-dashboard-mac",
+      "permanent": true
+    },
+    {
+      "source": "/mac-system-monitor.html",
+      "destination": "/mac-system-monitor",
       "permanent": true
     }
   ],
