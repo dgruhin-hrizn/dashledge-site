@@ -11,12 +11,21 @@ const PORTABLE_PANEL = {vendor: 0x222a, product: 0x0001, maker: '', name: 'Multi
 
 const dock = (state, extra = {}) => ({side: 'bottom', permission: 'Accessibility', autohide: false, status: {state, detail: ''}, ...extra});
 
-function display({enabled = true, connected = true, touch = 'on', displays = [STUDIO, EDGE], panels = [EDGE_PANEL], dockState = 'off', dockExtra} = {}) {
-  return {enabled, connected, size: connected ? '2560 × 720' : '', displays, touchscreens: panels,
+// Where macOS places each display, for the map at the top of Display & touch: the EDGE under the
+// left half of the main display, the portable monitor to its right.
+const PLACED = {studio: {x: 0, y: 0, main: true}, edge: {x: 0, y: 2880}, portable: {x: 5120, y: 1800}};
+const place = (list, at = {}) => list.map(d => ({...d, ...PLACED[d.id], ...at[d.id]}));
+
+function display({enabled = true, connected = true, touch = 'on', displays = [STUDIO, EDGE], panels = [EDGE_PANEL], dockState = 'off', dockExtra, on = 'edge', at: moved} = {}) {
+  const placed = place(displays, moved), at = placed.find(d => d.id === on);
+  return {enabled, connected, size: connected ? '2560 × 720' : '', displays: placed, edgeAt: enabled && at ? [at.x, at.y] : null, touchscreens: panels,
     touch: {state: touch, detail: ''}, dockLock: dock(dockState, dockExtra), width: 2560, height: 720, scale: 1};
 }
 const access = (overrides = {}) => ({inputMonitoring: 'allowed', dockControl: 'notAsked', photos: 'notAsked', calendars: 'allowed',
   reminders: 'allowed', automation: {mail: 'allowed', music: 'notAsked', spotify: 'allowed'}, ...overrides});
+
+// The Dock lock's dead end: a 1440p main display whose whole bottom edge the EDGE covers.
+const COVERED = {displays: [{...STUDIO, name: '27-inch Display', width: 2560, height: 1440}, EDGE], at: {edge: {x: 0, y: 1440}}};
 
 export const scenarios = {
   // This Mac › Display & touch, step by step.
@@ -24,9 +33,9 @@ export const scenarios = {
   'display-permission': {route: {tab: 'Display'}, general: {}, display: display({touch: 'needsPermission'}), access: access({inputMonitoring: 'denied'})},
   'display-on': {route: {tab: 'Display'}, general: {}, display: display(), access: access()},
   'display-other-monitor': {route: {tab: 'Display'}, general: {display: 'portable', touchVendor: PORTABLE_PANEL.vendor, touchProduct: PORTABLE_PANEL.product},
-    display: {...display({displays: [STUDIO, EDGE, PORTABLE], panels: [EDGE_PANEL, PORTABLE_PANEL]}), size: '1920 × 1080'}, access: access()},
+    display: {...display({displays: [STUDIO, EDGE, PORTABLE], panels: [EDGE_PANEL, PORTABLE_PANEL], on: 'portable'}), size: '1920 × 1080'}, access: access()},
   'dock-active': {route: {tab: 'Display'}, general: {dockLock: true}, display: display({dockState: 'active'}), access: access({dockControl: 'allowed'})},
-  'dock-arrangement': {route: {tab: 'Display'}, general: {dockLock: true}, display: display({dockState: 'noExposedEdge'}), access: access({dockControl: 'allowed'})},
+  'dock-arrangement': {route: {tab: 'Display'}, general: {dockLock: true}, display: display({dockState: 'noExposedEdge', ...COVERED}), access: access({dockControl: 'allowed'})},
   'dock-permission': {route: {tab: 'Display'}, general: {dockLock: true}, display: display({dockState: 'needsPermission'}), access: access({dockControl: 'notAsked'})},
   // The rest of Settings.
   'overview': {route: {tab: 'Overview'}, general: {}, display: display(), access: access()},
