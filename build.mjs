@@ -248,7 +248,7 @@ const navHtml = path => {
     const first = g.links[0];
     return `<div class="mm"><button class="mm-trigger${current ? ' current' : ''}" type="button" aria-expanded="false" aria-controls="mm-${g.id}">${g.label}${chevron}</button>` +
       `<div class="mm-panel" id="mm-${g.id}"><div class="mm-inner"><ul class="mm-links">${links}</ul>` +
-      `<figure class="mm-preview" aria-hidden="true"><img src="/menu/${first.img}.jpg" data-src="/menu/${first.img}.jpg" width="1040" height="585" alt="" loading="lazy" decoding="async"></figure>` +
+      `<figure class="mm-preview" aria-hidden="true"><img src="/menu/${first.img}.jpg" data-src="/menu/${first.img}.jpg" width="640" height="360" alt="" loading="lazy" decoding="async"></figure>` +
       `</div></div></div>`;
   }).join('\n      ');
   return `<nav id="site-nav" aria-label="Sections">\n      ${groups}\n` +

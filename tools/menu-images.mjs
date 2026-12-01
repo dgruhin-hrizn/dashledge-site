@@ -25,7 +25,7 @@ export const MENU_IMAGES = [
 
 await mkdir(join(src, 'menu'), {recursive: true});
 for (const [name, from, gravity] of MENU_IMAGES) {
-  execFileSync('magick', [join(src, from), '-resize', '1040x585^', '-gravity', gravity, '-extent', '1040x585',
+  execFileSync('magick', [join(src, from), '-resize', '640x360^', '-gravity', gravity, '-extent', '640x360',
     '-strip', '-quality', '80', '-interlace', 'Plane', join(src, 'menu', name + '.jpg')]);
   console.log('wrote src/menu/' + name + '.jpg');
 }
