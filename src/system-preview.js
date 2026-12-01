@@ -41,7 +41,7 @@ function group(id, options, key, label) {
     b.onclick = () => choose({[key]: typeof state[key] === 'number' ? Number(value) : value});
     root.append(b);
   }
-  return () => { for (const b of root.children) { const on = b.dataset.value === String(state[key]); b.setAttribute('aria-checked', String(on)); b.setAttribute('aria-selected', String(on)); } };
+  return () => { for (const b of root.children) { const on = b.dataset.value === String(state[key]); b.setAttribute('aria-checked', String(on)); } };
 }
 const paints = [
   group('pick-look', LOOKS, 'look', 'Look'),

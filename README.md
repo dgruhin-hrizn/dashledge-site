@@ -28,7 +28,7 @@ Album covers (iTunes), TV posters (TheTVDB) and Marketplace screenshots are down
 | `src/` | The pages, styles and scripts, copied into `dist/` |
 | `src/edge/` | The demo host, its layout and per-widget fixtures |
 | `api/` | Vercel Functions: `/download` (newest macOS ZIP) and `/api/release` |
-| `tools/` | Artwork fetchers, share-card renderer (`npm run og`) and screenshot helper |
+| `tools/` | Artwork fetchers, share-card renderer (`npm run og`), screenshot helpers and `subset-fonts.py`, which narrows the variable fonts to the weights and sizes the site uses |
 | `build.mjs` | The build |
 
 ## Deploy

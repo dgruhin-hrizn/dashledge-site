@@ -166,9 +166,9 @@ section[id] { scroll-margin-top: 80px; }
 .chip { flex: none; position: relative; padding: 16px 16px 18px; border: 0; background: none; cursor: pointer; font: 500 16px var(--display); color: var(--ink-3); white-space: nowrap; transition: color .2s; }
 .chip:first-child { padding-left: 0; }
 .chip:hover { color: var(--ink); }
-.chip[aria-selected="true"] { color: var(--ink); }
-.chip[aria-selected="true"]::before { content: ""; position: absolute; left: 16px; right: 16px; top: -1px; height: 4px; background: var(--ink); }
-.chip:first-child[aria-selected="true"]::before { left: 0; }
+.chip:is([aria-selected="true"], [aria-checked="true"]) { color: var(--ink); }
+.chip:is([aria-selected="true"], [aria-checked="true"])::before { content: ""; position: absolute; left: 16px; right: 16px; top: -1px; height: 4px; background: var(--ink); }
+.chip:first-child:is([aria-selected="true"], [aria-checked="true"])::before { left: 0; }
 .steppers { display: flex; gap: 6px; flex: none; padding-top: 8px; }
 .step { width: 46px; height: 46px; display: grid; place-items: center; border: 1px solid var(--rule); border-radius: 4px; background: transparent; cursor: pointer; transition: background .2s, border-color .2s; }
 .step:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
@@ -176,7 +176,7 @@ section[id] { scroll-margin-top: 80px; }
 /* Make it yours: the Appearance colors, picked from the app's own palette */
 .tint { display: grid; grid-template-columns: minmax(220px, 340px) 1fr; gap: 20px 48px; align-items: center; margin-top: 30px; padding: 26px 28px; border-radius: 8px; background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
 .tint::before { /* a sliver of the chosen highlight along the top edge, like the panel's own glow */ content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: var(--pick, var(--accent)); transition: background .4s; }
-.tint h3 { font-size: 26px; letter-spacing: -.03em; }
+.tint-title { font-size: 26px; letter-spacing: -.03em; }
 .tint p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: rgb(243 239 231 / .7); }
 .tint .inline { border: 0; padding: 0; background: none; color: var(--paper); font: inherit; text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
 .tint-status { display: inline-flex; align-items: center; gap: 9px; margin-top: 10px !important; padding: 5px 12px 5px 10px; border-radius: 999px; font: 600 14px var(--display) !important; color: var(--paper) !important; background: rgb(243 239 231 / .08); }
@@ -301,10 +301,10 @@ section[id] { scroll-margin-top: 80px; }
 .listing:hover { background: var(--paper-2); box-shadow: inset 0 0 0 1px rgb(18 17 16 / .28); }
 .listing:hover .l-ico { transform: translateY(-2px); box-shadow: 0 8px 16px -8px rgb(40 30 20 / .5); }
 .listing:active .l-ico { transform: none; }
-.listing[aria-selected="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
-.listing[aria-selected="true"] .l-sum { color: rgb(243 239 231 / .75); }
-.listing[aria-selected="true"] .l-meta { color: rgb(243 239 231 / .5); }
-.listing[aria-selected="true"] .badge { background: rgb(243 239 231 / .14); color: var(--paper); }
+.listing[aria-pressed="true"] { background: var(--ink); color: var(--paper); box-shadow: none; }
+.listing[aria-pressed="true"] .l-sum { color: rgb(243 239 231 / .75); }
+.listing[aria-pressed="true"] .l-meta { color: rgb(243 239 231 / .5); }
+.listing[aria-pressed="true"] .badge { background: rgb(243 239 231 / .14); color: var(--paper); }
 @media (prefers-reduced-motion: reduce) { .listing, .listing * { transition: none !important; } .listing:hover .l-ico { transform: none; } }
 .l-ico { --size: 56px; width: var(--size); height: var(--size); border-radius: calc(var(--size) * .23); overflow: hidden; background: var(--ink); display: grid; place-items: center; flex: none; }
 .l-ico img { width: 100%; height: 100%; object-fit: contain; }
@@ -376,14 +376,15 @@ section[id] { scroll-margin-top: 80px; }
 .colophon .wordmark { width: 110px; grid-row: span 2; color: var(--ink); }
 .colophon p { max-width: 95ch; }
 
-/* One orchestrated arrival: the headline rises, the ledge draws across, the Edge settles. */
+/* One orchestrated arrival: the headline rises, the ledge draws across, the Edge settles.
+   The headline is faintly visible from its first frame, so it counts as painted right away. */
 @media (prefers-reduced-motion: no-preference) {
   .hero .line { animation: rise .9s cubic-bezier(.2,.7,.1,1) both; }
   .hero .line + .line { animation-delay: .08s; }
   .ledge::after { animation: draw 1.2s .45s cubic-bezier(.65,0,.2,1) both; }
   .hero-aside { animation: fade .9s .5s both; }
   .stage { animation: settle 1.1s .55s cubic-bezier(.2,.7,.1,1) both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(.25em); } }
+  @keyframes rise { from { opacity: .08; transform: translateY(.25em); } }
   @keyframes draw { from { transform: scaleX(0); } }
   @keyframes fade { from { opacity: 0; } }
   @keyframes settle { from { opacity: 0; transform: translateY(40px); } }
@@ -519,7 +520,7 @@ section[id] { scroll-margin-top: 80px; }
 .picker[hidden] { display: none; }
 .picker > span { font: 600 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
 .picker .pages { flex: none; }
-.picker .chip[aria-selected="true"]::before { top: auto; bottom: -1px; }
+.picker .chip:is([aria-selected="true"], [aria-checked="true"])::before { top: auto; bottom: -1px; }
 .sys-live .caption { margin-top: 22px; font-style: normal; font-variant-numeric: tabular-nums; }
 .sys-shot { margin: 0 0 28px; }
 .sys-shot a { display: block; border-radius: clamp(10px, 1.3vw, 22px); }
