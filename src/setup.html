@@ -77,6 +77,7 @@
             <li><a href="#other">Another touch monitor</a></li>
             <li><a href="#dock">Keep the Dock off</a></li>
             <li><a href="#pages">Build your pages</a></li>
+            <li><a href="#desktop">Pin to your desktop</a></li>
             <li><a href="#connect">Connect your services</a></li>
             <li><a href="#yours">Make it yours</a></li>
           </ol>
@@ -104,9 +105,10 @@
           <section class="chapter" id="tour" aria-labelledby="tour-title">
             <p class="chapter-num" aria-hidden="true">02</p>
             <h2 id="tour-title">Find your way around Settings</h2>
-            <p class="chapter-lede">Settings has four tabs across the top, a status line beside the name, and two buttons on the right.</p>
+            <p class="chapter-lede">Settings has five tabs across the top, a status line beside the name, and two buttons on the right.</p>
             <ul class="steps plain">
               <li><b>Edge.</b> Your pages, live on a copy of the Edge, and what’s in each section.</li>
+              <li><b>Desktop.</b> Widgets and pages pinned to your Mac’s desktop, one column per Desktop.</li>
               <li><b>Widgets.</b> Every widget you have, the Marketplace, and each widget’s settings.</li>
               <li><b>Connections.</b> Your servers, shared accounts and the macOS permissions Dashledge uses, in one place.</li>
               <li><b>This Mac.</b> <b>Display &amp; touch</b>, <b>Appearance</b> and <b>Voice</b>.</li>
@@ -114,7 +116,7 @@
               <li><b>Overview</b> sums up the Edge, your pages and updates. When something needs your attention, it turns into a count, such as “1 needs you”, and lists each item with the button that fixes it.</li>
               <li><b>The version menu</b> on the far right, which reads “Version” and the number, holds <b>Updates &amp; about</b> and <b>Studio</b>, the tools for building your own widgets.</li>
             </ul>
-            <figure class="settings-shot"><img src="/setup/overview.jpg" width="1600" alt="Dashledge Settings Overview: the Edge on, 13 pages and 21 widgets, nothing needs you, quick actions and a connections summary" loading="lazy" decoding="async"><figcaption>Overview, with the four tabs across the top. Nothing needs you here.</figcaption></figure>
+            <figure class="settings-shot"><img src="/setup/overview.jpg" width="1600" alt="Dashledge Settings Overview: the Edge on, 13 pages and 21 widgets, nothing needs you, quick actions and a connections summary" loading="lazy" decoding="async"><figcaption>Overview, with the five tabs across the top. Nothing needs you here.</figcaption></figure>
           </section>
 
           <section class="chapter" id="display" aria-labelledby="display-title">
@@ -191,8 +193,22 @@
             <aside class="tip"><b>Which look?</b> The system widgets come in Family, Orbit and Console. <a href="/mac-system-monitor">Try every look and size live</a> before you choose.</aside>
           </section>
 
-          <section class="chapter" id="connect" aria-labelledby="connect-title">
+          <section class="chapter" id="desktop" aria-labelledby="desktop-title">
             <p class="chapter-num" aria-hidden="true">08</p>
+            <h2 id="desktop-title">Pin widgets to your desktop</h2>
+            <p class="chapter-lede">Any widget, or a whole page, can also sit on your Mac’s desktop, live and clickable behind your windows. It works with the Edge unplugged, or with no Edge at all. <a href="/mac-desktop-widgets">More about desktop widgets</a></p>
+            <ol class="steps">
+              <li><b>Open the Desktop tab.</b> It has a column for each of your Desktops (macOS Spaces), plus <b>Every Space</b> for widgets that follow you. Each column shows a preview of that Desktop with a box where each pin sits.</li>
+              <li><b>Add a widget.</b> Choose <b>Add here</b> on a Desktop, then click a widget in the tray on the right, or drag it onto any Desktop. In the Edge tab, <b>Pin to desktop…</b> in a section’s card or in <b>Page options</b> does the same for that section or page.</li>
+              <li><b>Place it.</b> On the desktop, hold <b>⌥ Option</b> and drag a widget to move it, or drag its box in the Desktop’s preview. Drag an edge to resize it: it keeps its shape. Moving it on one Desktop leaves the others as they were.</li>
+              <li><b>Fine-tune it.</b> <b>×</b> takes it off that Desktop. <b>⋯</b> chooses its Desktops, <b>Show above windows</b>, <b>Reset position</b>, or opens it in the Edge tab to change its settings.</li>
+            </ol>
+            <figure class="settings-shot"><img src="/setup/desktop.jpg" width="1600" alt="The Desktop tab: a column for Desktop 1, 2 and 3 and Every Space, each with a preview of where its widgets sit and a list with remove and more buttons, beside a tray of widgets to add" loading="lazy" decoding="async"><figcaption>The Desktop tab: CPU, GPU, Weather and Mail &amp; Calendar on Desktop 1, the homelab on Desktop 2, a clock on every Space.</figcaption></figure>
+            <aside class="tip"><b>Need the desktop clear?</b> <b>Desktop Widgets › Show on the Desktop</b> in the menu bar menu hides them all until Dashledge quits.</aside>
+          </section>
+
+          <section class="chapter" id="connect" aria-labelledby="connect-title">
+            <p class="chapter-num" aria-hidden="true">09</p>
             <h2 id="connect-title">Connect your services</h2>
             <p class="chapter-lede">Widgets for your servers and accounts need an address and a key. Dashledge keeps those in its encrypted store on your Mac, and widget code never sees them.</p>
             <ol class="steps">
@@ -207,7 +223,7 @@
           </section>
 
           <section class="chapter" id="yours" aria-labelledby="yours-title">
-            <p class="chapter-num" aria-hidden="true">09</p>
+            <p class="chapter-num" aria-hidden="true">10</p>
             <h2 id="yours-title">Make it yours</h2>
             <ul class="steps plain">
               <li><b>Appearance.</b> In <b>This Mac › Appearance</b>, pick a <b>Highlight</b> and a <b>Text</b> color for every placement that doesn’t have its own. The panel beside them lists the placements with their own colors.</li>
@@ -263,7 +279,7 @@
   <footer class="colophon">
     <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
     <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR or Apple. CORSAIR, iCUE and XENEON EDGE are trademarks of CORSAIR. Mac, macOS and Apple silicon are trademarks of Apple Inc.</p>
-    <p><a href="/">Home</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-touch-mac">Fix touch on a Mac</a> · <a href="/homelab-dashboard-mac">Homelab dashboard</a> · <a href="/marketplace">Marketplace</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a> · <a href="/mac-system-monitor">System monitor</a></p>
+    <p><a href="/">Home</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-touch-mac">Fix touch on a Mac</a> · <a href="/homelab-dashboard-mac">Homelab dashboard</a> · <a href="/marketplace">Marketplace</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a> · <a href="/mac-system-monitor">System monitor</a> · <a href="/mac-desktop-widgets">Desktop widgets</a></p>
   </footer>
 </body>
 </html>
