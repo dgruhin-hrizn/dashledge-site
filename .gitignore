@@ -9,3 +9,6 @@ node_modules/
 
 # Third-party artwork fetched by tools/fetch-*.mjs; never committed
 .media-cache/
+
+# Python tools (tools/subset-fonts.py)
+.venv/
