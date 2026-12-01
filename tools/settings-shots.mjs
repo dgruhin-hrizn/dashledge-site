@@ -19,8 +19,8 @@ const app = args[at + 1], only = args.filter((_, i) => i !== at && i !== at + 1)
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const {scenarios} = await import(join(here, 'settings-shots/scenarios.js'));
 // Window sizes: Settings opens at 1377 × 837; taller where the step is further down the screen.
-const SIZE = {'display-off': 837, 'display-permission': 980, 'display-on': 980, 'display-other-monitor': 980,
-  'dock-active': 1330, 'dock-arrangement': 1330, 'dock-permission': 1330, 'edge-system': 1180, 'edge': 980, 'desktop': 1000};
+const SIZE = {'display-off': 1150, 'display-permission': 1140, 'display-on': 1070, 'display-other-monitor': 1070,
+  'dock-active': 1110, 'dock-arrangement': 1250, 'dock-permission': 1080, 'edge-system': 1180, 'edge': 980, 'desktop': 1000};
 
 // Stage Settings (reaching the demo host through its parent, like the dashboard frames) and the harness.
 const settings = (await readFile(join(app, 'ui/settings.html'), 'utf8'))
