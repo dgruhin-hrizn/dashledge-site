@@ -464,6 +464,8 @@ section[id] { scroll-margin-top: 80px; }
 .app-entry h3 { font: 700 clamp(22px, 2vw, 28px)/1.2 var(--display); letter-spacing: -.02em; margin-bottom: 8px; }
 .app-entry p { color: var(--ink-2); max-width: 66ch; }
 .guide-faq { scroll-margin-top: 90px; }
+/* A wide table scrolls inside its chapter instead of widening the column. */
+.guide-main, .guide-main > * { min-width: 0; }
 .mini-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
 .mini-presets .preset { width: auto; margin: 0; }
 .mini-presets .preset i.lit { background: var(--accent); }
