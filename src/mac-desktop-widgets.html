@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mac Desktop Widgets: Live, Clickable, a Set for Each Space · Dashledge</title>
+  <meta name="description" content="Pin live widgets to your Mac’s desktop: CPU and GPU, weather, calendar, reminders, Unraid, Proxmox and more. Clickable, a different set on each Space, free and open source. No XENEON EDGE needed.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://dashledge.com/mac-desktop-widgets">
+  <meta name="author" content="Dashledge">
+  <meta name="application-name" content="Dashledge">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="Dashledge">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dashledge.com/mac-desktop-widgets">
+  <meta property="og:title" content="Live widgets on your Mac’s desktop, a set for each Space">
+  <meta property="og:description" content="Pin any Dashledge widget to your Mac’s desktop: live, clickable, and different on every Desktop. Free and open source.">
+  <meta property="og:image" content="https://dashledge.com/desktop/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A Mac desktop with live Dashledge widgets pinned to it: CPU, GPU, a clock, weather, reminders and Mail &amp; Calendar.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Live widgets on your Mac’s desktop, a set for each Space">
+  <meta name="twitter:description" content="Pin any Dashledge widget to your Mac’s desktop: live, clickable, and different on every Desktop. Free and open source.">
+  <meta name="twitter:image" content="https://dashledge.com/desktop/og.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/brand/dashledge-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preload" href="/fonts/fonts.css" as="style">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <!-- build:jsonld -->
+  <script type="module" src="/guide.js"></script>
+  <script type="module" src="/nav.js"></script>
+  <script type="module" src="/spaces.js"></script>
+</head>
+<body class="guide-page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Dashledge home">
+      <img src="/brand/dashledge-icon.svg" width="36" height="36" alt="">
+      <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg>
+    </button>
+    <!-- build:nav -->
+  </header>
+
+  <main>
+    <article class="guide" aria-labelledby="guide-title">
+      <header class="guide-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dashledge</a> › <span aria-current="page">Desktop widgets</span></nav>
+        <div class="guide-head">
+          <h1 id="guide-title">Widgets that live on your <span class="ledge">desktop.</span></h1>
+          <div>
+            <p class="lede"><b>Dashledge pins any widget, or a whole page, to your Mac’s desktop.</b> They’re the real widgets, live and clickable, sitting just above your desktop icons and behind your windows. Each Desktop keeps its own set, so your workday and your homelab each get theirs. No XENEON EDGE or touchscreen needed.</p>
+            <ul class="facts-row" aria-label="At a glance">
+              <li><b>Live</b><span>readings, not snapshots</span></li>
+              <li><b>Per Space</b><span>a set for each Desktop</span></li>
+              <li><b>$0</b><span>open source</span></li>
+            </ul>
+          </div>
+        </div>
+        <figure class="guide-shot mac-figure">
+          <div class="mac-screen">
+            <div class="mac-glass" id="spaces" data-space="0">
+              <div class="spaces-track">
+                <img src="/desktop/work.jpg" width="2400" height="1500" alt="Desktop 1: CPU and GPU, a clock, Chicago weather, reminders and Mail &amp; Calendar pinned to a Mac desktop around a Notes window" fetchpriority="high">
+                <img src="/desktop/lab.jpg" width="2400" height="1500" alt="Desktop 2: Unraid, Claude and Codex plan limits, Proxmox, ComfyUI, network, memory and oMLX pinned to a Mac desktop" decoding="async">
+              </div>
+            </div>
+          </div>
+          <div class="space-tabs" role="group" aria-label="Show a Desktop">
+            <button type="button" data-to="0" aria-pressed="true"><b>Desktop 1</b> <span>Your day</span></button>
+            <button type="button" data-to="1" aria-pressed="false"><b>Desktop 2</b> <span>Your homelab</span></button>
+          </div>
+          <figcaption>Two Desktops, two sets of widgets: switch Spaces and the widgets switch with you. The real app’s widgets, with demo data.</figcaption>
+        </figure>
+      </header>
+
+      <div class="guide-layout">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol>
+            <li><a href="#asked">You asked for it</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#set-up">Set it up</a></li>
+            <li><a href="#ideas">What to pin</a></li>
+            <li><a href="#compare">Compared</a></li>
+          </ol>
+          <ul>
+            <li><a href="#questions">Questions</a></li>
+            <li><a href="/setup">Set up Dashledge</a></li>
+          </ul>
+          <a class="button toc-get" data-download href="/download">Download for Mac</a>
+        </nav>
+
+        <div class="guide-main">
+          <section class="chapter" id="asked" aria-labelledby="asked-title">
+            <p class="chapter-num" aria-hidden="true">01</p>
+            <h2 id="asked-title">You asked for it</h2>
+            <p class="chapter-lede">Dashledge began as a dashboard for the long touchscreen under your monitor. Then a user asked a fair question: could the same widgets sit on the Mac itself, in the macOS widget gallery?</p>
+            <p>We looked into it. Apple’s desktop widgets are built with WidgetKit, which draws each widget as a series of snapshots on a timeline and can’t host a live view. A Dashledge widget is a live view: a CPU chart that moves every second, a calendar you scroll, a reminder you check off. It wouldn’t survive the trip.</p>
+            <p>So Dashledge 0.26 does it the other way. Each widget you pin gets a frameless window of its own on the desktop, running the very same widget as on the Edge, with the same sandbox and the same settings. Nothing is cut down to fit, and it works on any Apple silicon Mac, with or without an Edge.</p>
+          </section>
+
+          <section class="chapter" id="how" aria-labelledby="how-title">
+            <p class="chapter-num" aria-hidden="true">02</p>
+            <h2 id="how-title">How it works</h2>
+            <ul class="steps plain">
+              <li><b>The real widget, live.</b> A pin runs the full widget: CPU and GPU at the refresh rate you set, charts that fill as you watch, the weather over a live sky. It’s the same widget as on the Edge, not a smaller copy of it.</li>
+              <li><b>Clickable.</b> Check off a reminder, join a meeting from your calendar, page through your inbox. Clicks go straight to the widget, and the desktop stays where it is.</li>
+              <li><b>A set for each Desktop.</b> Pin a widget to one Desktop, to several, or to <b>Every Space</b>. Switch Spaces and your widgets slide with the Desktop. A widget on several Desktops remembers where it sits on each, and reordering Desktops in Mission Control keeps everything in place.</li>
+              <li><b>Behind your windows, or above them.</b> Pins sit just above your desktop icons, so your windows cover them like the wallpaper. Turn on <b>Show above windows</b> for one you want always in view. Pins stay out of your window switching and don’t move in Mission Control.</li>
+              <li><b>One widget, or a whole page.</b> Pin a single section of an Edge page, or the whole page. A pin starts at the shape it has on the Edge, and when you drag an edge to resize it, it keeps that shape, with no bars.</li>
+              <li><b>No Edge required.</b> Pins keep working with the Edge unplugged or switched off, and on a Mac that never had one.</li>
+              <li><b>Out of the way when you need it.</b> <b>Desktop Widgets › Show on the Desktop</b> in the menu bar hides them all until Dashledge quits. Full-screen apps get their own Spaces, so pins don’t show there.</li>
+              <li><b>Just as safe.</b> A widget on the desktop runs in the same sandbox as on the Edge: no network of its own, no files, and never your passwords or API keys. It can only ask for your attention after you’ve clicked it.</li>
+            </ul>
+          </section>
+
+          <section class="chapter" id="set-up" aria-labelledby="set-up-title">
+            <p class="chapter-num" aria-hidden="true">03</p>
+            <h2 id="set-up-title">Set it up</h2>
+            <p class="chapter-lede">You need Dashledge 0.26 or later on a Mac with Apple silicon. Dashledge updates itself, so an existing install has it already. Open <b>Settings…</b> from the Dashledge menu in the menu bar.</p>
+            <ol class="steps">
+              <li><b>Open the Desktop tab.</b> It has a column for each of your Desktops, plus <b>Every Space</b>. Each column shows its Desktop at your display’s shape, with a box where each pin sits.</li>
+              <li><b>Add a widget.</b> Choose <b>Add here</b> on a Desktop, then click a widget in the tray on the right, or drag it onto any Desktop. In the <b>Edge</b> tab, <b>Pin to desktop…</b> in a section’s card or in <b>Page options</b> pins that section or the whole page.</li>
+              <li><b>Place it.</b> On the desktop, hold <b>⌥ Option</b> and drag the widget where you want it. Or drag its box in the Desktop’s preview, or nudge it with the arrow keys. Drag an edge to resize it. Moving it on one Desktop leaves the others as they were.</li>
+              <li><b>Fine-tune it.</b> <b>×</b> takes it off that Desktop. <b>⋯</b> chooses its Desktops, turns on <b>Show above windows</b>, resets its position, or opens it in the Edge tab to change the widget’s own settings, such as its look or its city.</li>
+            </ol>
+            <figure class="settings-shot"><img src="/setup/desktop.jpg" width="1600" alt="The Desktop tab in Dashledge Settings: columns for Desktop 1, 2 and 3 and Every Space, each with a preview of where its widgets sit and a list with remove and more buttons, beside a tray of widgets to add" loading="lazy" decoding="async"><figcaption>The Desktop tab: CPU, GPU, Weather and Mail &amp; Calendar on Desktop 1, the homelab on Desktop 2, a clock on every Space.</figcaption></figure>
+            <aside class="tip"><b>New to Dashledge?</b> <a href="/setup">The setup guide</a> walks through every Settings screen, from connecting your servers to choosing colors.</aside>
+          </section>
+
+          <section class="chapter" id="ideas" aria-labelledby="ideas-title">
+            <p class="chapter-num" aria-hidden="true">04</p>
+            <h2 id="ideas-title">What to pin</h2>
+            <p class="chapter-lede">Every widget in Dashledge can go on the desktop, including the ones you install from the Marketplace. A few good places to start:</p>
+            <ul class="steps plain">
+              <li><b>A system monitor that’s always there.</b> CPU, GPU, memory, disk and network in Family, Orbit or Console looks, each refreshing as often as you choose. <a href="/mac-system-monitor">See all three looks</a></li>
+              <li><b>Your homelab at a glance.</b> Unraid, Proxmox, ComfyUI and oMLX built in, with Frigate cameras, Sonarr, Radarr, download clients and SNMP devices from the Marketplace. <a href="/homelab-dashboard-mac">The homelab guide</a></li>
+              <li><b>Your day.</b> Mail beside your calendar, reminders you check off with a click, the weather, local and world clocks, and Shortcuts as buttons.</li>
+              <li><b>What’s playing.</b> Spotify or Apple Music, with the cover, the queue and controls, on the Desktop where you work.</li>
+              <li><b>Your AI limits.</b> The AI Plan Monitor shows how much of your Claude or Codex allowance is left, and whether your pace runs it out before it resets.</li>
+              <li><b>Something of your own.</b> Widgets are plugins: a manifest and an HTML view. <a href="/docs">Build one</a>, and it runs on the Edge and the desktop alike.</li>
+            </ul>
+          </section>
+
+          <section class="chapter" id="compare" aria-labelledby="compare-title">
+            <p class="chapter-num" aria-hidden="true">05</p>
+            <h2 id="compare-title">Dashledge and other Mac desktop widgets</h2>
+            <p class="chapter-lede">macOS has had desktop widgets since Sonoma, and they’re great for a glance at the apps you already use. Dashledge is for the things they can’t do: readings that move, servers you run, and a desktop that changes with the Space you’re on. Use both.</p>
+            <div class="compare-wrap">
+              <table class="compare">
+                <thead><tr><th scope="col"></th><th scope="col">Dashledge desktop widgets</th><th scope="col">Apple’s desktop widgets</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Updates</th><td class="yes">Live, as often as every second</td><td>Snapshots on a timeline, refreshed when macOS allows</td></tr>
+                  <tr><th scope="row">Clicks</th><td class="yes">The whole widget: scroll, tap, check off, page through</td><td>Buttons and toggles, where the widget offers them</td></tr>
+                  <tr><th scope="row">Spaces</th><td class="yes">A different set on each Desktop, or every Space</td><td>The same widgets on every Desktop</td></tr>
+                  <tr><th scope="row">Your Mac’s stats</th><td class="yes">CPU, GPU, memory, disk and network, built in</td><td>From apps that offer a widget</td></tr>
+                  <tr><th scope="row">Your servers</th><td class="yes">Unraid, Proxmox, ComfyUI and more built in, plus Marketplace plugins</td><td>From apps that offer a widget</td></tr>
+                  <tr><th scope="row">XENEON EDGE</th><td class="yes">The same widgets on the Edge and the desktop</td><td class="no">No</td></tr>
+                  <tr><th scope="row">Build your own</th><td class="yes">A sandboxed plugin in HTML and JavaScript</td><td>A Swift app with a WidgetKit extension</td></tr>
+                  <tr><th scope="row">Price</th><td class="yes">Free and open source (MIT)</td><td>Comes with macOS</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <aside class="tip"><b>What about script-based widgets?</b> Tools such as Übersicht can put anything on your desktop if you write it yourself. Dashledge’s widgets come ready to use, with settings you click through, and your server keys stay encrypted on your Mac, where widget code can’t read them.</aside>
+          </section>
+        </div>
+      </div>
+
+      <section class="faq guide-faq" id="questions" aria-labelledby="questions-title">
+        <div class="faq-head">
+          <h2 id="questions-title">Desktop widgets, answered.</h2>
+          <p>Have a XENEON EDGE too? See <a href="/xeneon-edge-mac">the Edge on a Mac</a>. Same widgets, two places.</p>
+        </div>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>Can I use Dashledge’s desktop widgets without a XENEON EDGE?</h3>
+            <p>Yes. Desktop widgets work on any Mac with Apple silicon, with no touchscreen. Pin widgets from Settings › Desktop and they run on your Mac’s own display.</p>
+          </div>
+          <div class="qa">
+            <h3>Can I have different widgets on each Desktop (Space)?</h3>
+            <p>Yes. Pin a widget to one Desktop, several, or Every Space. Each Desktop shows its own set, and a widget on several Desktops remembers where it sits on each.</p>
+          </div>
+          <div class="qa">
+            <h3>Are they live, or snapshots like macOS widgets?</h3>
+            <p>Live. A pinned widget is the full Dashledge widget running in its own window, so charts move and readings refresh as often as you set, up to every second.</p>
+          </div>
+          <div class="qa">
+            <h3>Can I click them?</h3>
+            <p>Yes. Check off reminders, join a meeting from your calendar or page through mail. Clicks go to the widget, and the desktop stays put.</p>
+          </div>
+          <div class="qa">
+            <h3>Why aren’t they in the macOS widget gallery?</h3>
+            <p>Apple’s gallery only holds WidgetKit widgets, which are drawn as snapshots and can’t run a live view. Dashledge pins its widgets as windows on the desktop instead, so they stay fully live.</p>
+          </div>
+          <div class="qa">
+            <h3>How do I move or resize a desktop widget?</h3>
+            <p>Hold Option (⌥) and drag it, or drag its box in Settings › Desktop. Drag an edge to resize it; it keeps its shape.</p>
+          </div>
+          <div class="qa">
+            <h3>Can they stay on top of my windows?</h3>
+            <p>Yes. They sit behind your windows by default. Choose Show above windows in a widget’s ⋯ menu in Settings › Desktop to keep it in view.</p>
+          </div>
+          <div class="qa">
+            <h3>How do I hide them all?</h3>
+            <p>Choose Desktop Widgets › Show on the Desktop in the Dashledge menu bar menu. They stay hidden until Dashledge quits. Full-screen apps never show them.</p>
+          </div>
+          <div class="qa">
+            <h3>Is it free?</h3>
+            <p>Yes. Dashledge is free and open source under the MIT license, and desktop widgets come with version 0.26 and later.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="get" aria-labelledby="get-title">
+      <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
+      <h2 id="get-title"><a data-download href="/download">Download for&nbsp;Mac</a></h2>
+      <p>Free and open source, for Macs with Apple silicon. Pin widgets to your desktop, or put them on a XENEON EDGE or another USB-C touch monitor. <a href="/">Try it in your browser</a></p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR or Apple. CORSAIR, iCUE and XENEON EDGE are trademarks of CORSAIR. Mac, macOS and Apple silicon are trademarks of Apple Inc.</p>
+    <p><a href="/">Home</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-touch-mac">Fix touch on a Mac</a> · <a href="/touch-monitor-mac">Other touch monitors</a> · <a href="/marketplace">Marketplace</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a> · <a href="/mac-system-monitor">System monitor</a> · <a href="/setup">Set up Dashledge</a> · <a href="/mac-desktop-widgets">Desktop widgets</a></p>
+  </footer>
+</body>
+</html>

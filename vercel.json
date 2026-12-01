@@ -61,6 +61,17 @@
       "destination": "/touch-monitor-mac.md"
     },
     {
+      "source": "/mac-desktop-widgets",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/mac-desktop-widgets.md"
+    },
+    {
       "source": "/homelab-dashboard-mac",
       "has": [
         {
@@ -138,6 +149,10 @@
     {
       "source": "/touch-monitor-mac",
       "destination": "/touch-monitor-mac.html"
+    },
+    {
+      "source": "/mac-desktop-widgets",
+      "destination": "/mac-desktop-widgets.html"
     },
     {
       "source": "/homelab-dashboard-mac",
@@ -280,6 +295,11 @@
     {
       "source": "/touch-monitor-mac.html",
       "destination": "/touch-monitor-mac",
+      "permanent": true
+    },
+    {
+      "source": "/mac-desktop-widgets.html",
+      "destination": "/mac-desktop-widgets",
       "permanent": true
     },
     {

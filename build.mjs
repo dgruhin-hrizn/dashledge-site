@@ -213,6 +213,8 @@ const PAGES = [
     images: ['overview', 'display-on', 'display-permission', 'dock-active', 'edge-system', 'connections'].map(n => `/setup/${n}.jpg`)},
   {file: 'mac-system-monitor.html', path: '/mac-system-monitor', priority: '0.8',
     images: ['family', 'orbit', 'console'].map(look => `/system/${look}-five.jpg`)},
+  {file: 'mac-desktop-widgets.html', path: '/mac-desktop-widgets', priority: '0.9',
+    images: ['/desktop/work.jpg', '/desktop/lab.jpg', '/setup/desktop.jpg']},
   {file: 'homelab-dashboard-mac.html', path: '/homelab-dashboard-mac', priority: '0.8',
     images: ['/homelab/unraid.jpg', '/homelab/proxmox.jpg', '/homelab/comfy.jpg']},
   {file: 'marketplace.html', path: '/marketplace', freq: 'weekly', priority: '0.8', images: ['/og-marketplace.png']},
@@ -326,6 +328,7 @@ const MENU = [
   {id: 'product', label: 'Product', links: [
     {href: '/#live', title: 'Try it live', text: 'Tap through the real dashboard right in your browser.', img: 'try'},
     {href: '/#widgets', title: 'Widgets', text: 'Music, mail, calendar, photos, weather, clocks and more.', img: 'widgets'},
+    {href: '/mac-desktop-widgets', title: 'Desktop widgets', text: 'Live widgets on your Mac’s desktop, a set for each Space.', img: 'desktop'},
     {href: '/mac-system-monitor', title: 'System monitor', text: 'CPU, GPU, memory, disk and network in three looks.', img: 'system'},
     {href: '/homelab-dashboard-mac', title: 'Homelab dashboard', text: 'Unraid, Proxmox, Emby, Frigate and more, live.', img: 'homelab'},
   ]},
@@ -412,7 +415,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     operatingSystem: 'macOS', processorRequirements: 'Apple silicon (M1 or later)',
     keywords: 'CORSAIR XENEON EDGE, XENEON EDGE Mac, XENEON EDGE macOS, touch dashboard for Mac, Mac widgets, Apple silicon, second screen, touchscreen, USB-C touch monitor, portable touch monitor Mac, homelab dashboard, Unraid, Proxmox',
     featureList: ['Touch support for the CORSAIR XENEON EDGE on macOS', 'Direct touch for other USB-C touch monitors', 'Spotify and Apple Music controls', 'Live Mac CPU, GPU, memory and network stats',
-      'Weather, Mail, Calendar, Reminders and Shortcuts', 'Homelab widgets for Unraid, Proxmox, Emby, ComfyUI and Parallels Desktop', 'Marketplace plugins for Frigate, Sonarr, Radarr, SNMP devices and Lutron Caseta', 'Sandboxed plugin Marketplace'], ...(version ? {softwareVersion: version} : {}), downloadUrl: SITE + '/download',
+      'Weather, Mail, Calendar, Reminders and Shortcuts', 'Homelab widgets for Unraid, Proxmox, Emby, ComfyUI and Parallels Desktop', 'Live widgets pinned to the Mac desktop, a different set on each Space', 'Marketplace plugins for Frigate, Sonarr, Radarr, SNMP devices and Lutron Caseta', 'Sandboxed plugin Marketplace'], ...(version ? {softwareVersion: version} : {}), downloadUrl: SITE + '/download',
     installUrl: SITE + '/download', license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true,
     image: SITE + '/og.png?v=4', screenshot: SITE + '/og.png?v=4',
     offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock'},
@@ -488,12 +491,16 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     'Every Dashledge Settings screen, explained: put it on the XENEON EDGE or a touch monitor, turn on touch, keep the Dock off it, build pages and connect services.', 'Set up Dashledge'),
     image: ['edge-system', 'display-on', 'overview'].map(n => `${SITE}/setup/${n}.jpg`), proficiencyLevel: 'Beginner',
     breadcrumb: crumbs(['Dashledge', '/'], ['Set up Dashledge', '/setup'])};
+  const desktop = {...article('/mac-desktop-widgets', 'TechArticle', 'Live widgets on your Mac’s desktop, a set for each Space',
+    'Pin any Dashledge widget or page to the Mac desktop: live, clickable, different on each Desktop, with no XENEON EDGE needed. How it works, how to set it up, and how it compares with macOS widgets.', 'Desktop widgets'),
+    about: [{'@id': SITE + '/#app'}], image: [SITE + '/desktop/og.jpg', SITE + '/desktop/work.jpg', SITE + '/desktop/lab.jpg'], proficiencyLevel: 'Beginner',
+    breadcrumb: crumbs(['Dashledge', '/'], ['Desktop widgets', '/mac-desktop-widgets'])};
   const docArticle = p => ({...article(p.path, 'TechArticle', DOCS[p.path].title, DOCS[p.path].description, ''),
     about: [{'@id': SITE + '/#app'}], proficiencyLevel: 'Expert',
     breadcrumb: crumbs(['Dashledge', '/'], ['Docs', '/docs'], ...(p.path === '/docs' ? [] : [[DOCS[p.path].crumb, p.path]]))});
   const own = {'docs.html': [app, docArticle(PAGES.find(p => p.path === '/docs'))],
     'docs/reference.html': [app, docArticle(PAGES.find(p => p.path === '/docs/reference'))], 'setup.html': [app, edge, setup], 'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
-    'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab],
+    'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab], 'mac-desktop-widgets.html': [app, desktop],
     'marketplace.html': [market]};
   for (const p of PAGES) {
     if (!own[p.file]) throw new Error(`PAGES: no JSON-LD for ${p.file}`);
@@ -580,6 +587,7 @@ Key facts:
 - Not made by or affiliated with CORSAIR. CORSAIR's iCUE for macOS doesn't support the XENEON EDGE; Dashledge is a Mac app that fills it instead.
 - macOS treats the EDGE as an extra display over USB-C (DisplayPort Alt Mode) or HDMI. Dashledge maps the EDGE's touch panel to its own screen (macOS asks once for Input Monitoring).
 - Built-in widgets: Spotify and Apple Music, CPU, GPU, memory, disk and network for the Mac (three looks: Family, Orbit, Console), weather, Mail and Calendar, Reminders, Shortcuts, stocks, AI plan limits, Parallels Desktop, and homelab servers (Unraid, Proxmox, Emby, ComfyUI).
+- Since version 0.26, any widget or page can also be pinned to the Mac's own desktop (Settings › Desktop): live and clickable, behind or above windows, with a different set on each Space (macOS Desktop). This works without a XENEON EDGE or any touchscreen.
 - Plugins come from the Marketplace, in Settings › Widgets › Marketplace. They run sandboxed, and their credentials stay encrypted on the Mac, added by the app, never seen by the plugin.
 - A live demo of the real app runs in the browser at ${SITE}/#live.
 
@@ -637,7 +645,7 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
 // every crawler reads. The menu previews are already the size the menu shows, and swap by src.
 {
   const sharp = (await import('sharp')).default;
-  const DIRS = ['guide', 'homelab', 'setup', 'system', 'menu', 'marketplace', 'marketplace-previews', 'edge/media/music'];
+  const DIRS = ['desktop', 'guide', 'homelab', 'setup', 'system', 'menu', 'marketplace', 'marketplace-previews', 'edge/media/music'];
   const WIDTHS = [480, 720, 960, 1280, 1920];
   const files = [];
   for (const dir of DIRS) {

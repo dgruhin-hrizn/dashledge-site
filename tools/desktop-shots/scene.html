@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dashledge desktop scene</title><meta name="robots" content="noindex">
+<style>
+html,body{margin:0;width:1600px;height:1000px;overflow:hidden;font:13px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+.wall{position:absolute;inset:0}
+.bar{position:absolute;left:0;right:0;top:0;height:26px;display:flex;align-items:center;gap:20px;padding:0 16px;color:#fff;
+  background:rgba(20,16,30,.28);backdrop-filter:blur(20px);font-weight:500;letter-spacing:.01em;z-index:5}
+.bar b{font-weight:700}.bar .r{margin-left:auto;display:flex;gap:16px;align-items:center}
+.bar img{width:16px;height:16px;filter:brightness(0) invert(1)}
+.pin{position:absolute;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(8,4,20,.45),0 0 0 .5px rgba(255,255,255,.14)}
+.pin iframe{border:0;display:block;transform-origin:0 0}
+.win{position:absolute;border-radius:12px;background:#f6f4f0;box-shadow:0 30px 80px rgba(8,4,20,.5),0 0 0 .5px rgba(0,0,0,.2);overflow:hidden}
+.win .tb{height:38px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#ece9e3;border-bottom:1px solid #ddd8cf}
+.win .tb i{width:12px;height:12px;border-radius:50%;background:#e0ddd6;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.15)}
+.win .tb span{margin-left:12px;color:#77716a;font-weight:600}
+.win .ln{height:10px;border-radius:5px;background:#e3dfd8;margin:16px 28px 0}
+.dock{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);height:62px;padding:0 10px;display:flex;gap:10px;align-items:center;
+  border-radius:20px;background:rgba(255,255,255,.18);backdrop-filter:blur(24px);box-shadow:0 0 0 .5px rgba(255,255,255,.25);z-index:5}
+.dock i{width:46px;height:46px;border-radius:12px;background:rgba(255,255,255,.55)}
+.dock img{width:46px;height:46px;border-radius:12px}
+</style></head><body>
+<svg class="wall" viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1638"/><stop offset=".45" stop-color="#4a2b5c"/><stop offset=".75" stop-color="#c25d4f"/><stop offset="1" stop-color="#f3a15e"/></linearGradient>
+    <radialGradient id="sun" cx=".68" cy=".62" r=".45"><stop offset="0" stop-color="#ffd59a" stop-opacity=".9"/><stop offset=".35" stop-color="#f88d4f" stop-opacity=".35"/><stop offset="1" stop-color="#f88d4f" stop-opacity="0"/></radialGradient>
+    <linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a52"/><stop offset="1" stop-color="#3a1f3d"/></linearGradient>
+    <linearGradient id="d2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c2643"/><stop offset="1" stop-color="#21142c"/></linearGradient>
+    <linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1830"/><stop offset="1" stop-color="#120b19"/></linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <rect width="1600" height="1000" fill="url(#sun)"/>
+  <path d="M0 700 C 260 610 460 660 700 640 S 1180 560 1600 620 V1000 H0Z" fill="url(#d1)"/>
+  <path d="M0 790 C 300 720 560 800 860 760 S 1320 700 1600 740 V1000 H0Z" fill="url(#d2)"/>
+  <path d="M0 900 C 380 840 700 910 1040 870 S 1420 850 1600 880 V1000 H0Z" fill="url(#d3)"/>
+</svg>
+<div class="bar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span>
+  <span class="r"><img src="/brand/dashledge-mark.svg" alt=""><span id="space"></span><span id="now"></span></span></div>
+<div class="dock" id="dock"></div>
+<script type="module">
+import {seed, layout} from '/edge/host.js';
+import {desktopTarget} from '/app/desktop-host.js';
+seed();
+// Each pin: [page, slot, left, top, width]. Positions in this 1600 × 1000 scene.
+const SCENES = {
+  work: {label: 'Desktop 1', win: [500, 410, 460, 400], pins: [
+    ['today', 'desk-clock', 1240, 52, 320],
+    ['weather', 's-wx', 940, 206, 620],
+    ['system', 's-cpu', 40, 52, 196], ['system', 's-gpu', 252, 52, 196],
+    ['today', 'desk-rem', 40, 352, 440],
+    ['desk', 'desk-gd', 960, 410, 600],
+  ]},
+  lab: {label: 'Desktop 2', win: null, pins: [
+    ['unraid', 'lab-s-unraid', 40, 52, 760],
+    ['proxmox', 'lab-s-proxmox', 40, 280, 760],
+    ['plans', 'ai-plans', 820, 52, 740],
+    ['comfy', 'lab-s-comfy', 820, 280, 740],
+    ['system', 's-net', 40, 508, 196], ['system', 's-mem', 252, 508, 196],
+    ['omlx', 'ai-omlx', 468, 508, 700],
+  ]},
+};
+const s = SCENES[new URLSearchParams(location.search).get('d')] || SCENES.work;
+document.getElementById('space').textContent = s.label;
+// The menu bar's clock reads the same time as the Clock pin.
+const tick = () => { document.getElementById('now').textContent = new Date().toLocaleString('en-US', {weekday: 'short', hour: 'numeric', minute: '2-digit'}).replace(',', ''); };
+tick(); setInterval(tick, 1000);
+if (s.win) { const [x, y, w, h] = s.win; const el = document.createElement('div'); el.className = 'win';
+  Object.assign(el.style, {left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px'});
+  el.innerHTML = '<div class="tb"><i></i><i></i><i></i><span>Notes</span></div>' + [80, 92, 64, 88, 70, 95, 58, 84].map(p => `<div class="ln" style="width:${p}%"></div>`).join('').replace(/style="width:(\d+)%"/g, (m, p) => `style="width:calc(${p}% - 56px)"`);
+  document.body.append(el); }
+for (const [page, slot, x, y, w] of s.pins) {
+  const t = desktopTarget({page, slot}, layout), [cw, ch] = t.canvas, k = w / cw;
+  const el = document.createElement('div'); el.className = 'pin';
+  Object.assign(el.style, {left: x + 'px', top: y + 'px', width: w + 'px', height: Math.round(ch * k) + 'px'});
+  const f = document.createElement('iframe'); f.width = cw; f.height = ch; f.style.transform = `scale(${k})`;
+  f.src = `/app/index.html?host=desktop&page=${page}&slot=${slot}`;
+  el.append(f); document.body.append(el);
+}
+const dock = document.getElementById('dock');
+dock.innerHTML = '<i></i><i></i><i></i><img src="/brand/dashledge-icon.png" alt=""><i></i><i></i><i></i>';
+</script></body></html>

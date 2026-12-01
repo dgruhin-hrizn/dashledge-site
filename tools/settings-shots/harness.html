@@ -21,6 +21,7 @@ register({
   marketplace_auto_update: () => true,
   markets_status: () => 'disconnected',
   source_read: () => null,
+  desktop_pins: () => s.pins || {pins: [], spaces: null},
   voice_settings: () => ({installed: false, voices: []}),
 });
 const f = document.createElement('iframe'); f.src = '/app/settings.html'; document.body.append(f);

@@ -7,12 +7,15 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..'), src = join(site, 'src');
-// [name, source]. Every source is an Edge-shaped (32:9) shot, so the preview shows the display as it is.
+// [name, source, gravity]. Every source but the desktop scene is an Edge-shaped (32:9) shot, so the
+// preview shows the display as it is.
 export const MENU_IMAGES = [
   ['try', 'guide/edge-weather.jpg'],
   ['widgets', 'system/orbit-five.jpg'],
   ['system', 'system/family-five.jpg'],
   ['homelab', 'homelab/unraid.jpg'],
+  // A 16:10 desktop scene: the 32:9 band across its top row of pins.
+  ['desktop', 'desktop/work.jpg', 'north'],
   ['setup', 'guide/edge-system.jpg'],
   ['edge', 'system/console-five.jpg'],
   ['touch', 'marketplace-previews/plugin.dashledge.sonarr/1-queue-and-coming-up.jpg'],
@@ -24,8 +27,8 @@ export const MENU_IMAGES = [
 ];
 
 await mkdir(join(src, 'menu'), {recursive: true});
-for (const [name, from] of MENU_IMAGES) {
-  execFileSync('magick', [join(src, from), '-resize', '1400x394^', '-gravity', 'center', '-extent', '1400x394',
+for (const [name, from, gravity = 'center'] of MENU_IMAGES) {
+  execFileSync('magick', [join(src, from), '-resize', '1400x394^', '-gravity', gravity, '-extent', '1400x394',
     '-strip', '-quality', '70', '-interlace', 'Plane', join(src, 'menu', name + '.jpg')]);
   console.log('wrote src/menu/' + name + '.jpg');
 }
