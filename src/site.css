@@ -40,9 +40,47 @@ section[id] { scroll-margin-top: 80px; }
 .brand img { border-radius: 9px; box-shadow: 0 0 0 1px var(--rule); }
 .wordmark { width: 132px; aspect-ratio: 1410 / 300; color: var(--ink); }
 .masthead nav { margin-left: auto; display: flex; align-items: center; gap: 28px; font: 500 15px var(--display); }
-.masthead nav a { text-decoration: none; color: var(--ink-2); }
-.masthead nav a:hover { color: var(--ink); }
+.masthead nav > a, .mm-trigger { text-decoration: none; color: var(--ink-2); }
+.masthead nav > a:hover, .mm-trigger:hover, .mm.open .mm-trigger, .mm-trigger.current { color: var(--ink); }
 .masthead .nav-get { color: var(--ink); padding-bottom: 2px; border-bottom: 3px solid var(--ink); }
+
+/* Megamenu: each group opens a full-width panel under the masthead, with a big preview that
+   follows the link under the pointer. */
+.mm-trigger { display: inline-flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none;
+  font: inherit; cursor: pointer; }
+.mm-chevron { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round;
+  stroke-linejoin: round; transition: transform .2s; }
+.mm.open .mm-chevron { transform: rotate(180deg); }
+.mm-panel { display: none; }
+@media (min-width: 961px) {
+  .mm-trigger { position: relative; height: 44px; }
+  .mm.open .mm-trigger::after { content: ""; position: absolute; left: 0; right: 18px; bottom: 6px; height: 2px; background: var(--accent); }
+  /* A dropdown card under the menu names, not a full-width sheet. */
+  .mm-panel { position: absolute; right: var(--gutter); top: calc(100% - 4px); width: min(724px, calc(100vw - 2 * var(--gutter)));
+    padding: 12px; border-radius: 16px; background: var(--paper); border: 1px solid var(--rule);
+    box-shadow: 0 24px 48px -28px rgb(18 17 16 / .5); }
+  .mm.open .mm-panel { display: block; animation: mm-in .18s cubic-bezier(.2, .7, .2, 1); }
+  html:not(.has-js) .mm:hover .mm-panel, html:not(.has-js) .mm:focus-within .mm-panel { display: block; }
+  .mm-inner { display: grid; gap: 10px; }
+  .mm-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; }
+  .mm-links a { position: relative; display: block; padding: 8px 32px 8px 12px; border-radius: 9px; text-decoration: none; color: var(--ink);
+    transition: background .15s; }
+  .mm-links a::after { content: "→"; position: absolute; right: 12px; top: 50%; translate: -5px -50%; opacity: 0;
+    font: 500 15px var(--display); color: var(--accent); transition: opacity .15s, translate .15s; }
+  .mm-links a.active { background: var(--paper-2); }
+  .mm-links a.active::after { opacity: 1; translate: 0 -50%; }
+  .mm-links strong { display: block; font: 600 15.5px/1.25 var(--display); letter-spacing: -.01em; }
+  .mm-links span { display: block; margin-top: 1px; font: 400 13.5px/1.35 var(--serif); color: var(--ink-3); }
+  .mm-links a[aria-current="page"] strong::after { content: "You’re here"; margin-left: 8px; vertical-align: 1px;
+    font: 600 10px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+  /* The preview is the Edge itself: a 32:9 display in a dark bezel. */
+  .mm-preview { margin: 0; padding: 7px; border-radius: 13px; background: #121110; box-shadow: 0 0 0 1px rgb(18 17 16 / .5); }
+  .mm-preview img { width: 100%; height: auto; aspect-ratio: 32 / 9; object-fit: cover; border-radius: 6px; background: #1c1a18;
+    transition: opacity .18s; }
+  .mm-preview img.swap { opacity: 0; }
+}
+@keyframes mm-in { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .mm.open .mm-panel { animation: none; } .mm-preview img { transition: none; } }
 
 /* The menu button only shows on narrow screens, where the links fold into a panel. */
 .nav-toggle { display: none; margin: -6px -10px -6px auto; width: 44px; height: 44px; padding: 0; place-items: center;
@@ -55,18 +93,28 @@ section[id] { scroll-margin-top: 80px; }
   .nav-toggle { display: grid; }
   .masthead nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0;
     flex-direction: column; align-items: stretch; gap: 0; padding: 6px var(--gutter) 18px;
+    max-height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain;
     background: var(--paper); border-bottom: 1px solid var(--rule); box-shadow: 0 18px 40px -24px rgb(18 17 16 / .35);
     font: 600 21px var(--display); letter-spacing: -.02em; }
   .masthead.open nav { display: flex; }
   .masthead.open { border-bottom-color: var(--rule); background: var(--paper); }
-  .masthead nav a, .masthead nav a:not(.nav-get) { display: flex; align-items: center; min-height: 54px; color: var(--ink);
+  .masthead nav > a, .mm-trigger { display: flex; align-items: center; width: 100%; min-height: 54px; color: var(--ink);
     border-bottom: 1px solid var(--rule); }
-  .masthead nav a:last-child { border-bottom: 0; }
+  .mm-trigger { justify-content: space-between; text-align: left; }
+  .mm-chevron { width: 16px; height: 16px; }
+  .masthead nav > a:last-child { border-bottom: 0; }
   .masthead .nav-get { padding-bottom: 0; }
+  .mm.open .mm-panel { display: block; border-bottom: 1px solid var(--rule); padding: 4px 0 10px; }
+  .mm-preview { display: none; }
+  .mm-links { list-style: none; margin: 0; padding: 0; }
+  .mm-links a { display: block; padding: 10px 0 10px 14px; border-left: 2px solid var(--rule); text-decoration: none; color: var(--ink); }
+  .mm-links a[aria-current="page"] { border-left-color: var(--accent); }
+  .mm-links strong { display: block; font: 600 18px/1.25 var(--display); }
+  .mm-links span { display: block; font: 400 15px/1.4 var(--serif); color: var(--ink-3); letter-spacing: 0; }
 }
 /* Phones and tablets can't run Dashledge, so the masthead drops its Download link there. */
 .is-touch-device .masthead .nav-get { display: none !important; }
-.is-touch-device .masthead nav a:nth-last-child(2) { border-bottom: 0; }
+.is-touch-device .masthead nav > a:nth-last-child(2) { border-bottom: 0; }
 
 /* Shown instead of a download on phones and tablets. */
 .mac-note { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
@@ -278,7 +326,7 @@ section[id] { scroll-margin-top: 80px; }
 }
 
 /* The Marketplace page */
-.masthead nav a[aria-current="page"] { color: var(--ink); }
+.masthead nav > a[aria-current="page"] { color: var(--ink); }
 .mp-hero { overflow-x: clip; display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 420px); align-items: end; gap: 24px 56px; padding: clamp(40px, 8vh, 96px) var(--gutter) 0; }
 .mp-hero h1 { font-size: clamp(56px, 10vw, 180px); letter-spacing: -.062em; line-height: .86; }
 .mp-aside .meta { display: block; margin-top: 18px; font-size: 16px; }
