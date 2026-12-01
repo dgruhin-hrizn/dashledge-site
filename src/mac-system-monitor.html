@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mac System Monitor Widgets: CPU, GPU, Memory, Disk and Network on a Touchscreen · Dashledge</title>
+  <meta name="description" content="Live CPU, GPU, memory, disk and network for your Mac on a XENEON EDGE or touch monitor, in three looks: Family, Orbit and Console. Try every look, layout and refresh rate live in your browser.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://dashledge.com/mac-system-monitor">
+  <meta name="author" content="Dashledge">
+  <meta name="application-name" content="Dashledge">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="Dashledge">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dashledge.com/mac-system-monitor">
+  <meta property="og:title" content="Mac system monitor widgets for a touchscreen">
+  <meta property="og:description" content="Live CPU, GPU, memory, disk and network for your Mac, in three looks. Try them all in your browser.">
+  <meta property="og:image" content="https://dashledge.com/system/family-five.jpg">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="450">
+  <meta property="og:image:alt" content="Dashledge’s CPU, GPU, Memory, Disk and Network widgets side by side in the Family look.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mac system monitor widgets for a touchscreen">
+  <meta name="twitter:description" content="Live CPU, GPU, memory, disk and network for your Mac, in three looks. Try them all in your browser.">
+  <meta name="twitter:image" content="https://dashledge.com/system/family-five.jpg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/brand/dashledge-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preload" href="/fonts/fonts.css" as="style">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <!-- build:jsonld -->
+  <script type="module" src="/guide.js"></script>
+  <script type="module" src="/system-preview.js"></script>
+  <script type="module" src="/nav.js"></script>
+</head>
+<body class="guide-page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Dashledge home">
+      <img src="/brand/dashledge-icon.svg" width="36" height="36" alt="">
+      <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg>
+    </button>
+    <nav id="site-nav" aria-label="Sections">
+      <a href="/#live">Try it</a>
+      <a href="/#widgets">Widgets</a>
+      <a href="/marketplace">Marketplace</a>
+      <a href="/#plugins">Build one</a>
+      <a href="/xeneon-edge-mac">Mac setup</a>
+      <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a>
+      <a class="nav-get" data-download href="/download">Download</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="guide" aria-labelledby="guide-title">
+      <header class="guide-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dashledge</a> › <span aria-current="page">System monitor</span></nav>
+        <div class="guide-head">
+          <h1 id="guide-title">Your Mac’s vitals, three&nbsp;<span class="ledge">ways.</span></h1>
+          <div>
+            <p class="lede"><b>Dashledge’s CPU, GPU, Memory, Disk and Network widgets</b> show your Mac live on a XENEON EDGE or another touch monitor. Each placement picks one of three looks and how often it redraws. Try every combination below: it’s the real app, running on demo readings.</p>
+            <ul class="facts-row" aria-label="At a glance">
+              <li><b>3</b><span>looks</span></li>
+              <li><b>5</b><span>widgets</span></li>
+              <li><b>1 s</b><span>samples</span></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+
+      <section class="live sys-live" id="live" aria-label="Live preview of the system widgets">
+        <div class="stage">
+          <div class="device" id="device">
+            <div class="glass" id="glass">
+              <div class="screen" id="screen"><div class="boot"><img src="/brand/dashledge-mark-light.svg" alt=""></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="sys-pickers">
+          <div class="picker"><span>Look</span><div class="pages" id="pick-look"></div></div>
+          <div class="picker"><span>Layout</span><div class="pages" id="pick-layout"></div></div>
+          <div class="picker"><span>First widget</span><div class="pages" id="pick-lead"></div></div>
+          <div class="picker"><span>Refresh</span><div class="pages" id="pick-refresh"></div></div>
+        </div>
+        <p class="caption" id="preview-note" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="guide-layout">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol>
+            <li><a href="#family">Family</a></li>
+            <li><a href="#orbit">Orbit</a></li>
+            <li><a href="#console">Console</a></li>
+            <li><a href="#fit">Sizes and refresh</a></li>
+          </ol>
+          <ul>
+            <li><a href="#live">Live preview</a></li>
+            <li><a href="#questions">Questions</a></li>
+          </ul>
+          <a class="button toc-get" data-download href="/download">Download for Mac</a>
+        </nav>
+
+        <div class="guide-main">
+          <section class="chapter" id="family" aria-labelledby="family-title">
+            <p class="chapter-num" aria-hidden="true">01</p>
+            <h2 id="family-title">Family</h2>
+            <p class="chapter-lede">The look of Dashledge’s Proxmox, oMLX and Unraid widgets: a cream card with the big number, segmented meters and charts you read at a glance.</p>
+            <figure class="sys-shot"><a href="?look=family&amp;preset=Five&amp;lead=cpu&amp;refresh=5" data-show="look=family&amp;preset=Five&amp;lead=cpu&amp;refresh=5" aria-label="Open CPU, GPU, Memory, Disk and Network in the Family look, side by side in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/family-five.jpg" width="1600" height="450" alt="CPU, GPU, Memory, Disk and Network in the Family look, side by side" loading="lazy" decoding="async"></div></div></a><figcaption>All five in fifths of the EDGE, where each leaves out its smaller details.</figcaption></figure>
+            <div class="sys-grid">
+              <figure class="sys-shot"><a href="?look=family&amp;preset=One&amp;lead=cpu&amp;refresh=5" data-show="look=family&amp;preset=One&amp;lead=cpu&amp;refresh=5" aria-label="Open The CPU widget in the Family look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/family-cpu.jpg" width="1600" height="450" alt="The CPU widget in the Family look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>CPU.</b> Total load, cores and the recent peak, over a heat map of every core for the last 90 seconds.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=family&amp;preset=One&amp;lead=gpu&amp;refresh=5" data-show="look=family&amp;preset=One&amp;lead=gpu&amp;refresh=5" aria-label="Open The GPU widget in the Family look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/family-gpu.jpg" width="1600" height="450" alt="The GPU widget in the Family look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>GPU.</b> A ring with the live reading, the GPU’s name and recent peak, and a step trace of the last 90 seconds.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=family&amp;preset=One&amp;lead=memory&amp;refresh=5" data-show="look=family&amp;preset=One&amp;lead=memory&amp;refresh=5" aria-label="Open The Memory widget in the Family look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/family-memory.jpg" width="1600" height="450" alt="The Memory widget in the Family look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>Memory.</b> Memory in use, a bar split into wired, app and compressed, and how much swap is on disk.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=family&amp;preset=One&amp;lead=disk&amp;refresh=5" data-show="look=family&amp;preset=One&amp;lead=disk&amp;refresh=5" aria-label="Open The Disk widget in the Family look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/family-disk.jpg" width="1600" height="450" alt="The Disk widget in the Family look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>Disk.</b> Free space on the startup volume, how full it is, and a slot for each mounted volume.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=family&amp;preset=One&amp;lead=network&amp;refresh=5" data-show="look=family&amp;preset=One&amp;lead=network&amp;refresh=5" aria-label="Open The Network widget in the Family look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/family-network.jpg" width="1600" height="450" alt="The Network widget in the Family look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>Network.</b> Download and upload speeds, with mirrored bars for each over the last 90 seconds.</figcaption></figure>
+            </div>
+          </section>
+          <section class="chapter" id="orbit" aria-labelledby="orbit-title">
+            <p class="chapter-num" aria-hidden="true">02</p>
+            <h2 id="orbit-title">Orbit</h2>
+            <p class="chapter-lede">Every reading is a clock face, with now at 12 o’clock and the last 90 seconds running around the dial.</p>
+            <figure class="sys-shot"><a href="?look=orbit&amp;preset=Five&amp;lead=cpu&amp;refresh=5" data-show="look=orbit&amp;preset=Five&amp;lead=cpu&amp;refresh=5" aria-label="Open CPU, GPU, Memory, Disk and Network in the Orbit look, side by side in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/orbit-five.jpg" width="1600" height="450" alt="CPU, GPU, Memory, Disk and Network in the Orbit look, side by side" loading="lazy" decoding="async"></div></div></a><figcaption>All five in fifths of the EDGE, where each leaves out its smaller details.</figcaption></figure>
+            <div class="sys-grid">
+              <figure class="sys-shot"><a href="?look=orbit&amp;preset=One&amp;lead=cpu&amp;refresh=5" data-show="look=orbit&amp;preset=One&amp;lead=cpu&amp;refresh=5" aria-label="Open The CPU widget in the Orbit look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/orbit-cpu.jpg" width="1600" height="450" alt="The CPU widget in the Orbit look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>CPU.</b> An arc for each core inside a halo of history rays, with the recent peak and busiest core.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=orbit&amp;preset=One&amp;lead=gpu&amp;refresh=5" data-show="look=orbit&amp;preset=One&amp;lead=gpu&amp;refresh=5" aria-label="Open The GPU widget in the Orbit look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/orbit-gpu.jpg" width="1600" height="450" alt="The GPU widget in the Orbit look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>GPU.</b> A radar trace of GPU activity around the dial, on a scale that steps in quarters.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=orbit&amp;preset=One&amp;lead=memory&amp;refresh=5" data-show="look=orbit&amp;preset=One&amp;lead=memory&amp;refresh=5" aria-label="Open The Memory widget in the Orbit look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/orbit-memory.jpg" width="1600" height="450" alt="The Memory widget in the Orbit look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>Memory.</b> A ring split into wired, app, compressed and free, with swap as the outer ring.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=orbit&amp;preset=One&amp;lead=disk&amp;refresh=5" data-show="look=orbit&amp;preset=One&amp;lead=disk&amp;refresh=5" aria-label="Open The Disk widget in the Orbit look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/orbit-disk.jpg" width="1600" height="450" alt="The Disk widget in the Orbit look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>Disk.</b> A ring for each volume, the one you chose on the outside.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=orbit&amp;preset=One&amp;lead=network&amp;refresh=5" data-show="look=orbit&amp;preset=One&amp;lead=network&amp;refresh=5" aria-label="Open The Network widget in the Orbit look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/orbit-network.jpg" width="1600" height="450" alt="The Network widget in the Orbit look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>Network.</b> Download rays outside the ring and upload rays inside it.</figcaption></figure>
+            </div>
+          </section>
+          <section class="chapter" id="console" aria-labelledby="console-title">
+            <p class="chapter-num" aria-hidden="true">03</p>
+            <h2 id="console-title">Console</h2>
+            <p class="chapter-lede">Monospace telemetry, like a terminal you can read from across the desk.</p>
+            <figure class="sys-shot"><a href="?look=console&amp;preset=Five&amp;lead=cpu&amp;refresh=5" data-show="look=console&amp;preset=Five&amp;lead=cpu&amp;refresh=5" aria-label="Open CPU, GPU, Memory, Disk and Network in the Console look, side by side in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/console-five.jpg" width="1600" height="450" alt="CPU, GPU, Memory, Disk and Network in the Console look, side by side" loading="lazy" decoding="async"></div></div></a><figcaption>All five in fifths of the EDGE, where each leaves out its smaller details.</figcaption></figure>
+            <div class="sys-grid">
+              <figure class="sys-shot"><a href="?look=console&amp;preset=One&amp;lead=cpu&amp;refresh=5" data-show="look=console&amp;preset=One&amp;lead=cpu&amp;refresh=5" aria-label="Open The CPU widget in the Console look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/console-cpu.jpg" width="1600" height="450" alt="The CPU widget in the Console look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>CPU.</b> Total load over a block histogram, and a row for every core.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=console&amp;preset=One&amp;lead=gpu&amp;refresh=5" data-show="look=console&amp;preset=One&amp;lead=gpu&amp;refresh=5" aria-label="Open The GPU widget in the Console look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/console-gpu.jpg" width="1600" height="450" alt="The GPU widget in the Console look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>GPU.</b> Activity as block columns, with the peak and idle floor.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=console&amp;preset=One&amp;lead=memory&amp;refresh=5" data-show="look=console&amp;preset=One&amp;lead=memory&amp;refresh=5" aria-label="Open The Memory widget in the Console look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/console-memory.jpg" width="1600" height="450" alt="The Memory widget in the Console look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>Memory.</b> A 128-cell memory map lettered W, A and C, with wired, app, compressed and swap.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=console&amp;preset=One&amp;lead=disk&amp;refresh=5" data-show="look=console&amp;preset=One&amp;lead=disk&amp;refresh=5" aria-label="Open The Disk widget in the Console look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/console-disk.jpg" width="1600" height="450" alt="The Disk widget in the Console look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>Disk.</b> A df-style table of every volume with free space and a usage bar.</figcaption></figure>
+              <figure class="sys-shot"><a href="?look=console&amp;preset=One&amp;lead=network&amp;refresh=5" data-show="look=console&amp;preset=One&amp;lead=network&amp;refresh=5" aria-label="Open The Network widget in the Console look, full width in the live preview"><div class="feature-device"><div class="feature-glass"><img class="on" src="/system/console-network.jpg" width="1600" height="450" alt="The Network widget in the Console look, full width" loading="lazy" decoding="async"></div></div></a><figcaption><b>Network.</b> Rx and tx tickers with block histograms, each on its own scale.</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="chapter" id="fit" aria-labelledby="fit-title">
+            <p class="chapter-num" aria-hidden="true">04</p>
+            <h2 id="fit-title">Sizes, refresh and color</h2>
+            <ul class="steps plain">
+              <li><b>Any section size.</b> A page holds one widget or up to six. Small sections leave details out instead of shrinking them, and wide ones lay their parts out side by side. Use <b>Layout</b> in the preview to see each size.</li>
+              <li><b>Refresh: Live, 2 s, 5 s, 10 s or 30 s.</b> Readings are still taken every second, so charts, peaks and the per-core heat map stay complete. Only the redraw waits, and the big numbers show the average over that time (at least 3 seconds), so they follow the trend instead of jumping with every sample. New placements redraw every 5 seconds.</li>
+              <li><b>Mix and match.</b> Each placement keeps its own look and refresh, so a page can hold all three looks. Try <b>Mixed</b> in the preview.</li>
+              <li><b>Your colors.</b> Every look takes its colors from the placement’s text and highlight colors, so a color change reaches every part.</li>
+            </ul>
+            <aside class="tip"><b>Choosing a look in Dashledge.</b> In Settings, pick the section with the widget, then choose <b>Look</b> and <b>Refresh</b>. Placements made before 0.23 show Family until you choose.</aside>
+          </section>
+        </div>
+      </div>
+
+      <section class="faq guide-faq" id="questions" aria-labelledby="questions-title">
+        <div class="faq-head">
+          <h2 id="questions-title">System widgets, answered.</h2>
+          <p>Setting up the screen first? See <a href="/xeneon-edge-mac">the XENEON EDGE on a Mac</a> or <a href="/touch-monitor-mac">other touch monitors</a>.</p>
+        </div>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>Can I monitor my Mac’s CPU and GPU on a second screen?</h3>
+            <p>Yes. Dashledge shows live CPU, GPU, memory, disk and network for the Mac it runs on, on a XENEON EDGE, another USB touch monitor, or a window on any screen.</p>
+          </div>
+          <div class="qa">
+            <h3>What’s the difference between Family, Orbit and Console?</h3>
+            <p>They show the same readings. Family uses cream cards, meters and charts like Dashledge’s server widgets; Orbit draws each reading as a clock face with the last 90 seconds around it; Console is monospace telemetry with block histograms and tables.</p>
+          </div>
+          <div class="qa">
+            <h3>Does a slower refresh miss spikes?</h3>
+            <p>No. Dashledge still takes a reading every second, so history, peaks and the per-core heat map stay complete. A slower refresh only redraws less often, and the big numbers show the average since the last redraw.</p>
+          </div>
+          <div class="qa">
+            <h3>Does it need any macOS permissions?</h3>
+            <p>No. The system widgets read the Mac’s own counters with no permission prompts. Available counters depend on the Mac.</p>
+          </div>
+          <div class="qa">
+            <h3>Which Macs does it run on?</h3>
+            <p>Macs with Apple silicon (M1 or later). Dashledge is free and open source under the MIT license.</p>
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <section class="get" aria-labelledby="get-title">
+      <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
+      <h2 id="get-title"><a data-download href="/download">Download for&nbsp;Mac</a></h2>
+      <p>Free and open source, for Macs with Apple silicon. The system widgets are built in. <a href="/">See the rest of the widgets</a></p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR or Apple. CORSAIR, iCUE and XENEON EDGE are trademarks of CORSAIR. Mac, macOS and Apple silicon are trademarks of Apple Inc.</p>
+    <p><a href="/">Home</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-touch-mac">Fix touch on a Mac</a> · <a href="/touch-monitor-mac">Other touch monitors</a> · <a href="/homelab-dashboard-mac">Homelab dashboard</a> · <a href="/marketplace">Marketplace</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a> · <a href="/mac-system-monitor">System monitor</a></p>
+  </footer>
+</body>
+</html>

@@ -464,6 +464,26 @@ section[id] { scroll-margin-top: 80px; }
 .app-entry h3 { font: 700 clamp(22px, 2vw, 28px)/1.2 var(--display); letter-spacing: -.02em; margin-bottom: 8px; }
 .app-entry p { color: var(--ink-2); max-width: 66ch; }
 .guide-faq { scroll-margin-top: 90px; }
+/* The system widget preview (/mac-system-monitor): the live Edge with its choices, and the gallery. */
+.sys-live { padding-top: clamp(48px, 7vh, 88px); }
+.sys-pickers { display: grid; gap: 0; margin-top: 18px; border-top: 1px solid var(--rule); }
+.picker { display: grid; grid-template-columns: 130px minmax(0, 1fr); align-items: center; border-bottom: 1px solid var(--rule); }
+.picker[hidden] { display: none; }
+.picker > span { font: 600 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+.picker .pages { flex: none; }
+.picker .chip[aria-selected="true"]::before { top: auto; bottom: -1px; }
+.sys-live .caption { margin-top: 22px; font-style: normal; font-variant-numeric: tabular-nums; }
+.sys-shot { margin: 0 0 28px; }
+.sys-shot a { display: block; border-radius: clamp(10px, 1.3vw, 22px); }
+.sys-shot a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.sys-shot figcaption { margin-top: 10px; color: var(--ink-2); }
+.sys-shot figcaption b { font-family: var(--display); color: var(--ink); }
+.sys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+.sys-grid .sys-shot { margin: 0 0 18px; }
+@media (max-width: 700px) {
+  .sys-grid { grid-template-columns: 1fr; }
+  .picker { grid-template-columns: 1fr; padding-top: 12px; }
+}
 /* A wide table scrolls inside its chapter instead of widening the column. */
 .guide-main, .guide-main > * { min-width: 0; }
 .mini-presets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
