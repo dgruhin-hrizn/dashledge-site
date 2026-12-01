@@ -216,6 +216,53 @@ const PAGES = [
     images: ['/homelab/unraid.jpg', '/homelab/proxmox.jpg', '/homelab/comfy.jpg']},
   {file: 'marketplace.html', path: '/marketplace', freq: 'weekly', priority: '0.8', images: ['/og-marketplace.png']},
 ];
+// The masthead menu, written into every page at <!-- build:nav -->. Each group opens a panel
+// whose preview (src/menu, from tools/menu-images.mjs) follows the link under the pointer.
+// On narrow screens the groups fold into the menu sheet as lists.
+const MENU = [
+  {id: 'product', label: 'Product', links: [
+    {href: '/#live', title: 'Try it live', text: 'Tap through the real dashboard right in your browser.', img: 'try'},
+    {href: '/#widgets', title: 'Widgets', text: 'Music, mail, calendar, photos, weather, clocks and more.', img: 'widgets'},
+    {href: '/mac-system-monitor', title: 'System monitor', text: 'CPU, GPU, memory, disk and network in three looks.', img: 'system'},
+    {href: '/homelab-dashboard-mac', title: 'Homelab dashboard', text: 'Unraid, Proxmox, Emby, Frigate and more, live.', img: 'homelab'},
+  ]},
+  {id: 'setup', label: 'Set up', links: [
+    {href: '/setup', title: 'Setting up Dashledge', text: 'A guided tour of every Settings screen.', img: 'setup'},
+    {href: '/xeneon-edge-mac', title: 'XENEON EDGE on a Mac', text: 'Set it up on macOS, get touch working, replace iCUE’s widgets.', img: 'edge'},
+    {href: '/xeneon-edge-touch-mac', title: 'Fix touch on the Edge', text: 'When taps click your main display, or do nothing.', img: 'touch'},
+    {href: '/touch-monitor-mac', title: 'Other touch monitors', text: 'Turn a USB-C touch monitor into a dashboard.', img: 'monitors'},
+    {href: '/xeneon-edge-mac-apps', title: 'Compare apps', text: 'Every Mac app for the Edge, side by side.', img: 'compare'},
+  ]},
+  {id: 'plugins', label: 'Marketplace', links: [
+    {href: '/marketplace', title: 'Browse the Marketplace', text: 'Sports, cameras, Sonarr, Radarr, live TV and more.', img: 'marketplace'},
+    {href: '/#plugins', title: 'Build a plugin', text: 'Bring any server to the Edge as a plugin.', img: 'build'},
+    {href: 'https://github.com/dgruhin-hrizn/dashledge-official-plugins', title: 'Plugin source', text: 'Every first-party plugin, open on GitHub.', img: 'plugins'},
+  ]},
+];
+const navHtml = path => {
+  const chevron = '<svg class="mm-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>';
+  const groups = MENU.map(g => {
+    const current = g.links.some(l => l.href === path);
+    const links = g.links.map(l => `<li><a href="${l.href}" data-img="/menu/${l.img}.jpg"${l.href === path ? ' aria-current="page"' : ''}>` +
+      `<strong>${l.title}</strong><span>${l.text}</span></a></li>`).join('');
+    const first = g.links[0];
+    return `<div class="mm"><button class="mm-trigger${current ? ' current' : ''}" type="button" aria-expanded="false" aria-controls="mm-${g.id}">${g.label}${chevron}</button>` +
+      `<div class="mm-panel" id="mm-${g.id}"><div class="mm-inner"><ul class="mm-links">${links}</ul>` +
+      `<figure class="mm-preview" aria-hidden="true"><img src="/menu/${first.img}.jpg" data-src="/menu/${first.img}.jpg" width="1040" height="585" alt="" loading="lazy" decoding="async"></figure>` +
+      `</div></div></div>`;
+  }).join('\n      ');
+  return `<nav id="site-nav" aria-label="Sections">\n      ${groups}\n` +
+    `      <a class="mm-plain" href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a>\n` +
+    `      <a class="nav-get" data-download href="/download">Download</a>\n    </nav>`;
+};
+for (const p of PAGES) {
+  const file = join(out, p.file), html = await readFile(file, 'utf8').catch(() => '');
+  if (!html.includes('<!-- build:nav -->')) throw new Error(`PAGES: ${p.file} has no <!-- build:nav -->`);
+  await writeFile(file, html.replace('<!-- build:nav -->', navHtml(p.path)));
+}
+for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.img + '.jpg')).catch(() => {
+  throw new Error(`MENU: menu/${l.img}.jpg is missing; run node tools/menu-images.mjs`); });
+
 {
   const vercel = JSON.parse(await readFile(join(here, 'vercel.json'), 'utf8'));
   for (const p of PAGES) {

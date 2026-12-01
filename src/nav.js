@@ -44,6 +44,72 @@ if (toggle && nav) {
   matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
 }
 
+// Megamenu. On a wide screen a group opens on hover or click and its preview follows the link
+// under the pointer or focus; on a narrow one the groups are accordions in the menu sheet.
+document.documentElement.classList.add('has-js');
+const groups = [...document.querySelectorAll('.masthead .mm')];
+const wide = matchMedia('(min-width: 961px)');
+const hovers = matchMedia('(hover: hover) and (pointer: fine)');
+let closeTimer;
+const openGroup = (group, open) => {
+  for (const g of groups) {
+    const on = g === group && open;
+    if (g.classList.contains('open') === on) continue;
+    g.classList.toggle('open', on);
+    g.querySelector('.mm-trigger').setAttribute('aria-expanded', String(on));
+    // Fetch the group's previews the first time it opens, so swapping between them doesn't flash.
+    if (on && !g.dataset.loaded) {
+      g.dataset.loaded = '1';
+      for (const a of g.querySelectorAll('a[data-img]')) new Image().src = a.dataset.img;
+    }
+    if (on) preview(g, g.querySelector('a[aria-current="page"]') || g.querySelector('.mm-links a'));
+  }
+};
+const preview = (group, link) => {
+  if (!link) return;
+  group.querySelectorAll('.mm-links a').forEach(a => a.classList.toggle('active', a === link));
+  const img = group.querySelector('.mm-preview img');
+  if (!img || img.dataset.src === link.dataset.img) return;
+  img.dataset.src = link.dataset.img;
+  img.classList.add('swap');
+  const next = new Image();
+  next.src = link.dataset.img;
+  next.decode().catch(() => {}).then(() => {
+    if (img.dataset.src !== link.dataset.img) return;
+    img.src = link.dataset.img;
+    img.classList.remove('swap');
+  });
+};
+for (const g of groups) {
+  const trigger = g.querySelector('.mm-trigger');
+  // With a mouse the pointer has already opened the group, so a click keeps it open; a keyboard
+  // press (detail 0) or a tap toggles it.
+  trigger.addEventListener('click', e => openGroup(g, e.detail > 0 && wide.matches && hovers.matches ? true : !g.classList.contains('open')));
+  g.addEventListener('pointerenter', () => {
+    if (!wide.matches || !hovers.matches) return;
+    clearTimeout(closeTimer);
+    openGroup(g, true);
+  });
+  g.addEventListener('pointerleave', () => {
+    if (!wide.matches || !hovers.matches) return;
+    closeTimer = setTimeout(() => openGroup(g, false), 180);
+  });
+  for (const a of g.querySelectorAll('.mm-links a')) {
+    a.addEventListener('pointerenter', () => preview(g, a));
+    a.addEventListener('focus', () => preview(g, a));
+  }
+  g.addEventListener('focusout', e => { if (wide.matches && !g.contains(e.relatedTarget)) openGroup(g, false); });
+  g.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !g.classList.contains('open')) return;
+    e.stopPropagation();
+    openGroup(g, false);
+    trigger.focus();
+  });
+}
+document.addEventListener('click', e => { if (!e.target.closest('.masthead .mm')) openGroup(null, false); });
+masthead?.addEventListener('click', e => { if (e.target.closest('.mm-links a')) openGroup(null, false); });
+wide.addEventListener('change', () => openGroup(null, false));
+
 // Download notice
 let note;
 function macNote() {
