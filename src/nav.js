@@ -171,3 +171,53 @@ if (touchDevice) {
     n.querySelector('button').focus();
   });
 }
+
+// WebMCP (webmachinelearning.github.io/webmcp): when the browser offers it, give an AI agent in
+// this tab a few read-only tools, so it can answer from the site's own facts instead of scraping
+// the page. Chrome has shipped this as navigator.modelContext and later as document.modelContext;
+// everywhere else nothing happens.
+const modelContext = document.modelContext || navigator.modelContext;
+if (typeof modelContext?.registerTool === 'function') {
+  const result = value => ({content: [{type: 'text', text: JSON.stringify(value, null, 2)}]});
+  const tools = [
+    {
+      name: 'dashledge_download',
+      description: 'How to get Dashledge, the free macOS touch-dashboard app for the CORSAIR XENEON EDGE and USB-C touch monitors: the current version, the download link and what it runs on.',
+      inputSchema: {type: 'object', properties: {}},
+      async execute() {
+        const release = await fetch('/api/release').then(r => (r.ok ? r.json() : null)).catch(() => null);
+        return result({app: 'Dashledge', version: release?.version || null, download: 'https://dashledge.com/download',
+          releaseNotes: release?.page || 'https://github.com/dgruhin-hrizn/dashledge/releases',
+          requires: 'A Mac with Apple silicon (M1 or later). Intel Macs are not supported.',
+          price: 'Free and open source (MIT license)', setupGuide: 'https://dashledge.com/setup'});
+      },
+    },
+    {
+      name: 'dashledge_list_plugins',
+      description: 'The plugins in the Dashledge Marketplace (widgets for the XENEON EDGE such as live sports, Frigate cameras, Sonarr, Radarr, SNMP devices and Lutron Caseta), optionally filtered by a word.',
+      inputSchema: {type: 'object', properties: {query: {type: 'string', description: 'A word to look for in the plugin name, category or summary, such as "camera" or "media".'}}},
+      async execute({query = ''} = {}) {
+        const listings = await fetch('/marketplace/listings.json').then(r => r.json());
+        const q = String(query).toLowerCase();
+        return result(listings
+          .filter(l => !q || [l.title, l.category, l.summary].join(' ').toLowerCase().includes(q))
+          .map(l => ({name: l.title, by: l.firstParty ? 'Dashledge' : l.publisher, category: l.category, version: l.version,
+            summary: l.summary, needs: l.minAppVersion ? `Dashledge ${l.minAppVersion} or later` : undefined,
+            page: `https://dashledge.com/marketplace#${l.id}`})));
+      },
+    },
+    {
+      name: 'dashledge_site_pages',
+      description: 'The guides and pages on dashledge.com (setup, XENEON EDGE on a Mac, fixing touch, other touch monitors, the system monitor, the homelab dashboard, app comparison, Marketplace), each with a one-line summary and its URL.',
+      inputSchema: {type: 'object', properties: {}},
+      async execute() {
+        return result([...document.querySelectorAll('.masthead .mm-links a')].map(a => ({
+          title: a.querySelector('strong')?.textContent, summary: a.querySelector('span')?.textContent, url: a.href,
+          markdown: a.origin === location.origin && !a.hash ? `${a.origin}${a.pathname === '/' ? '/index' : a.pathname}.md` : undefined})));
+      },
+    },
+  ];
+  for (const tool of tools) {
+    try { modelContext.registerTool({...tool, annotations: {readOnlyHint: true}}); } catch { /* an older or newer shape of the API */ }
+  }
+}

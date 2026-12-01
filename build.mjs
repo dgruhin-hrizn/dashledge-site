@@ -275,6 +275,9 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     if (p.path === '/mac-system-monitor') await stat(join(out, 'app/system-look.js')).catch(() => {
       throw new Error('PAGES: /mac-system-monitor needs Dashledge 0.23 or later (app/system-look.js is missing)'); });
     if (p.path !== '/' && !vercel.rewrites.some(r => r.source === p.path && r.destination === '/' + p.file)) throw new Error(`PAGES: no rewrite ${p.path} → /${p.file} in vercel.json`);
+    // Agents asking for Markdown (Accept: text/markdown) get the page's .md copy (step 6b).
+    const md = p.path === '/' ? '/index.md' : p.path + '.md';
+    if (!vercel.rewrites.some(r => r.source === p.path && r.destination === md && r.has?.[0]?.key === 'accept')) throw new Error(`PAGES: no Markdown rewrite ${p.path} → ${md} in vercel.json`);
   }
 }
 
@@ -425,6 +428,81 @@ ${PAGES.map(p => {
   console.log(`SEO: JSON-LD on ${PAGES.length} pages, ${listings.length} plugins prerendered, sitemap written (v${version})`);
 }
 
+// 6b. For AI agents: a Markdown copy of every page (/setup.md, served to Accept: text/markdown
+// by vercel.json and linked as rel=alternate), /llms.txt (a map of the site, the facts and the
+// plugin author docs; llmstxt.org) and /llms-full.txt (every page in one file).
+{
+  const SITE = 'https://dashledge.com';
+  const {NodeHtmlMarkdown} = await import('node-html-markdown');
+  const md = new NodeHtmlMarkdown({ignore: ['script', 'style', 'svg', 'button', 'iframe', 'noscript', 'template'], keepDataImages: false});
+  const text = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&rsquo;/g, '’').trim();
+  const mdName = p => p.path === '/' ? 'index.md' : p.path.slice(1) + '.md';
+  const pages = [];
+  for (const p of PAGES) {
+    const path = join(out, p.file), html = await readFile(path, 'utf8');
+    const title = text(html.match(/<title>([\s\S]*?)<\/title>/)[1]);
+    const description = text(html.match(/<meta name="description" content="([^"]*)"/)?.[1] || '');
+    // The page's own content: <main>, minus the parts that are only there for the eye.
+    const main = html.match(/<main[^>]*>([\s\S]*?)<\/main>/)[1]
+      .replace(/<nav class="toc"[\s\S]*?<\/nav>/g, '')
+      .replace(/<img\b[^>]*\balt=""[^>]*>/g, '')                // decorative images
+      .replace(/<\/(b|strong)>(?=<)/g, '</$1> ')
+      .replace(/<(div|section)[^>]*aria-hidden="true"[\s\S]*?<\/\1>/g, '');
+    const body = md.translate(main)
+      .replace(/\]\(\/(?!\/)/g, `](${SITE}/`)          // absolute links, so the file stands alone
+      .replace(/\n{3,}/g, '\n\n').trim();
+    const doc = `# ${title}\n\n> ${description}\n\nSource: ${SITE}${p.path}\n\n${body}\n`;
+    await writeFile(join(out, mdName(p)), doc);
+    pages.push({...p, title, description, doc});
+    // Let agents that read HTML find the Markdown copy.
+    const canonical = `<link rel="canonical" href="${SITE}${p.path}">`;
+    await writeFile(path, html.replace(canonical, `${canonical}\n  <link rel="alternate" type="text/markdown" href="/${mdName(p)}">`));
+  }
+  let listings = [];
+  try { listings = JSON.parse(await readFile(join(out, 'marketplace/listings.json'), 'utf8')); } catch {}
+  const version = latestRelease?.tag_name?.replace(/^v/, '');
+  const line = p => `- [${p.title.replace(/ · Dashledge$/, '')}](${SITE}/${mdName(p)}): ${p.description}`;
+  const APP = 'https://github.com/dgruhin-hrizn/dashledge';
+  const llms = `# Dashledge
+
+> Dashledge is a free, open-source macOS app (MIT license) that turns the CORSAIR XENEON EDGE, a 2560 × 720 touchscreen, or another USB-C touch monitor into a touch dashboard for the Mac. It runs on Macs with Apple silicon (M1 or later)${version ? `; the current version is ${version}` : ''}. Download: ${SITE}/download
+
+Key facts:
+
+- Not made by or affiliated with CORSAIR. CORSAIR's iCUE for macOS doesn't support the XENEON EDGE; Dashledge is a Mac app that fills it instead.
+- macOS treats the EDGE as an extra display over USB-C (DisplayPort Alt Mode) or HDMI. Dashledge maps the EDGE's touch panel to its own screen (macOS asks once for Input Monitoring).
+- Built-in widgets: Spotify and Apple Music, CPU, GPU, memory, disk and network for the Mac (three looks: Family, Orbit, Console), weather, Mail and Calendar, Reminders, Shortcuts, stocks, AI plan limits, Parallels Desktop, and homelab servers (Unraid, Proxmox, Emby, ComfyUI).
+- Plugins come from the Marketplace, in Settings › Widgets › Marketplace. They run sandboxed, and their credentials stay encrypted on the Mac, added by the app, never seen by the plugin.
+- A live demo of the real app runs in the browser at ${SITE}/#live.
+
+## Pages
+
+Each page is also available as Markdown at the link below, or by requesting its URL with \`Accept: text/markdown\`.
+
+${pages.map(line).join('\n')}
+
+## Marketplace plugins
+
+${listings.map(l => `- [${l.title}](${SITE}/marketplace#${l.id}) (${l.firstParty ? 'by Dashledge' : 'by ' + (l.publisher || 'a third party')}, ${l.category || 'plugin'}): ${l.summary}`).join('\n')}
+
+## Build a plugin
+
+- [Building a widget package](${APP}/blob/main/widgets/README.md): manifest, view, SDK, data and actions, connectors and capabilities, for authors outside the project.
+- [Example package](${APP}/blob/main/widgets/example/README.md): the reference plugin that ships in the downloadable example.
+- [Widget packages, in depth](${APP}/blob/main/docs/widget-packages.md): how packages load, talk to Dashledge, store per-placement state and are trusted.
+- [Submitting to the Marketplace](https://github.com/dgruhin-hrizn/dashledge-plugins/blob/main/CONTRIBUTING.md): how a plugin gets reviewed and listed.
+
+## Optional
+
+- [Every page in one file](${SITE}/llms-full.txt)
+- [Source code](${APP}) and [releases](${APP}/releases)
+- [First-party plugin source](https://github.com/dgruhin-hrizn/dashledge-official-plugins)
+`;
+  await writeFile(join(out, 'llms.txt'), llms);
+  await writeFile(join(out, 'llms-full.txt'), pages.map(p => p.doc).join('\n\n---\n\n'));
+  console.log(`Agents: llms.txt, llms-full.txt and ${pages.length} Markdown pages`);
+}
+
 // 7. Google Tag Manager, on the public pages in PAGES only (never the demo frames under
 // /app/ and /widget-view/, or demo.html). Production builds only, so Vercel previews and
 // local builds don't send hits; set GTM=1 to include it in another build.
@@ -537,4 +615,28 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
     }
   }
   console.log(`Speed: CSS inline on ${PAGES.length} pages, ${count} scripts minified (${(before / 1024).toFixed(0)} KB → ${(after / 1024).toFixed(0)} KB)`);
+}
+
+// 10. IndexNow: on a production deploy, tell Bing, Yandex and the other IndexNow engines (which
+// share submissions) about the pages whose content changed since the live site, so they recrawl
+// them now instead of on their own schedule. ChatGPT's search reads Bing's index. The key is
+// public by design; it only proves this host asked. A failure never fails the build.
+if (process.env.VERCEL_ENV === 'production' || process.env.INDEXNOW === '1') {
+  const SITE = 'https://dashledge.com', KEY = '31ccd9386e0bcaf499cf6f37894b7e7b';
+  const content = html => (html.match(/<main[^>]*>([\s\S]*?)<\/main>/)?.[1] || html)
+    .replace(/\?v=[0-9a-f]+/g, '').replace(/\s+/g, ' ');
+  const changed = [];
+  for (const p of PAGES) {
+    const built = content(await readFile(join(out, p.file), 'utf8'));
+    const live = await fetch(SITE + p.path, {signal: AbortSignal.timeout(8000)}).then(r => r.ok ? r.text() : '').catch(() => '');
+    if (content(live) !== built) changed.push(SITE + p.path);
+  }
+  if (changed.length) {
+    try {
+      const res = await fetch('https://api.indexnow.org/indexnow', {method: 'POST', signal: AbortSignal.timeout(10000),
+        headers: {'content-type': 'application/json; charset=utf-8'},
+        body: JSON.stringify({host: 'dashledge.com', key: KEY, keyLocation: `${SITE}/${KEY}.txt`, urlList: [...changed, SITE + '/llms.txt']})});
+      console.log(`IndexNow: ${changed.length} changed page(s) submitted (HTTP ${res.status})`);
+    } catch (e) { console.warn('IndexNow: not submitted:', e.message); }
+  } else console.log('IndexNow: no page changed');
 }

@@ -1,4 +1,7 @@
+# Everyone may crawl, index and quote Dashledge's pages, including AI search and assistants.
+# Content Signals (contentsignals.org) say so to the crawlers that read them.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /demo.html
 
