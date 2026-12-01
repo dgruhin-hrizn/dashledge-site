@@ -56,13 +56,13 @@ section[id] { scroll-margin-top: 80px; }
   .mm-trigger { position: relative; height: 44px; }
   .mm.open .mm-trigger::after { content: ""; position: absolute; left: 0; right: 18px; bottom: 6px; height: 2px; background: var(--accent); }
   /* A dropdown card under the menu names, not a full-width sheet. */
-  .mm-panel { position: absolute; right: var(--gutter); top: calc(100% - 4px); width: min(760px, calc(100vw - 2 * var(--gutter)));
+  .mm-panel { position: absolute; right: var(--gutter); top: calc(100% - 4px); width: min(724px, calc(100vw - 2 * var(--gutter)));
     padding: 12px; border-radius: 16px; background: var(--paper); border: 1px solid var(--rule);
     box-shadow: 0 24px 48px -28px rgb(18 17 16 / .5); }
   .mm.open .mm-panel { display: block; animation: mm-in .18s cubic-bezier(.2, .7, .2, 1); }
   html:not(.has-js) .mm:hover .mm-panel, html:not(.has-js) .mm:focus-within .mm-panel { display: block; }
-  .mm-inner { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; align-items: start; }
-  .mm-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+  .mm-inner { display: grid; gap: 10px; }
+  .mm-links { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; }
   .mm-links a { position: relative; display: block; padding: 8px 32px 8px 12px; border-radius: 9px; text-decoration: none; color: var(--ink);
     transition: background .15s; }
   .mm-links a::after { content: "→"; position: absolute; right: 12px; top: 50%; translate: -5px -50%; opacity: 0;
@@ -73,9 +73,9 @@ section[id] { scroll-margin-top: 80px; }
   .mm-links span { display: block; margin-top: 1px; font: 400 13.5px/1.35 var(--serif); color: var(--ink-3); }
   .mm-links a[aria-current="page"] strong::after { content: "You’re here"; margin-left: 8px; vertical-align: 1px;
     font: 600 10px var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
-  /* The preview sits in a dark bezel, like the Edge itself. */
-  .mm-preview { margin: 0; padding: 6px; border-radius: 12px; background: #121110; box-shadow: 0 0 0 1px rgb(18 17 16 / .5); }
-  .mm-preview img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 7px; background: #1c1a18;
+  /* The preview is the Edge itself: a 32:9 display in a dark bezel. */
+  .mm-preview { margin: 0; padding: 7px; border-radius: 13px; background: #121110; box-shadow: 0 0 0 1px rgb(18 17 16 / .5); }
+  .mm-preview img { width: 100%; height: auto; aspect-ratio: 32 / 9; object-fit: cover; border-radius: 6px; background: #1c1a18;
     transition: opacity .18s; }
   .mm-preview img.swap { opacity: 0; }
 }
