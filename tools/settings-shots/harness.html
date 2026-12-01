@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Dashledge Settings harness</title><meta name="robots" content="noindex">
+<style>html,body{margin:0;height:100%;background:#1a1816}iframe{display:block;width:100%;height:100%;border:0}</style></head>
+<body><script type="module">
+// Dashledge's real Settings window (app/settings.html) on demo answers, for the /setup tutorial's
+// screenshots. ?s=<scenario> from scenarios.js. The demo host stands in for the Mac, and
+// Settings reaches it through window.parent, as the dashboard frames do.
+import {seed, register} from '/edge/host.js';
+import {scenarios} from './scenarios.js';
+const s = scenarios[new URLSearchParams(location.search).get('s')] || scenarios.overview;
+seed('system');
+localStorage.setItem('edge.general.v1', JSON.stringify({primary: '#edf0e6', accent: '#f88d4f', vertical: false, showSeconds: false,
+  focusMinutes: 25, directTouch: true, display: '', autoUpdates: true, dockLock: false, touchVendor: 0, touchProduct: 0, ...s.general}));
+localStorage.setItem('edge.settings.route', JSON.stringify({...s.route, at: Date.now()}));
+register({
+  general_settings: () => JSON.parse(localStorage.getItem('edge.general.v1')),
+  save_general: ({settings} = {}) => { if (settings) localStorage.setItem('edge.general.v1', JSON.stringify(settings)); return null; },
+  display_info: () => s.display,
+  mac_access: () => s.access,
+  update_status: () => ({state: 'idle'}),
+  marketplace_installed: () => [],
+  marketplace_auto_update: () => true,
+  markets_status: () => 'disconnected',
+  source_read: () => null,
+  voice_settings: () => ({installed: false, voices: []}),
+});
+const f = document.createElement('iframe'); f.src = '/app/settings.html'; document.body.append(f);
+</script></body></html>

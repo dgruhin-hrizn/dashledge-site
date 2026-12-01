@@ -58,7 +58,7 @@ for (const l of all) {
   }
   info.append(head, summary, facts);
   const how = document.createElement('p'); how.className = 'mp-how';
-  how.innerHTML = 'Install it from <b>Settings › Marketplace</b> in Dashledge.';
+  how.innerHTML = 'Install it from <b>Settings › Widgets › Marketplace</b> in Dashledge.';
   const src = document.createElement('a'); src.className = 'more dark'; src.href = l.homepage; src.textContent = 'Source and docs';
   info.append(how, src);
 

@@ -190,6 +190,8 @@ const PAGES = [
   {file: 'xeneon-edge-touch-mac.html', path: '/xeneon-edge-touch-mac'},
   {file: 'xeneon-edge-mac-apps.html', path: '/xeneon-edge-mac-apps'},
   {file: 'touch-monitor-mac.html', path: '/touch-monitor-mac', priority: '0.8'},
+  {file: 'setup.html', path: '/setup', priority: '0.9',
+    images: ['overview', 'display-on', 'display-permission', 'dock-active', 'edge-system', 'connections'].map(n => `/setup/${n}.jpg`)},
   {file: 'mac-system-monitor.html', path: '/mac-system-monitor', priority: '0.8',
     images: ['family', 'orbit', 'console'].map(look => `/system/${look}-five.jpg`)},
   {file: 'homelab-dashboard-mac.html', path: '/homelab-dashboard-mac', priority: '0.8',
@@ -309,7 +311,11 @@ const PAGES = [
     'Live CPU, GPU, memory, disk and network for your Mac in three looks, Family, Orbit and Console, on a XENEON EDGE or touch monitor.', 'System monitor'),
     image: ['family', 'orbit', 'console'].map(look => `${SITE}/system/${look}-five.jpg`),
     breadcrumb: crumbs(['Dashledge', '/'], ['System monitor', '/mac-system-monitor'])};
-  const own = {'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
+  const setup = {...article('/setup', 'TechArticle', 'How to set up Dashledge, step by step',
+    'Every Dashledge Settings screen, explained: put it on the XENEON EDGE or a touch monitor, turn on touch, keep the Dock off it, build pages and connect services.', 'Set up Dashledge'),
+    image: ['edge-system', 'display-on', 'overview'].map(n => `${SITE}/setup/${n}.jpg`), proficiencyLevel: 'Beginner',
+    breadcrumb: crumbs(['Dashledge', '/'], ['Set up Dashledge', '/setup'])};
+  const own = {'setup.html': [app, edge, setup], 'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
     'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab],
     'marketplace.html': [market]};
   for (const p of PAGES) {
@@ -323,7 +329,7 @@ const PAGES = [
   const items = listings.map(l => `<article class="mp-item" id="${esc(l.id)}"><div class="mp-shots"><div class="feature-device"><div class="feature-glass">${
     l.previews?.[0] ? `<img class="on" src="${esc(l.previews[0])}" alt="${esc(l.title)} on the Edge" width="2560" height="720">` : ''}</div></div></div>` +
     `<div class="mp-info"><div class="mp-head"><div><h2>${esc(l.title)}</h2><span class="badge${l.firstParty ? ' first' : ''}">by ${esc(byline(l))}</span></div></div>` +
-    `<p class="mp-sum">${esc(l.summary)}</p><p class="mp-how">Install it from <b>Settings › Marketplace</b> in Dashledge.</p>` +
+    `<p class="mp-sum">${esc(l.summary)}</p><p class="mp-how">Install it from <b>Settings › Widgets › Marketplace</b> in Dashledge.</p>` +
     (l.homepage ? `<a class="more dark" href="${esc(l.homepage)}">Source and docs</a>` : '') + `</div></article>`).join('');
   const mp = join(out, 'marketplace.html');
   await writeFile(mp, (await readFile(mp, 'utf8')).replace('<div class="mp-list" id="mp-list"></div>', `<div class="mp-list" id="mp-list">${items}</div>`));
