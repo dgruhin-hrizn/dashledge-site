@@ -271,7 +271,7 @@ markColors(); markNote();
 addEventListener('storage', e => { if (e.key === 'edge.current') markNote(); });
 setInterval(markNote, 800);
 
-// ── The Marketplace: pick a listing and it shows on the featured Edge ──────────
+// ── The Plugin Directory: pick a listing and it shows on the featured Edge ──────────
 import('/market.js').then(async ({listings, byline, detailsUrl, icon, previewer}) => {
   const all = await listings({featured: true});
   const shelf = $('#listings');
@@ -295,7 +295,7 @@ import('/market.js').then(async ({listings, byline, detailsUrl, icon, previewer}
     by.className = 'badge' + (l.firstParty ? ' first' : ''); by.textContent = byline(l);
     $('#feature-sum').textContent = l.summary;
     $('#feature-link').href = detailsUrl(l);
-    $('#feature-link').textContent = `${l.title} in the Marketplace`;
+    $('#feature-link').textContent = `${l.title} in the Plugin Directory`;
   }
   all.forEach((l, i) => {
     const li = document.createElement('li');

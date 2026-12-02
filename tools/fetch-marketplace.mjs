@@ -1,4 +1,4 @@
-// Reads the Dashledge Marketplace (dgruhin-hrizn/dashledge-plugins) for the website: the newest
+// Reads the Dashledge Plugin Directory (dgruhin-hrizn/dashledge-plugins) for the website: the newest
 // listed version of each plugin, its summary and screenshots, and, from the released package
 // itself, the title, category and icon. Writes .media-cache/marketplace/ (gitignored):
 //   listings.json   [{id, title, version, publisher, firstParty, category, summary, icon, screenshots}]
@@ -80,4 +80,4 @@ for (const [id, version] of [...latest].sort()) {
   }
 }
 await writeFile(join(out, 'listings.json'), JSON.stringify(listings, null, 2));
-console.log(`Marketplace: ${listings.length} listings`);
+console.log(`Plugin Directory: ${listings.length} listings`);

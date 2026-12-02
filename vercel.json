@@ -6,7 +6,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/marketplace",
+      "source": "/plugins",
       "has": [
         {
           "type": "header",
@@ -14,7 +14,7 @@
           "value": "(.*)text/markdown(.*)"
         }
       ],
-      "destination": "/marketplace.md"
+      "destination": "/plugins.md"
     },
     {
       "source": "/xeneon-edge-mac",
@@ -142,8 +142,8 @@
       "destination": "/api/download"
     },
     {
-      "source": "/marketplace",
-      "destination": "/marketplace.html"
+      "source": "/plugins",
+      "destination": "/plugins.html"
     },
     {
       "source": "/xeneon-edge-mac",
@@ -283,8 +283,23 @@
   ],
   "redirects": [
     {
+      "source": "/marketplace",
+      "destination": "/plugins",
+      "permanent": true
+    },
+    {
       "source": "/marketplace.html",
-      "destination": "/marketplace",
+      "destination": "/plugins",
+      "permanent": true
+    },
+    {
+      "source": "/marketplace.md",
+      "destination": "/plugins.md",
+      "permanent": true
+    },
+    {
+      "source": "/plugins.html",
+      "destination": "/plugins",
       "permanent": true
     },
     {

@@ -170,7 +170,7 @@ async function imageSize(file) {
   throw new Error('Unknown image format: ' + file);
 }
 
-// 5. The Marketplace section reads the .media-cache/marketplace/ (gitignored), filled from the
+// 5. The Plugin Directory section reads the .media-cache/marketplace/ (gitignored), filled from the
 // registry by tools/fetch-marketplace.mjs. Fetch it when empty; offline, the section hides itself.
 {
   const cache = join(here, '.media-cache/marketplace');
@@ -178,7 +178,7 @@ async function imageSize(file) {
   try { have = (await readdir(cache)).includes('listings.json'); } catch {}
   if (!have) {
     try { execFileSync(process.execPath, [join(here, 'tools/fetch-marketplace.mjs')], {stdio: 'inherit'}); }
-    catch { console.warn('Marketplace listings unavailable; the section will hide itself.'); }
+    catch { console.warn('Plugin Directory listings unavailable; the section will hide itself.'); }
   }
   try { await cp(cache, join(out, 'marketplace'), {recursive: true}); } catch {}
   // Previews: a listing's own wide (2560 x 720) screenshots, else the ones kept in
@@ -199,7 +199,7 @@ async function imageSize(file) {
   } catch {}
 }
 
-// 6. Search and sharing: JSON-LD on each page, the Marketplace list rendered into its HTML (the
+// 6. Search and sharing: JSON-LD on each page, the Plugin Directory list rendered into its HTML (the
 // script replaces it on load), and a sitemap.
 // Every public page, in one place: its JSON-LD, sitemap entry, GTM tag and Vercel rewrite all come
 // from this list, and the build stops if a page is missing any of them.
@@ -218,7 +218,7 @@ const PAGES = [
   {file: 'homelab-dashboard-mac.html', path: '/homelab-dashboard-mac', priority: '0.8',
     images: ['/homelab/unraid.jpg', '/homelab/proxmox.jpg', '/homelab/comfy.jpg']},
   {file: 'docker-socket-proxy.html', path: '/docker-socket-proxy', priority: '0.7', images: ['/guide/docker-edge.png']},
-  {file: 'marketplace.html', path: '/marketplace', freq: 'weekly', priority: '0.8', images: ['/og-marketplace.png']},
+  {file: 'plugins.html', path: '/plugins', freq: 'weekly', priority: '0.8', images: ['/og-marketplace.png']},
   // The plugin docs, rendered from the released app's own author guides (step 6a).
   {file: 'docs.html', path: '/docs', priority: '0.7', source: 'widgets/README.md'},
   {file: 'docs/reference.html', path: '/docs/reference', priority: '0.6', source: 'widgets/example/README.md'},
@@ -229,7 +229,7 @@ const PAGES = [
 // to other files in the repository go to GitHub at that release's tag.
 const DOCS = {
   '/docs': {title: 'Build plugins for Dashledge', heading: 'Build plugins for <span class="ledge">Dashledge.</span>', crumb: 'Docs',
-    description: 'How to build a Dashledge plugin: a widget for the XENEON EDGE or a touch monitor, with its manifest, view and optional connector. Set up, a walkthrough, real servers, artwork, live video and publishing to the Marketplace.'},
+    description: 'How to build a Dashledge plugin: a widget for the XENEON EDGE or a touch monitor, with its manifest, view and optional connector. Set up, a walkthrough, real servers, artwork, live video and publishing to the Plugin Directory.'},
   '/docs/reference': {title: 'Dashledge plugin reference: widget.json and APIs', heading: 'Plugin <span class="ledge">reference.</span>', crumb: 'Reference',
     // In the example ZIP the guide opens by describing the ZIP; on the site it opens with this.
     lede: 'Every <code>widget.json</code> field and every API a Dashledge plugin can use: the view API, capabilities, connector commands and the connector API.',
@@ -340,8 +340,8 @@ const MENU = [
     {href: '/touch-monitor-mac', title: 'Other touch monitors', text: 'Turn a USB-C touch monitor into a dashboard.', img: 'monitors'},
     {href: '/xeneon-edge-mac-apps', title: 'Compare apps', text: 'Every Mac app for the Edge, side by side.', img: 'compare'},
   ]},
-  {id: 'plugins', label: 'Marketplace', links: [
-    {href: '/marketplace', title: 'Browse the Marketplace', text: 'Sports, cameras, Sonarr, Radarr, live TV and more.', img: 'marketplace'},
+  {id: 'plugins', label: 'Plugin Directory', links: [
+    {href: '/plugins', title: 'Browse the Plugin Directory', text: 'Sports, cameras, Sonarr, Radarr, live TV and more.', img: 'marketplace'},
     {href: '/docs', title: 'Build a plugin', text: 'The plugin docs: a walkthrough and the full reference.', img: 'build'},
     {href: 'https://github.com/dgruhin-hrizn/dashledge-official-plugins', title: 'Plugin source', text: 'Every first-party plugin, open on GitHub.', img: 'plugins'},
   ]},
@@ -399,7 +399,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   const ld = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
   let listings = [];
   try { listings = JSON.parse(await readFile(join(out, 'marketplace/listings.json'), 'utf8')); } catch {}
-  // A to Z by name, as the Marketplace page's script lists them (market.js).
+  // A to Z by name, as the Plugin Directory page's script lists them (market.js).
   listings.sort((a, b) => a.title.localeCompare(b.title, 'en', {sensitivity: 'base'}));
   const byline = l => l.firstParty ? 'Dashledge' : l.publisher.replace(/-hrizn$/, '');
 
@@ -409,13 +409,13 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   const site = {'@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Dashledge',
     inLanguage: 'en-US', publisher: {'@id': SITE + '/#org'}};
   const app = {'@type': 'SoftwareApplication', '@id': SITE + '/#app', name: 'Dashledge',
-    description: 'A touch dashboard for your Mac on the CORSAIR XENEON EDGE or another USB-C touch monitor: music, live system stats, weather, mail and calendar, your homelab and more, with widgets from the Dashledge Marketplace.',
+    description: 'A touch dashboard for your Mac on the CORSAIR XENEON EDGE or another USB-C touch monitor: music, live system stats, weather, mail and calendar, your homelab and more, with widgets from the Dashledge Plugin Directory.',
     alternateName: ['Dashledge for Mac', 'Dashledge for XENEON EDGE'],
     url: SITE + '/', applicationCategory: 'UtilitiesApplication', applicationSubCategory: 'Dashboard',
     operatingSystem: 'macOS', processorRequirements: 'Apple silicon (M1 or later)',
     keywords: 'CORSAIR XENEON EDGE, XENEON EDGE Mac, XENEON EDGE macOS, touch dashboard for Mac, Mac widgets, Apple silicon, second screen, touchscreen, USB-C touch monitor, portable touch monitor Mac, homelab dashboard, Unraid, Proxmox',
     featureList: ['Touch support for the CORSAIR XENEON EDGE on macOS', 'Direct touch for other USB-C touch monitors', 'Spotify and Apple Music controls', 'Live Mac CPU, GPU, memory and network stats',
-      'Weather, Mail, Calendar, Reminders and Shortcuts', 'Homelab widgets for Unraid, Proxmox, Emby, ComfyUI and Parallels Desktop', 'Live widgets pinned to the Mac desktop, a different set on each Space', 'Marketplace plugins for Frigate, Sonarr, Radarr, SNMP devices and Lutron Caseta', 'Sandboxed plugin Marketplace'], ...(version ? {softwareVersion: version} : {}), downloadUrl: SITE + '/download',
+      'Weather, Mail, Calendar, Reminders and Shortcuts', 'Homelab widgets for Unraid, Proxmox, Emby, ComfyUI and Parallels Desktop', 'Live widgets pinned to the Mac desktop, a different set on each Space', 'Plugins for Frigate, Sonarr, Radarr, SNMP devices and Lutron Caseta from the Plugin Directory', 'Sandboxed plugins in a reviewed Plugin Directory'], ...(version ? {softwareVersion: version} : {}), downloadUrl: SITE + '/download',
     installUrl: SITE + '/download', license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true,
     image: SITE + '/og.png?v=4', screenshot: SITE + '/og.png?v=4',
     offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock'},
@@ -463,18 +463,18 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
       {'@type': 'ListItem', position: 1, name: 'Dashledge', item: SITE + '/'},
       {'@type': 'ListItem', position: 2, name: 'XENEON EDGE on Mac', item: SITE + '/xeneon-edge-mac'}]}};
   const plugin = l => ({'@type': 'SoftwareApplication', name: l.title, description: l.summary,
-    url: `${SITE}/marketplace#${encodeURIComponent(l.id)}`, applicationCategory: 'UtilitiesApplication',
+    url: `${SITE}/plugins#${encodeURIComponent(l.id)}`, applicationCategory: 'UtilitiesApplication',
     applicationSubCategory: l.category || undefined, operatingSystem: 'macOS', softwareVersion: l.version,
     image: l.previews?.[0] ? SITE + l.previews[0] : undefined, isAccessibleForFree: true,
     offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
     author: l.firstParty ? {'@id': SITE + '/#org'} : {'@type': 'Person', name: byline(l), url: `https://github.com/${l.publisher}`},
     isPartOf: {'@id': SITE + '/#app'}, ...(l.homepage ? {sameAs: l.homepage} : {})});
-  const market = {'@type': 'CollectionPage', '@id': SITE + '/marketplace#page', url: SITE + '/marketplace',
-    name: 'Dashledge Marketplace: Widgets for the XENEON EDGE', isPartOf: {'@id': SITE + '/#website'}, inLanguage: 'en-US',
+  const market = {'@type': 'CollectionPage', '@id': SITE + '/plugins#page', url: SITE + '/plugins',
+    name: 'Dashledge Plugin Directory: Widgets for the XENEON EDGE', isPartOf: {'@id': SITE + '/#website'}, inLanguage: 'en-US',
     primaryImageOfPage: {'@type': 'ImageObject', url: SITE + '/og-marketplace.png', width: 1200, height: 630},
     breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
       {'@type': 'ListItem', position: 1, name: 'Dashledge', item: SITE + '/'},
-      {'@type': 'ListItem', position: 2, name: 'Marketplace', item: SITE + '/marketplace'}]},
+      {'@type': 'ListItem', position: 2, name: 'Plugin Directory', item: SITE + '/plugins'}]},
     mainEntity: {'@type': 'ItemList', numberOfItems: listings.length,
       itemListElement: listings.map((l, i) => ({'@type': 'ListItem', position: i + 1, item: plugin(l)}))}};
 
@@ -505,7 +505,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   const own = {'docs.html': [app, docArticle(PAGES.find(p => p.path === '/docs'))],
     'docs/reference.html': [app, docArticle(PAGES.find(p => p.path === '/docs/reference'))], 'setup.html': [app, edge, setup], 'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
     'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab], 'mac-desktop-widgets.html': [app, desktop], 'docker-socket-proxy.html': [app, docker],
-    'marketplace.html': [market]};
+    'plugins.html': [market]};
   for (const p of PAGES) {
     if (!own[p.file]) throw new Error(`PAGES: no JSON-LD for ${p.file}`);
     // Pages other than the home page carry their own FAQ, read from their markup, when they have one.
@@ -513,14 +513,14 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     await inject(p.file, [org, site, ...own[p.file], ...(pageFaq?.mainEntity.length ? [pageFaq] : [])]);
   }
 
-  // The Marketplace list in the HTML itself, for crawlers and for the first paint.
+  // The Plugin Directory list in the HTML itself, for crawlers and for the first paint.
   // Only the first listing's preview loads up front; the rest wait until they're near the screen.
   const items = listings.map((l, n) => `<article class="mp-item" id="${esc(l.id)}"><div class="mp-shots"><div class="feature-device"><div class="feature-glass">${
     l.previews?.[0] ? `<img class="on" src="${esc(l.previews[0])}" alt="${esc(l.title)} on the Edge" width="2560" height="720"${n ? ' loading="lazy"' : ''} decoding="async">` : ''}</div></div></div>` +
     `<div class="mp-info"><div class="mp-head"><div><h2>${esc(l.title)}</h2><span class="badge${l.firstParty ? ' first' : ''}">by ${esc(byline(l))}</span></div></div>` +
-    `<p class="mp-sum">${esc(l.summary)}</p><p class="mp-how">Install it from <b>Settings › Widgets › Marketplace</b> in Dashledge.</p>` +
+    `<p class="mp-sum">${esc(l.summary)}</p><p class="mp-how">Install it from <b>Settings › Widgets › Plugin Directory</b> in Dashledge.</p>` +
     (l.homepage ? `<a class="more dark" href="${esc(l.homepage)}">Source and docs</a>` : '') + `</div></article>`).join('');
-  const mp = join(out, 'marketplace.html');
+  const mp = join(out, 'plugins.html');
   await writeFile(mp, (await readFile(mp, 'utf8')).replace('<div class="mp-list" id="mp-list"></div>', `<div class="mp-list" id="mp-list">${items}</div>`));
 
   // The home page's widget list in the HTML itself, read from site.js (its one source), for crawlers.
@@ -538,7 +538,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   await writeFile(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${PAGES.map(p => {
-    const images = [...(p.images || []), ...(p.path === '/marketplace' ? listings.flatMap(l => (l.previews || []).slice(0, 1)) : [])];
+    const images = [...(p.images || []), ...(p.path === '/plugins' ? listings.flatMap(l => (l.previews || []).slice(0, 1)) : [])];
     return `  <url><loc>${SITE}${p.path}</loc><lastmod>${today}</lastmod><changefreq>${p.freq || 'monthly'}</changefreq><priority>${p.priority || '0.7'}</priority>${
       images.map(i => `<image:image><image:loc>${SITE}${esc(i)}</image:loc></image:image>`).join('')}</url>\n`;
   }).join('')}</urlset>
@@ -593,7 +593,7 @@ Key facts:
 - macOS treats the EDGE as an extra display over USB-C (DisplayPort Alt Mode) or HDMI. Dashledge maps the EDGE's touch panel to its own screen (macOS asks once for Input Monitoring).
 - Built-in widgets: Spotify and Apple Music, CPU, GPU, memory, disk and network for the Mac (three looks: Family, Orbit, Console), weather, Mail and Calendar, Reminders, Shortcuts, stocks, AI plan limits, Parallels Desktop, and homelab servers (Unraid, Proxmox, Emby, ComfyUI).
 - Since version 0.26, any widget or page can also be pinned to the Mac's own desktop (Settings › Desktop): live and clickable, behind or above windows, with a different set on each Space (macOS Desktop). This works without a XENEON EDGE or any touchscreen.
-- Plugins come from the Marketplace, in Settings › Widgets › Marketplace. They run sandboxed, and their credentials stay encrypted on the Mac, added by the app, never seen by the plugin.
+- Plugins come from the Plugin Directory, in Settings › Widgets › Plugin Directory. They run sandboxed, and their credentials stay encrypted on the Mac, added by the app, never seen by the plugin.
 - A live demo of the real app runs in the browser at ${SITE}/#live.
 
 ## Pages
@@ -602,9 +602,9 @@ Each page is also available as Markdown at the link below, or by requesting its 
 
 ${pages.filter(p => !p.source).map(line).join('\n')}
 
-## Marketplace plugins
+## Plugins in the Plugin Directory
 
-${listings.map(l => `- [${l.title}](${SITE}/marketplace#${l.id}) (${l.firstParty ? 'by Dashledge' : 'by ' + (l.publisher || 'a third party')}, ${l.category || 'plugin'}): ${l.summary}`).join('\n')}
+${listings.map(l => `- [${l.title}](${SITE}/plugins#${l.id}) (${l.firstParty ? 'by Dashledge' : 'by ' + (l.publisher || 'a third party')}, ${l.category || 'plugin'}): ${l.summary}`).join('\n')}
 
 ## Build a plugin
 
@@ -612,7 +612,7 @@ ${listings.map(l => `- [${l.title}](${SITE}/marketplace#${l.id}) (${l.firstParty
 - [Plugin reference](${SITE}/docs/reference.md): every widget.json field, the view API (\`window.Dashledge\`), capabilities, connector commands and the connector API.
 - [TypeScript declarations](${APP}/blob/v${appVersion}/widgets/example/dashledge.d.ts): every API a plugin can call.
 - [Widget packages, in depth](${APP}/blob/main/docs/widget-packages.md): how packages load, talk to Dashledge, store per-placement state and are trusted.
-- [Submitting to the Marketplace](https://github.com/dgruhin-hrizn/dashledge-plugins/blob/main/CONTRIBUTING.md): how a plugin gets reviewed and listed.
+- [Submitting to the Plugin Directory](https://github.com/dgruhin-hrizn/dashledge-plugins/blob/main/CONTRIBUTING.md): how a plugin gets reviewed and listed.
 
 ## Optional
 
@@ -645,7 +645,7 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
 }
 
 // 8. Images: every JPEG and PNG the pages show is served as WebP, with narrower copies for
-// phones (srcset), and the pages, the Marketplace listings and the demo's covers point at them.
+// phones (srcset), and the pages, the Plugin Directory listings and the demo's covers point at them.
 // Share cards (og:image, twitter:image), JSON-LD and the sitemap keep the originals, which
 // every crawler reads. The menu previews are already the size the menu shows, and swap by src.
 {
@@ -677,9 +677,9 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
         srcset: set.length ? [...set, `${base}.webp${v} ${width}w`].join(', ') : ''});
     }
   }));
-  // How wide an image shows: the Marketplace's Edge is the column's width, the rest fill the
+  // How wide an image shows: the Plugin Directory's Edge is the column's width, the rest fill the
   // page's text column (about 1300 px at most, nearly the full width on a phone).
-  const sizesFor = url => url.startsWith('/marketplace') ? '(min-width: 961px) 820px, 96vw' : '(min-width: 1440px) 1300px, 88vw';
+  const sizesFor = url => url.startsWith('/plugins') ? '(min-width: 961px) 820px, 96vw' : '(min-width: 1440px) 1300px, 88vw';
   const swap = url => images.get(url)?.webp || url;
   const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
   const rewrite = html => html
@@ -702,7 +702,7 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
     const listings = JSON.parse(await readFile(file, 'utf8'));
     for (const l of listings) {
       l.srcsets = (l.previews || []).map(p => images.get(p)?.srcset || '');
-      l.sizes = sizesFor('/marketplace');
+      l.sizes = sizesFor('/plugins');
       l.previews = (l.previews || []).map(swap);
     }
     await writeFile(file, JSON.stringify(listings, null, 2));

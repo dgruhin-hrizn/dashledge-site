@@ -19,7 +19,7 @@ You can also set `DASHLEDGE_APP` or `DASHLEDGE_APP_REF` instead of the flags. Se
 
 ## Third-party artwork
 
-Album covers (iTunes), TV posters (TheTVDB) and Marketplace screenshots are downloaded into `.media-cache/` by `tools/fetch-*.mjs` and never committed. The build fetches them when the cache is empty. Only resolving new TV titles needs `TVDB_API_KEY`, which goes in `.env.local`.
+Album covers (iTunes), TV posters (TheTVDB) and Plugin Directory screenshots are downloaded into `.media-cache/` by `tools/fetch-*.mjs` and never committed. The build fetches them when the cache is empty. Only resolving new TV titles needs `TVDB_API_KEY`, which goes in `.env.local`.
 
 ## Layout
 

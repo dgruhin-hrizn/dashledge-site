@@ -60,7 +60,7 @@ for (const l of all) {
   }
   info.append(head, summary, facts);
   const how = document.createElement('p'); how.className = 'mp-how';
-  how.innerHTML = 'Install it from <b>Settings › Widgets › Marketplace</b> in Dashledge.';
+  how.innerHTML = 'Install it from <b>Settings › Widgets › Plugin Directory</b> in Dashledge.';
   const src = document.createElement('a'); src.className = 'more dark'; src.href = l.homepage; src.textContent = 'Source and docs';
   info.append(how, src);
 
@@ -85,5 +85,5 @@ options.forEach(([label, test], i) => {
   filters.append(b);
 });
 
-// A link to one plugin (/marketplace#plugin.id) lands on it.
+// A link to one plugin (/plugins#plugin.id) lands on it.
 if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block: 'start'});
