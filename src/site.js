@@ -273,7 +273,7 @@ setInterval(markNote, 800);
 
 // ── The Marketplace: pick a listing and it shows on the featured Edge ──────────
 import('/market.js').then(async ({listings, byline, detailsUrl, icon, previewer}) => {
-  const all = await listings();
+  const all = await listings({featured: true});
   const shelf = $('#listings');
   const dots = $('#feature-dots');
   const view = previewer($('#feature-shots'), {onShot: (n, count) => {
