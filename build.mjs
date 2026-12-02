@@ -679,7 +679,7 @@ if (process.env.VERCEL_ENV === 'production' || process.env.GTM === '1') {
   }));
   // How wide an image shows: the Plugin Directory's Edge is the column's width, the rest fill the
   // page's text column (about 1300 px at most, nearly the full width on a phone).
-  const sizesFor = url => url.startsWith('/plugins') ? '(min-width: 961px) 820px, 96vw' : '(min-width: 1440px) 1300px, 88vw';
+  const sizesFor = url => url.startsWith('/marketplace') || url.startsWith('/plugins') ? '(min-width: 961px) 820px, 96vw' : '(min-width: 1440px) 1300px, 88vw';
   const swap = url => images.get(url)?.webp || url;
   const attr = (tag, name) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
   const rewrite = html => html
