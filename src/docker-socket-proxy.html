@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Connect Docker to Dashledge: Socket Proxy Setup for Docker Desktop, Unraid, TrueNAS and Synology · Dashledge</title>
+  <meta name="description" content="Set up a socket proxy so Dashledge’s Docker widget can show your containers on a XENEON EDGE or the Mac desktop: step by step for Docker Desktop, Unraid, TrueNAS SCALE, Synology, Portainer and any Linux host, plus a version behind a sign-in.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://dashledge.com/docker-socket-proxy">
+  <meta name="author" content="Dashledge">
+  <meta name="application-name" content="Dashledge">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="Dashledge">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dashledge.com/docker-socket-proxy">
+  <meta property="og:title" content="Connect Docker to Dashledge with a socket proxy">
+  <meta property="og:description" content="Docker Desktop, Unraid, TrueNAS, Synology and any Linux host: run one small proxy container, then add its address in Dashledge.">
+  <meta property="og:image" content="https://dashledge.com/guide/docker-edge.png">
+  <meta property="og:image:width" content="2560">
+  <meta property="og:image:height" content="721">
+  <meta property="og:image:alt" content="Dashledge’s Docker widget on the Edge: the containers of this Mac and an Unraid server side by side, grouped by Compose project.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Connect Docker to Dashledge with a socket proxy">
+  <meta name="twitter:description" content="Docker Desktop, Unraid, TrueNAS, Synology and any Linux host: run one small proxy container, then add its address in Dashledge.">
+  <meta name="twitter:image" content="https://dashledge.com/guide/docker-edge.png">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/brand/dashledge-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preload" href="/fonts/fonts.css" as="style">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <!-- build:jsonld -->
+  <script type="module" src="/guide.js"></script>
+  <script type="module" src="/nav.js"></script>
+</head>
+<body class="guide-page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Dashledge home">
+      <img src="/brand/dashledge-icon.svg" width="36" height="36" alt="">
+      <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg>
+    </button>
+    <!-- build:nav -->
+  </header>
+
+  <main>
+    <article class="guide" aria-labelledby="guide-title">
+      <header class="guide-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dashledge</a> › <a href="/homelab-dashboard-mac">Homelab dashboard</a> › <span aria-current="page">Docker setup</span></nav>
+        <div class="guide-head">
+          <h1 id="guide-title">Connect Docker to&nbsp;<span class="ledge">Dashledge.</span></h1>
+          <div>
+            <p class="lede"><b>Dashledge’s Docker widget shows the containers of up to four Docker hosts</b> on the XENEON EDGE or your Mac’s desktop, grouped by Compose project, with state, health, uptime, restarts, CPU and memory, plus Start, Stop and Restart. Setting up a host takes two steps: run a small socket proxy container on it, then add its address in Dashledge.</p>
+            <ul class="facts-row" aria-label="At a glance">
+              <li><b>1</b><span>container per host</span></li>
+              <li><b>4</b><span>hosts per widget</span></li>
+              <li><b>0.30</b><span>Dashledge or later</span></li>
+            </ul>
+          </div>
+        </div>
+        <figure class="guide-shot">
+          <div class="feature-device"><div class="feature-glass"><img class="on" src="/guide/docker-edge.png" width="2560" height="721" alt="Dashledge’s Docker widget on the Edge: This Mac and an Unraid server named Tower side by side, with containers grouped by Compose project, CPU, memory and status" fetchpriority="high"></div></div>
+          <figcaption>Docker Desktop on this Mac and an Unraid server, side by side on the EDGE, with demo data.</figcaption>
+        </figure>
+      </header>
+
+      <div class="guide-layout">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol>
+            <li><a href="#why">Why a socket proxy</a></li>
+            <li><a href="#types">Connection types</a></li>
+            <li><a href="#mac-address">This Mac’s address</a></li>
+            <li><a href="#docker-desktop">Docker Desktop</a></li>
+            <li><a href="#unraid">Unraid</a></li>
+            <li><a href="#truenas">TrueNAS SCALE</a></li>
+            <li><a href="#synology">Synology</a></li>
+            <li><a href="#linux">Portainer, Dockge, Linux</a></li>
+            <li><a href="#sign-in">Behind a sign-in</a></li>
+          </ol>
+          <ul>
+            <li><a href="#compose-file">The compose file</a></li>
+            <li><a href="#add">Add it in Dashledge</a></li>
+            <li><a href="#read-only">Only watching</a></li>
+            <li><a href="#troubleshooting">If it doesn’t connect</a></li>
+          </ul>
+          <a class="button toc-get" data-download href="/download">Download for Mac</a>
+        </nav>
+
+        <div class="guide-main doc">
+          <h2 id="why">Why a socket proxy</h2>
+          <p>Docker answers only on a socket file on its own machine (<code>/var/run/docker.sock</code>), and whoever can talk to that socket controls the machine. So the widget never touches it. Instead you run <a href="https://github.com/wollomatic/socket-proxy">wollomatic/socket-proxy</a>, a tiny container that sits next to Docker, reads the socket, and passes on <strong>only</strong> the requests the widget makes:</p>
+          <ul>
+            <li>reading: the engine version, host info, the container list, each container’s details and CPU and memory, the image list and disk use;</li>
+            <li>changing: start, stop and restart a container, and nothing else.</li>
+          </ul>
+          <p>Everything else, such as creating or removing containers, opening a shell in one or reading its logs, is refused. The proxy mounts the socket read-only, runs with no extra privileges, and can be limited to answering only your Mac.</p>
+
+          <h2 id="types">Connection types</h2>
+          <p>The widget connects to each host in one of two ways. Add up to four connections to a placement, one per Docker host.</p>
+          <table>
+            <thead><tr><th>Type</th><th>Use it when</th><th>Address</th><th>Sign-in</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Socket proxy</strong></td><td>Docker Desktop on this Mac, or a server on your home network (Unraid, TrueNAS, Synology, a Linux box)</td><td><code>http://127.0.0.1:2375/</code> on this Mac; <code>http://&lt;server address&gt;:2375/</code> on a server</td><td>None. The proxy answers only the addresses you allow.</td></tr>
+              <tr><td><strong>Socket proxy behind a sign-in</strong></td><td>The proxy sits behind a reverse proxy with a username and password, for example to reach it over https or from outside one network</td><td><code>https://docker.example.lan/</code></td><td>The reverse proxy’s username and password. Dashledge keeps them in the Keychain.</td></tr>
+            </tbody>
+          </table>
+          <p>For a plain socket proxy, follow the section for your host below. For a proxy behind a sign-in, see <a href="#sign-in">Behind a sign-in</a>.</p>
+
+          <h2 id="mac-address">This Mac’s address</h2>
+          <p>A proxy on another machine should answer only your Mac. In the commands below, replace <code>192.168.1.20/32</code> with your Mac’s address followed by <code>/32</code>. Dashledge’s connection form fills this in for you when you copy a command from it.</p>
+          <p>To look it up yourself: <strong>System Settings → Network</strong>, choose the connection you’re using (Wi-Fi or Ethernet), then <strong>Details</strong>, and use <strong>IP address</strong>. If your Mac is on both Wi-Fi and Ethernet, list both, separated by a comma: <code>-allowfrom=192.168.1.20/32,192.168.1.21/32</code>.</p>
+          <p>Give your Mac a fixed address in your router (often called a DHCP reservation), so the proxy keeps recognising it.</p>
+
+          <h2 id="docker-desktop">Docker Desktop on this Mac</h2>
+          <p>Open <strong>Terminal</strong>, paste this, and press Return:</p>
+          <div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>docker run -d --name dashledge-socket-proxy --restart unless-stopped \
+  --cap-drop ALL --security-opt no-new-privileges --read-only --user 0:0 \
+  -p 127.0.0.1:2375:2375 -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  wollomatic/socket-proxy:1 -listenip=0.0.0.0 -allowfrom=0.0.0.0/0 \
+  '-allowGET=^/(v1\.[0-9]+/)?(_ping|version|info|containers/json|containers/[a-zA-Z0-9_.-]+/(json|stats)|images/json|system/df)$' \
+  '-allowPOST=^/(v1\.[0-9]+/)?containers/[a-zA-Z0-9_.-]+/(start|stop|restart)$'</code></pre></div>
+          <p><code>-p 127.0.0.1:2375:2375</code> makes it reachable from this Mac only, so it can allow any caller (<code>-allowfrom=0.0.0.0/0</code>). In Dashledge, use the address <code>http://127.0.0.1:2375/</code>.</p>
+          <p>On Windows, Docker Desktop takes the same command in PowerShell, written on one line.</p>
+
+          <h2 id="unraid">Unraid</h2>
+          <p>No terminal needed. In the Unraid web interface:</p>
+          <ol>
+            <li>Open the <strong>Docker</strong> tab and choose <strong>Add Container</strong> at the bottom.</li>
+            <li>Switch the form to <strong>Advanced View</strong> with the toggle at the top right.</li>
+            <li>Fill in:
+              <ul>
+                <li><strong>Name:</strong> <code>dashledge-socket-proxy</code></li>
+                <li><strong>Repository:</strong> <code>wollomatic/socket-proxy:1</code></li>
+                <li><strong>Network Type:</strong> <code>Bridge</code></li>
+                <li><strong>Extra Parameters:</strong> <code>--cap-drop ALL --security-opt no-new-privileges --read-only --user 0:0</code></li>
+                <li><strong>Post Arguments</strong> (all on one line, with this Mac’s address in <code>-allowfrom</code>):
+          <div class="code-block"><div class="code-head"><span>Post Arguments</span><button class="copy" type="button">Copy</button></div><pre><code>-listenip=0.0.0.0 -allowfrom=192.168.1.20/32 '-allowGET=^/(v1\.[0-9]+/)?(_ping|version|info|containers/json|containers/[a-zA-Z0-9_.-]+/(json|stats)|images/json|system/df)$' '-allowPOST=^/(v1\.[0-9]+/)?containers/[a-zA-Z0-9_.-]+/(start|stop|restart)$'</code></pre></div>
+                </li>
+              </ul>
+            </li>
+            <li>Choose <strong>Add another Path, Port, Variable, Label or Device</strong> twice:
+              <ul>
+                <li><strong>Config Type</strong> <code>Path</code>: Name <code>Docker socket</code>, <strong>Container Path</strong> <code>/var/run/docker.sock</code>, <strong>Host Path</strong> <code>/var/run/docker.sock</code>, <strong>Access Mode</strong> <code>Read Only</code>.</li>
+                <li><strong>Config Type</strong> <code>Port</code>: Name <code>Proxy</code>, <strong>Container Port</strong> <code>2375</code>, <strong>Host Port</strong> <code>2375</code>, <strong>Connection Type</strong> <code>TCP</code>.</li>
+              </ul>
+            </li>
+            <li>Choose <strong>Apply</strong>. Unraid pulls the image and starts it.</li>
+          </ol>
+          <p>If you’d rather use Unraid’s terminal (the <strong>&gt;_</strong> button at the top right), run the <a href="#docker-desktop">Docker Desktop command</a> with <code>-p 2375:2375</code> instead of <code>-p 127.0.0.1:2375:2375</code>, and your Mac’s address in <code>-allowfrom</code>.</p>
+          <p>In Dashledge, use <code>http://&lt;Unraid address&gt;:2375/</code>, such as <code>http://192.168.1.8:2375/</code>.</p>
+
+          <h2 id="truenas">TrueNAS SCALE (24.10 and later)</h2>
+          <ol>
+            <li>Open <strong>Apps</strong>, choose <strong>Discover Apps</strong>, then the <strong>⋮</strong> menu at the top right, and <strong>Install via YAML</strong>.</li>
+            <li>Name it <code>dashledge-socket-proxy</code>, paste <a href="#compose-file">the compose file</a> with your Mac’s address in <code>-allowfrom</code>, and choose <strong>Save</strong>.</li>
+            <li>In Dashledge, use <code>http://&lt;TrueNAS address&gt;:2375/</code>.</li>
+          </ol>
+
+          <h2 id="synology">Synology (DSM 7.2, Container Manager)</h2>
+          <ol>
+            <li>Open <strong>Container Manager</strong>, choose <strong>Project</strong>, then <strong>Create</strong>.</li>
+            <li>Name it <code>dashledge-socket-proxy</code>, pick a folder for it, and for <strong>Source</strong> choose <strong>Create docker-compose.yml</strong>.</li>
+            <li>Paste <a href="#compose-file">the compose file</a> with your Mac’s address in <code>-allowfrom</code>, then <strong>Next</strong> and <strong>Done</strong>.</li>
+            <li>In Dashledge, use <code>http://&lt;Synology address&gt;:2375/</code>.</li>
+          </ol>
+
+          <h2 id="linux">Portainer, Dockge or any Linux host</h2>
+          <p>Create a stack (Portainer: <strong>Stacks → Add stack → Web editor</strong>; Dockge: <strong>+ Compose</strong>) from <a href="#compose-file">the compose file</a>, or save it as <code>compose.yaml</code> in an empty folder and run this there:</p>
+          <div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>docker compose up -d</code></pre></div>
+          <p>In Dashledge, use <code>http://&lt;host address&gt;:2375/</code>.</p>
+
+          <h3 id="compose-file">The compose file</h3>
+          <p>TrueNAS, Synology, Portainer, Dockge and any Linux host use this file. Put your Mac’s address in <code>-allowfrom</code>.</p>
+          <div class="code-block"><div class="code-head"><span>compose.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>services:
+  dashledge-socket-proxy:
+    image: wollomatic/socket-proxy:1
+    container_name: dashledge-socket-proxy
+    restart: unless-stopped
+    user: "0:0"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    ports: ["2375:2375"]
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock:ro"]
+    command:
+      - -listenip=0.0.0.0
+      - -allowfrom=192.168.1.20/32 # this Mac's address
+      - -allowGET=^/(v1\.[0-9]+/)?(_ping|version|info|containers/json|containers/[a-zA-Z0-9_.-]+/(json|stats)|images/json|system/df)$$
+      - -allowPOST=^/(v1\.[0-9]+/)?containers/[a-zA-Z0-9_.-]+/(start|stop|restart)$$</code></pre></div>
+          <p>Compose files write <code>$</code> as <code>$$</code>, so the lines end in <code>$$</code> here and in <code>$</code> in the <code>docker run</code> command. Both mean the same thing.</p>
+
+          <h2 id="sign-in">Behind a sign-in (example: Caddy)</h2>
+          <p>Use this to reach the proxy over https, or from outside one network. Put the proxy and a reverse proxy in one compose project. The socket proxy publishes no port and answers only the reverse proxy (<code>-allowfrom=caddy</code>, by its service name). The reverse proxy asks for a username and password:</p>
+          <div class="code-block"><div class="code-head"><span>compose.yaml</span><button class="copy" type="button">Copy</button></div><pre><code>services:
+  socket-proxy:
+    image: wollomatic/socket-proxy:1
+    restart: unless-stopped
+    user: "0:0"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges]
+    volumes: ["/var/run/docker.sock:/var/run/docker.sock:ro"]
+    command:
+      - -listenip=0.0.0.0
+      - -allowfrom=caddy
+      - -allowGET=^/(v1\.[0-9]+/)?(_ping|version|info|containers/json|containers/[a-zA-Z0-9_.-]+/(json|stats)|images/json|system/df)$$
+      - -allowPOST=^/(v1\.[0-9]+/)?containers/[a-zA-Z0-9_.-]+/(start|stop|restart)$$
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["443:443"]
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy-data:/data"]
+volumes:
+  caddy-data:</code></pre></div>
+          <p><code>Caddyfile</code>, beside it:</p>
+          <div class="code-block"><div class="code-head"><span>Caddyfile</span><button class="copy" type="button">Copy</button></div><pre><code>docker.example.lan {
+	tls internal
+	basic_auth {
+		dashledge $2a$14$...paste the hash here...
+	}
+	reverse_proxy socket-proxy:2375
+}</code></pre></div>
+          <p>Make the hash with this command, and paste it in place of <code>$2a$14$...paste the hash here...</code>:</p>
+          <div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>docker run --rm caddy:2 caddy hash-password --plaintext 'your password'</code></pre></div>
+          <p><code>tls internal</code> has Caddy sign its own certificate. Copy it from the <code>caddy-data</code> volume (<code>caddy/pki/authorities/local/root.crt</code>) and paste it under <strong>CA certificate</strong> in Dashledge.</p>
+          <p>In Dashledge, choose <strong>Socket proxy behind a sign-in</strong>, enter <code>https://docker.example.lan/</code> and the username and password.</p>
+          <blockquote><p><strong>Nginx Proxy Manager instead of Caddy:</strong> add a Proxy Host forwarding to <code>socket-proxy</code> port <code>2375</code> with an <strong>Access List</strong> that has a username and password, and set <code>-allowfrom</code> to its container’s name.</p></blockquote>
+
+          <h2 id="add">Add it in Dashledge</h2>
+          <p>In Dashledge, add a Docker widget (or open its settings), choose <strong>Add connection</strong>, pick the connection type, enter the address, and choose <strong>Test</strong>. Test reads <code>version</code>. Add each further host the same way.</p>
+          <p>The Docker widget needs Dashledge 0.30.0 or later.</p>
+
+          <h2 id="read-only">Only watching</h2>
+          <p>To see containers without being able to start or stop them, leave out the <code>-allowPOST</code> line (or its list entry), and turn off <strong>Container controls</strong> in the widget’s settings.</p>
+
+          <h2 id="troubleshooting">If it doesn’t connect</h2>
+          <table>
+            <thead><tr><th>What you see</th><th>Why</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Test fails, or “Docker didn’t answer”</td><td>The proxy isn’t running, or the port is blocked</td><td>Check the container is running on the host, and that the address and port 2375 are right.</td></tr>
+              <tr><td>“Not Docker”</td><td>The address is something else, such as Docker’s own TLS port 2376 or the host’s web interface</td><td>Use the proxy’s port, 2375.</td></tr>
+              <tr><td>Test returns 403, or “Proxy refuses”</td><td>The proxy doesn’t recognise your Mac’s address in <code>-allowfrom</code>, or the <code>-allowGET</code> line is missing</td><td>Check this Mac’s address, including a second network connection. The proxy’s log (<code>docker logs dashledge-socket-proxy</code>) names the address it refused.</td></tr>
+              <tr><td>“The socket proxy doesn’t allow stopping containers”</td><td><code>-allowPOST</code> is missing</td><td>Add the <code>-allowPOST</code> line, or turn off Container controls.</td></tr>
+              <tr><td>“Sign-in refused”</td><td>The reverse proxy’s username or password is wrong</td><td>Check them in the connection.</td></tr>
+            </tbody>
+          </table>
+          <blockquote><p><strong>Never expose Docker’s own TCP port</strong> (<code>dockerd -H tcp://…</code>) instead of a proxy: whoever reaches it controls the host.</p></blockquote>
+          <blockquote><p><strong>Tecnativa’s <code>docker-socket-proxy</code> is for watching only.</strong> It can’t allow only start, stop and restart: its <code>ALLOW_START</code> and <code>ALLOW_STOP</code> need <code>POST=1</code>, which with <code>CONTAINERS=1</code> also allows creating, removing and exec. Use it only for watching (<code>CONTAINERS=1 INFO=1 IMAGES=1 SYSTEM=1</code>, <code>POST=0</code>).</p></blockquote>
+
+          <h2 id="more">More about the plugin</h2>
+          <p>The Docker widget is open source. <a href="https://github.com/dgruhin-hrizn/dashledge-official-plugins/tree/main/plugins/docker">Its source and README</a> list everything it shows, its settings, and every request it makes to your hosts. The proxy is <a href="https://github.com/wollomatic/socket-proxy">wollomatic/socket-proxy</a>. For Dashledge’s other server widgets, see <a href="/homelab-dashboard-mac">the homelab dashboard</a>.</p>
+        </div>
+      </div>
+    </article>
+
+    <section class="get" aria-labelledby="get-title">
+      <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
+      <h2 id="get-title"><a data-download href="/download">Download for&nbsp;Mac</a></h2>
+      <p>Free and open source, for Macs with Apple silicon. Works with the XENEON EDGE, another USB-C touch monitor, or a window on the screen you have. <a href="/">Try it in your browser</a></p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR, Apple or Docker. CORSAIR, iCUE and XENEON EDGE are trademarks of CORSAIR. Mac, macOS and Apple silicon are trademarks of Apple Inc. Docker and Docker Desktop are trademarks of Docker, Inc.</p>
+    <p><a href="/">Home</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-touch-mac">Fix touch on a Mac</a> · <a href="/touch-monitor-mac">Other touch monitors</a> · <a href="/marketplace">Marketplace</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a> · <a href="/mac-system-monitor">System monitor</a> · <a href="/setup">Set up Dashledge</a> · <a href="/mac-desktop-widgets">Desktop widgets</a> · <a href="/homelab-dashboard-mac">Homelab dashboard</a></p>
+  </footer>
+</body>
+</html>

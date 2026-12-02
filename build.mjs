@@ -217,6 +217,7 @@ const PAGES = [
     images: ['/desktop/work.jpg', '/desktop/lab.jpg', '/setup/desktop.jpg']},
   {file: 'homelab-dashboard-mac.html', path: '/homelab-dashboard-mac', priority: '0.8',
     images: ['/homelab/unraid.jpg', '/homelab/proxmox.jpg', '/homelab/comfy.jpg']},
+  {file: 'docker-socket-proxy.html', path: '/docker-socket-proxy', priority: '0.7', images: ['/guide/docker-edge.png']},
   {file: 'marketplace.html', path: '/marketplace', freq: 'weekly', priority: '0.8', images: ['/og-marketplace.png']},
   // The plugin docs, rendered from the released app's own author guides (step 6a).
   {file: 'docs.html', path: '/docs', priority: '0.7', source: 'widgets/README.md'},
@@ -497,12 +498,16 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     'Pin any Dashledge widget or page to the Mac desktop: live, clickable, different on each Desktop, with no XENEON EDGE needed. How it works, how to set it up, and how it compares with macOS widgets.', 'Desktop widgets'),
     about: [{'@id': SITE + '/#app'}], image: [SITE + '/desktop/og.jpg', SITE + '/desktop/work.jpg', SITE + '/desktop/lab.jpg'], proficiencyLevel: 'Beginner',
     breadcrumb: crumbs(['Dashledge', '/'], ['Desktop widgets', '/mac-desktop-widgets'])};
+  const docker = {...article('/docker-socket-proxy', 'TechArticle', 'Connect Docker to Dashledge with a socket proxy',
+    'Set up a socket proxy for Dashledge’s Docker widget on Docker Desktop, Unraid, TrueNAS SCALE, Synology, Portainer or any Linux host, or behind a sign-in.', 'Docker setup'),
+    about: [{'@id': SITE + '/#app'}], image: [SITE + '/guide/docker-edge.png'], proficiencyLevel: 'Beginner',
+    breadcrumb: crumbs(['Dashledge', '/'], ['Homelab dashboard', '/homelab-dashboard-mac'], ['Docker setup', '/docker-socket-proxy'])};
   const docArticle = p => ({...article(p.path, 'TechArticle', DOCS[p.path].title, DOCS[p.path].description, ''),
     about: [{'@id': SITE + '/#app'}], proficiencyLevel: 'Expert',
     breadcrumb: crumbs(['Dashledge', '/'], ['Docs', '/docs'], ...(p.path === '/docs' ? [] : [[DOCS[p.path].crumb, p.path]]))});
   const own = {'docs.html': [app, docArticle(PAGES.find(p => p.path === '/docs'))],
     'docs/reference.html': [app, docArticle(PAGES.find(p => p.path === '/docs/reference'))], 'setup.html': [app, edge, setup], 'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
-    'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab], 'mac-desktop-widgets.html': [app, desktop],
+    'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab], 'mac-desktop-widgets.html': [app, desktop], 'docker-socket-proxy.html': [app, docker],
     'marketplace.html': [market]};
   for (const p of PAGES) {
     if (!own[p.file]) throw new Error(`PAGES: no JSON-LD for ${p.file}`);
