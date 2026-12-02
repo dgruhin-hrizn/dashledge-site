@@ -83,6 +83,17 @@
       "destination": "/homelab-dashboard-mac.md"
     },
     {
+      "source": "/docker-socket-proxy",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/docker-socket-proxy.md"
+    },
+    {
       "source": "/mac-system-monitor",
       "has": [
         {
@@ -157,6 +168,10 @@
     {
       "source": "/homelab-dashboard-mac",
       "destination": "/homelab-dashboard-mac.html"
+    },
+    {
+      "source": "/docker-socket-proxy",
+      "destination": "/docker-socket-proxy.html"
     },
     {
       "source": "/mac-system-monitor",
@@ -305,6 +320,11 @@
     {
       "source": "/homelab-dashboard-mac.html",
       "destination": "/homelab-dashboard-mac",
+      "permanent": true
+    },
+    {
+      "source": "/docker-socket-proxy.html",
+      "destination": "/docker-socket-proxy",
       "permanent": true
     },
     {

@@ -637,6 +637,13 @@ section[id] { scroll-margin-top: 80px; }
 .doc code { padding: .08em .32em; border-radius: 4px; background: var(--paper-2); font: .84em/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); overflow-wrap: anywhere; }
 .doc pre { margin-top: 22px; padding: 20px 22px; border-radius: 6px; background: #1a1917; overflow-x: auto; }
 .doc pre code { padding: 0; background: none; color: #f3efe7; font-size: 13.5px; line-height: 1.65; overflow-wrap: normal; white-space: pre; }
+/* A code block with its label and a Copy button (/docker-socket-proxy). The code scrolls sideways inside it. */
+.doc .code-block { margin-top: 22px; border-radius: 6px; background: #1a1917; overflow: hidden; }
+.doc .code-block pre { margin: 0; padding-top: 16px; border-radius: 0; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 6px 22px; border-bottom: 1px solid rgb(243 239 231 / .12); font: 600 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: rgb(243 239 231 / .55); }
+.code-head .copy { min-width: 76px; min-height: 36px; padding: 0 14px; border: 1px solid rgb(243 239 231 / .3); border-radius: 4px; background: transparent; color: #f3efe7; font: 600 14px var(--display); cursor: pointer; }
+.code-head .copy:hover { background: rgb(243 239 231 / .1); }
+.code-head .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .doc blockquote { margin-left: 0; padding: 14px 20px; border-left: 4px solid var(--accent); border-radius: 0 4px 4px 0; background: var(--paper-2); }
 .doc table { width: 100%; border-collapse: collapse; font-size: 16px; display: block; overflow-x: auto; }
 .doc th, .doc td { padding: 10px 14px 10px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
