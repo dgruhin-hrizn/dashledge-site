@@ -1,5 +1,5 @@
 // /marketplace: every listed plugin with its previews, details and how to install it.
-import {listings, badge, icon, previewer} from '/market.js';
+import {listings, byName, badge, icon, previewer} from '/market.js';
 
 const $ = s => document.querySelector(s);
 const masthead = $('.masthead');
@@ -71,7 +71,7 @@ for (const l of all) {
 
 // Filters: everything, by Dashledge, from the community, or by category.
 const filters = $('#filters');
-const cats = [...new Set(all.map(l => l.category).filter(Boolean))].sort();
+const cats = [...new Set(all.map(l => l.category).filter(Boolean))].sort(byName);
 const options = [['All', () => true], ['By Dashledge', l => l.firstParty], ['Community', l => !l.firstParty],
   ...cats.map(c => [c, l => l.category === c])].filter(([, test], i) => i === 0 || (all.some(test) && !all.every(test)));
 options.forEach(([label, test], i) => {

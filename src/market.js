@@ -2,17 +2,21 @@
 // (tools/fetch-marketplace.mjs), with each plugin's previews: 2560 x 720 shots of its real view.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Most broadly interesting first: sports and home security for almost anyone, then the media
-// server tools, then live TV and server security. Listings not named here follow, by name.
+// The home page's featured shelf: most broadly interesting first, sports and home security for
+// almost anyone, then the media server tools, then live TV and server security. Listings not
+// named here follow, by name. The Marketplace page itself lists everything A to Z.
 const ORDER = ['plugin.dashledge.scorebug', 'plugin.dashledge.frigate', 'plugin.dashledge.sonarr',
   'plugin.dashledge.radarr', 'plugin.dashledge.download-clients', 'plugin.dashledge.dispatcharr',
   'plugin.dashledge.crowdsec'];
 const rank = id => { const i = ORDER.indexOf(id); return i < 0 ? ORDER.length : i; };
 
-export async function listings() {
+export const byName = (a, b) => a.localeCompare(b, 'en', {sensitivity: 'base'});
+
+// Every listing, A to Z by name, or in the featured order with {featured: true}.
+export async function listings({featured = false} = {}) {
   const res = await fetch('/marketplace/listings.json');
   if (!res.ok) throw new Error('No listings');
-  return (await res.json()).sort((a, b) => rank(a.id) - rank(b.id) || a.title.localeCompare(b.title));
+  return (await res.json()).sort((a, b) => (featured ? rank(a.id) - rank(b.id) : 0) || byName(a.title, b.title));
 }
 
 // How a publisher reads on the page; links keep the real GitHub login.

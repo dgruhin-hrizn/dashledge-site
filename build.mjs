@@ -399,11 +399,8 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   const ld = data => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
   let listings = [];
   try { listings = JSON.parse(await readFile(join(out, 'marketplace/listings.json'), 'utf8')); } catch {}
-  // The page's own order (market.js), so the prerender matches what the script shows.
-  const ORDER = [...((await readFile(join(here, 'src/market.js'), 'utf8')).match(/const ORDER = \[([^\]]*)\]/)?.[1] || '')
-    .matchAll(/'([^']+)'/g)].map(m => m[1]);
-  const rank = id => { const i = ORDER.indexOf(id); return i < 0 ? 1e3 : i; };
-  listings.sort((a, b) => rank(a.id) - rank(b.id) || a.title.localeCompare(b.title));
+  // A to Z by name, as the Marketplace page's script lists them (market.js).
+  listings.sort((a, b) => a.title.localeCompare(b.title, 'en', {sensitivity: 'base'}));
   const byline = l => l.firstParty ? 'Dashledge' : l.publisher.replace(/-hrizn$/, '');
 
   const org = {'@type': 'Organization', '@id': SITE + '/#org', name: 'Dashledge', url: SITE + '/',
@@ -582,6 +579,7 @@ ${PAGES.map(p => {
   }
   let listings = [];
   try { listings = JSON.parse(await readFile(join(out, 'marketplace/listings.json'), 'utf8')); } catch {}
+  listings.sort((a, b) => a.title.localeCompare(b.title, 'en', {sensitivity: 'base'}));
   const version = latestRelease?.tag_name?.replace(/^v/, '');
   const line = p => `- [${p.title.replace(/ · Dashledge$/, '')}](${SITE}/${mdName(p)}): ${p.description}`;
   const APP = 'https://github.com/dgruhin-hrizn/dashledge';
