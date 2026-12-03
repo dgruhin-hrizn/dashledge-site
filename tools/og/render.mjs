@@ -1,5 +1,5 @@
 // Renders the share cards (src/og.png, src/og-marketplace.png) from tools/og/*.html.
-// Product shots come from a fresh build: the demo's own pages and the Marketplace previews.
+// Product shots come from a fresh build: the demo's own pages and the Plugin Directory previews.
 // usage: node build.mjs && node tools/og/render.mjs
 import {cp, mkdir, rm} from 'node:fs/promises';
 import {execFileSync, spawn} from 'node:child_process';

@@ -252,7 +252,7 @@ if (typeof modelContext?.registerTool === 'function') {
     },
     {
       name: 'dashledge_list_plugins',
-      description: 'The plugins in the Dashledge Marketplace (widgets for the XENEON EDGE such as live sports, Frigate cameras, Sonarr, Radarr, SNMP devices and Lutron Caseta), optionally filtered by a word.',
+      description: 'The plugins in the Dashledge Plugin Directory (widgets for the XENEON EDGE such as live sports, Frigate cameras, Sonarr, Radarr, SNMP devices and Lutron Caseta), optionally filtered by a word.',
       inputSchema: {type: 'object', properties: {query: {type: 'string', description: 'A word to look for in the plugin name, category or summary, such as "camera" or "media".'}}},
       async execute({query = ''} = {}) {
         const listings = await fetch('/marketplace/listings.json').then(r => r.json());
@@ -261,12 +261,12 @@ if (typeof modelContext?.registerTool === 'function') {
           .filter(l => !q || [l.title, l.category, l.summary].join(' ').toLowerCase().includes(q))
           .map(l => ({name: l.title, by: l.firstParty ? 'Dashledge' : l.publisher, category: l.category, version: l.version,
             summary: l.summary, needs: l.minAppVersion ? `Dashledge ${l.minAppVersion} or later` : undefined,
-            page: `https://dashledge.com/marketplace#${l.id}`})));
+            page: `https://dashledge.com/plugins#${l.id}`})));
       },
     },
     {
       name: 'dashledge_site_pages',
-      description: 'The guides and pages on dashledge.com (setup, XENEON EDGE on a Mac, fixing touch, other touch monitors, the system monitor, the homelab dashboard, app comparison, Marketplace), each with a one-line summary and its URL.',
+      description: 'The guides and pages on dashledge.com (setup, XENEON EDGE on a Mac, fixing touch, other touch monitors, the system monitor, the homelab dashboard, app comparison, Plugin Directory), each with a one-line summary and its URL.',
       inputSchema: {type: 'object', properties: {}},
       async execute() {
         return result([...document.querySelectorAll('.masthead .mm-links a')].map(a => ({

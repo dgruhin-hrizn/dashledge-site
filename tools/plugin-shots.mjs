@@ -1,4 +1,4 @@
-// Renders Marketplace previews from a plugin's real view, fed by its real connector running on
+// Renders Plugin Directory previews from a plugin's real view, fed by its real connector running on
 // the recorded server replies its tests use. Nothing reaches a network or a real device.
 // usage: node build.mjs && node tools/plugin-shots.mjs --plugins <dashledge-official-plugins checkout> <plugin> …
 // Each tools/plugin-shots/<plugin>.mjs exports `shots({loadConnector, sample})`, which returns
