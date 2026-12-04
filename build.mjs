@@ -13,7 +13,7 @@
 import {cp, mkdir, readFile, readdir, rm, writeFile, stat, rename} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {dirname, join, resolve} from 'node:path';
-import {fileURLToPath} from 'node:url';
+import {fileURLToPath, pathToFileURL} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -154,6 +154,46 @@ await writeFile(join(out, 'edge/fixtures/index.js'),
   `\nexport default [${fixtures.map((_, i) => 'f' + i).join(', ')}];\n`);
 
 console.log(`Built ${packages.length} widget packages into ${out}`);
+
+// 3c. The widgets that come with Dashledge, for the Plugin Directory page: the app's own catalog
+// (ui/widget-catalog.js) with the bundled packages added, as Settings › Widgets lists them. Slack's
+// widgets are one card; Run-DMD needs a pinball card of its own and stays out. A widget with a
+// page in the demo links to it.
+const bundled = [];
+{
+  const catalog = await import(pathToFileURL(join(out, 'app/widget-catalog.js')).href);
+  for (const p of packages) catalog.registerCatalog(p);
+  const {slackWidgets} = await import(pathToFileURL(join(out, 'app/slack-catalog.js')).href);
+  const demoSrc = (await Promise.all([join(here, 'src/edge/layout.js'), ...(await readdir(join(here, 'src/edge/fixtures'))).map(f => join(here, 'src/edge/fixtures', f))]
+    .map(f => readFile(f, 'utf8')))).join('\n');
+  const inDemo = new Set([...demoSrc.matchAll(/slot\([^,)]*,\s*'([a-z.-]+)'/g)].map(m => m[1]));
+  await mkdir(join(out, 'marketplace/bundled'), {recursive: true});
+  for (const [category, kinds] of Object.entries(catalog.categories)) {
+    for (const kind of kinds) {
+      if (kind === 'rundmd' || (slackWidgets[kind] && kind !== Object.keys(slackWidgets)[0])) continue;
+      const pkg = packages.find(p => p.id === kind);
+      const info = catalog.widgetInfo({plugins: []}, kind);
+      let icon = '/app/' + info.icon;
+      if (pkg) {
+        icon = null;
+        const m = pkg.iconData?.match(/^data:image\/(svg\+xml|png);base64,(.+)$/);
+        if (m) {
+          const file = `marketplace/bundled/${kind}.${m[1] === 'png' ? 'png' : 'svg'}`;
+          await writeFile(join(out, file), Buffer.from(m[2], 'base64'));
+          icon = '/' + file;
+        }
+      }
+      const slack = slackWidgets[kind] ? Object.keys(slackWidgets).length : 0;
+      bundled.push({kind, category: slack ? 'Productivity' : category, icon,
+        title: slack ? 'Slack' : pkg?.title || info.title,
+        description: slack ? `${slack} widgets: a full-screen Slack reader, mentions, direct messages, channel and keyword watches, threads, pins, people, your status and quiet hours.` : info.description,
+        demo: inDemo.has(kind)});
+    }
+  }
+  bundled.sort((a, b) => a.category.localeCompare(b.category, 'en') || a.title.localeCompare(b.title, 'en', {sensitivity: 'base'}));
+  if (bundled.length < 20 || bundled.some(b => !b.title || !b.description)) throw new Error('Bundled widgets: the app catalog did not read as expected');
+  console.log(`Bundled: ${bundled.length} widgets for the Plugin Directory page`);
+}
 
 // An image's pixel size from its PNG or JPEG header.
 async function imageSize(file) {
@@ -521,7 +561,15 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     `<p class="mp-sum">${esc(l.summary)}</p><p class="mp-how">Install it from <b>Settings › Widgets › Plugin Directory</b> in Dashledge.</p>` +
     (l.homepage ? `<a class="more dark" href="${esc(l.homepage)}">Source and docs</a>` : '') + `</div></article>`).join('');
   const mp = join(out, 'plugins.html');
-  await writeFile(mp, (await readFile(mp, 'utf8')).replace('<div class="mp-list" id="mp-list"></div>', `<div class="mp-list" id="mp-list">${items}</div>`));
+  // The widgets that come with Dashledge (step 3c), by category.
+  const groups = Object.entries(bundled.reduce((g, b) => ((g[b.category] ||= []).push(b), g), {}));
+  const built = groups.map(([category, list]) => `<div class="mp-bgroup"><h3>${esc(category)}</h3><ul>${list.map(b =>
+    `<li${b.demo ? '' : ' class="no-demo"'}>${b.icon ? `<img src="${esc(b.icon)}" width="44" height="44" alt="" loading="lazy">` : '<span class="ph"></span>'}` +
+    `<div><h4>${esc(b.title)}</h4><p>${esc(b.description)}</p>${b.demo ? `<a href="/?widget=${encodeURIComponent(b.kind)}#live">Try it in the demo</a>` : ''}</div></li>`).join('')}</ul></div>`).join('');
+  await writeFile(mp, (await readFile(mp, 'utf8'))
+    .replace('<div class="mp-list" id="mp-list"></div>', `<div class="mp-list" id="mp-list">${items}</div>`)
+    .replace('<div class="mp-bundled" id="mp-bundled"></div>', `<div class="mp-bundled" id="mp-bundled">${built}</div>`)
+    .replaceAll('<!-- build:bundled-count -->', String(bundled.length)));
 
   // The home page's widget list in the HTML itself, read from site.js (its one source), for crawlers.
   const siteJs = await readFile(join(here, 'src/site.js'), 'utf8');
@@ -605,6 +653,12 @@ ${pages.filter(p => !p.source).map(line).join('\n')}
 ## Plugins in the Plugin Directory
 
 ${listings.map(l => `- [${l.title}](${SITE}/plugins#${l.id}) (${l.firstParty ? 'by Dashledge' : 'by ' + (l.publisher || 'a third party')}, ${l.category || 'plugin'}): ${l.summary}`).join('\n')}
+
+## Widgets that come with Dashledge
+
+No install needed; add them in Settings › Widgets.
+
+${bundled.map(b => `- ${b.title} (${b.category}): ${b.description}`).join('\n')}
 
 ## Build a plugin
 

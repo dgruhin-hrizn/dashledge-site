@@ -378,6 +378,19 @@ section[id] { scroll-margin-top: 80px; }
 .mp-how { margin-top: 18px; font-size: 16px; font-style: italic; color: var(--ink-3); }
 .mp-how b { font: 600 16px var(--display); font-style: normal; color: var(--ink); }
 .mp-info .more { margin-top: 20px; }
+.mp-built { padding: clamp(90px, 12vh, 140px) var(--gutter) 0; }
+.mp-built-head { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 24px 7vw; align-items: end; margin-bottom: 56px; }
+.mp-built h2 { font-size: clamp(44px, 6vw, 96px); letter-spacing: -.05em; }
+.mp-built-head p { margin: 0; font-size: 18px; line-height: 1.55; color: var(--ink-2); max-width: 36em; }
+.mp-bgroup { display: grid; grid-template-columns: 220px 1fr; gap: 16px 32px; padding: 28px 0; border-top: 1px solid var(--rule); }
+.mp-bgroup h3 { font-size: 20px; letter-spacing: -.02em; margin: 0; }
+.mp-bgroup ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px 32px; }
+.mp-bgroup li { display: grid; grid-template-columns: 44px 1fr; gap: 16px; align-items: start; }
+.mp-bgroup img, .mp-bgroup .ph { width: 44px; height: 44px; border-radius: 10px; display: block; }
+.mp-bgroup .ph { background: var(--paper-2); }
+.mp-bgroup h4 { margin: 0; font-size: 17px; letter-spacing: -.01em; }
+.mp-bgroup p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.mp-bgroup a { display: inline-block; margin-top: 6px; font-size: 14px; color: var(--ink); }
 .mp-yours { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px 7vw; padding: clamp(100px, 14vh, 160px) var(--gutter); }
 .mp-yours h2 { font-size: clamp(44px, 6vw, 96px); letter-spacing: -.05em; }
 .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 26px; }
@@ -385,7 +398,7 @@ section[id] { scroll-margin-top: 80px; }
 .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; font: 700 30px/1 var(--display); color: var(--ink); }
 .steps b { font: 700 19px var(--display); color: var(--ink); }
 @media (max-width: 960px) {
-  .mp-hero, .mp-item, .mp-yours { grid-template-columns: 1fr; }
+  .mp-hero, .mp-item, .mp-yours, .mp-built-head, .mp-bgroup { grid-template-columns: 1fr; }
   .mp-thumb { width: 96px; }
   .mp-facts { grid-template-columns: repeat(2, auto); }
 }
