@@ -272,8 +272,21 @@ addEventListener('storage', e => { if (e.key === 'edge.current') markNote(); });
 setInterval(markNote, 800);
 
 // ── The Plugin Directory: pick a listing and it shows on the featured Edge ──────────
-import('/market.js').then(async ({listings, byline, detailsUrl, icon, previewer}) => {
-  const all = await listings({featured: true});
+import('/market.js').then(async ({listings, showcase, categoryUrl, byName, byline, detailsUrl, icon, previewer}) => {
+  const every = await listings();
+  const all = showcase(every);
+  if (!all.length) throw new Error('Nothing to show');
+  // Everything else is a link away: the whole Plugin Directory, or one of its categories.
+  $('#market-all').textContent = `Browse all ${every.length} plugins`;
+  const counts = Object.entries(every.reduce((n, l) => (l.category && (n[l.category] = (n[l.category] || 0) + 1), n), {}))
+    .sort(([a], [b]) => byName(a, b));
+  $('#market-cats').replaceChildren(...counts.map(([c, ls]) => {
+    const a = document.createElement('a');
+    a.href = categoryUrl(c);
+    a.innerHTML = '<span></span><small></small>';
+    a.firstChild.textContent = c; a.lastChild.textContent = ls;
+    return a;
+  }));
   const shelf = $('#listings');
   const dots = $('#feature-dots');
   const view = previewer($('#feature-shots'), {onShot: (n, count) => {

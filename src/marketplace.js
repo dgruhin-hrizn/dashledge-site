@@ -85,5 +85,9 @@ options.forEach(([label, test], i) => {
   filters.append(b);
 });
 
+// A link to one category (/plugins?category=Sports) opens with that filter on.
+const wanted = new URLSearchParams(location.search).get('category');
+[...filters.children].find(b => wanted && b.textContent === wanted)?.click();
+
 // A link to one plugin (/plugins#plugin.id) lands on it.
 if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({block: 'start'});

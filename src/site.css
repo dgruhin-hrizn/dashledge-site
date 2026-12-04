@@ -315,7 +315,8 @@ section[id] { scroll-margin-top: 80px; }
 .more.dark { color: var(--ink); margin-top: 22px; }
 .badge { display: inline-block; padding: 3px 9px; border-radius: 4px; font: 600 12.5px var(--display); letter-spacing: 0; background: var(--paper-2); color: var(--ink-2); white-space: nowrap; }
 .badge.first, #feature-by.first { background: var(--ink); color: var(--paper); }
-.listings { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+.listings { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 1100px) { .listings { grid-template-columns: repeat(2, 1fr); } }
 /* Each listing is a still card: hover and selection change its color and lift the icon, never its
    size or padding, so nothing in the grid moves. */
 .listing { display: grid; grid-template-columns: 56px 1fr; gap: 18px; width: 100%; height: 100%; padding: 22px; border: 0; border-radius: 10px; background: transparent; box-shadow: inset 0 0 0 1px var(--rule); text-align: left; font: inherit; color: inherit; cursor: pointer; transition: background-color .3s ease, color .3s ease, box-shadow .3s ease; }
@@ -340,7 +341,11 @@ section[id] { scroll-margin-top: 80px; }
 .feature-dots i { width: 22px; height: 3px; border-radius: 2px; background: var(--rule); transition: background .4s; }
 .feature-dots i.on { background: var(--ink); }
 .market-foot { display: flex; align-items: center; gap: 20px 32px; flex-wrap: wrap; margin-top: 34px; }
-.market-foot .submit { margin: 0; }
+.market-foot .submit { margin: 0; flex-basis: 100%; }
+.market-cats { display: flex; flex-wrap: wrap; gap: 8px; }
+.market-cats a { display: inline-flex; align-items: baseline; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 11px 16px; border-radius: 22px; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); text-decoration: none; font: 500 15px var(--display); white-space: nowrap; transition: background-color .2s, box-shadow .2s; }
+.market-cats a:hover { background: var(--paper-2); box-shadow: inset 0 0 0 1px rgb(18 17 16 / .28); }
+.market-cats small { font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 .submit { margin-top: 30px; font-style: italic; color: var(--ink-3); }
 .submit a { color: var(--ink); }
 @media (max-width: 960px) {
