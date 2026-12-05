@@ -119,11 +119,7 @@ section[id] { scroll-margin-top: 80px; }
   .mm-links strong { display: block; font: 600 18px/1.25 var(--display); }
   .mm-links span { display: block; font: 400 15px/1.4 var(--serif); color: var(--ink-3); letter-spacing: 0; }
 }
-/* Phones and tablets can't run Dashledge, so the masthead drops its Download link there. */
-.is-touch-device .masthead .nav-get { display: none !important; }
-.is-touch-device .masthead nav > a:nth-last-child(2) { border-bottom: 0; }
-
-/* Shown instead of a download on phones and tablets. */
+/* Shown instead of a download on phones and tablets, where Download reads "Send to my computer". */
 .mac-note { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom));
   max-width: 460px; margin-inline: auto; display: grid; gap: 10px; padding: 22px 22px 20px;
   background: var(--night); color: var(--night-ink); border-radius: 6px; box-shadow: 0 24px 60px -20px rgb(0 0 0 / .55);
@@ -132,7 +128,8 @@ section[id] { scroll-margin-top: 80px; }
 .mac-note p { color: var(--night-2); }
 .mac-note .mac-note-title { font: 700 22px/1.1 var(--display); letter-spacing: -.03em; color: var(--night-ink); }
 .mac-note-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
-.mac-note-actions .button { padding: 13px 20px; min-height: 44px; font-size: 16px; border: 0; cursor: pointer; }
+.mac-note-actions .button { padding: 13px 20px; min-height: 44px; font-size: 16px; border: 0; cursor: pointer; text-decoration: none; }
+.mac-note-actions .button.light { flex-basis: 100%; justify-content: center; }
 @media (prefers-reduced-motion: no-preference) {
   .mac-note:not([hidden]) { animation: note-in .28s cubic-bezier(.2,.8,.2,1); }
   @keyframes note-in { from { opacity: 0; transform: translateY(16px); } }
