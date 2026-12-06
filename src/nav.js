@@ -1,8 +1,26 @@
-// Shared by every page: the small-screen menu, and the "get it on your Mac" notice that
-// replaces a download on phones and tablets, since Dashledge only runs on a Mac.
+// Shared by every page: the small-screen menu, download links that follow the visitor's system,
+// and the "get it on your computer" notice that replaces a download on phones and tablets.
 const ua = navigator.userAgent;
 const touchDevice = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 document.documentElement.classList.toggle('is-touch-device', touchDevice);
+// The visitor's system, for links marked data-download="auto": Mac unless the browser says otherwise.
+const OS = /Windows/.test(ua) ? 'windows' : /Linux|X11|CrOS/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac';
+const OS_NAME = {mac: 'Mac', windows: 'Windows', linux: 'Linux', deb: 'Linux', rpm: 'Linux'};
+const HREF = {mac: '/download', windows: '/download/windows', linux: '/download/linux', deb: '/download/deb', rpm: '/download/rpm'};
+const ICON = {
+  mac: '<path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/>',
+  windows: '<path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/>',
+  linux: '<path d="M12 3v11m0 0-4.5-4.5M12 14l4.5-4.5M4 17v3h16v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+const osOf = link => (link.dataset.download === 'auto' ? OS : link.dataset.download) || 'mac';
+for (const link of document.querySelectorAll('a[data-download="auto"]')) {
+  link.href = HREF[OS];
+  for (const name of link.querySelectorAll('.os-name')) name.textContent = OS_NAME[OS];
+  const icon = link.querySelector('svg.os-icon');
+  if (icon) icon.innerHTML = ICON[OS];
+}
+// Elsewhere on the page, the other systems' links lead with the visitor's own.
+document.documentElement.dataset.os = OS;
 
 // Analytics: Google Tag Manager (added by the production build) reads these from the
 // dataLayer. Pushing without it loaded is harmless.
@@ -13,7 +31,7 @@ document.addEventListener('click', e => {
   if (!link) return;
   const where = link.closest('.masthead') ? 'masthead' : link.closest('.toc') ? 'toc'
     : link.closest('section')?.classList[0] || 'page';
-  track('download_click', {download_location: where, download_outcome: touchDevice ? 'mac_note' : 'download'});
+  track('download_click', {download_location: where, download_os: osOf(link), download_outcome: touchDevice ? 'device_note' : 'download'});
 }, true);
 // Links to GitHub: the app's repository, its releases and the plugins' source.
 document.addEventListener('click', e => {
@@ -124,9 +142,9 @@ function macNote() {
   const title = document.createElement('p');
   title.id = 'mac-note-title';
   title.className = 'mac-note-title';
-  title.textContent = 'Download it on your Mac';
+  title.textContent = 'Download it on your computer';
   const body = document.createElement('p');
-  body.textContent = 'Dashledge is a Mac app for Apple silicon. Open dashledge.com on your Mac to download it.';
+  body.textContent = 'Dashledge runs on Macs with Apple silicon and on Windows and Linux PCs. Open dashledge.com on your computer to download it.';
 
   const actions = document.createElement('div');
   actions.className = 'mac-note-actions';
@@ -138,8 +156,8 @@ function macNote() {
   send.addEventListener('click', async () => {
     const url = 'https://dashledge.com/';
     try {
-      track('mac_note_share', {share_method: canShare ? 'share_sheet' : 'copy'});
-      if (canShare) await navigator.share({title: 'Dashledge for Mac', url});
+      track('device_note_share', {share_method: canShare ? 'share_sheet' : 'copy'});
+      if (canShare) await navigator.share({title: 'Dashledge', url});
       else { await navigator.clipboard.writeText(url); send.textContent = 'Link copied'; }
     } catch { /* The share sheet was dismissed. */ }
   });
@@ -173,7 +191,7 @@ if (touchDevice) {
   });
 }
 
-// After a download starts on a Mac: how to install it, and a request for a star on GitHub. It
+// After a download starts on a computer: how to install it, and a request for a star on GitHub. It
 // shows only after a click on Download, never takes focus, and stays away once someone stars
 // (for good) or closes it (for a month).
 const STAR_KEY = 'dashledge-star-note';
@@ -185,7 +203,14 @@ const starNoteSnoozed = () => {
 };
 const rememberStarNote = v => { try { localStorage.setItem(STAR_KEY, JSON.stringify(v)); } catch {} };
 let starNote;
-function showStarNote() {
+const INSTALL = {
+  mac: 'Open the ZIP and drag Dashledge into your Applications folder.',
+  windows: 'Run the installer. It isn’t code-signed yet, so if Windows says it protected your PC, choose More info, then Run anyway.',
+  linux: 'Make the AppImage executable (chmod +x) and run it.',
+  deb: 'Install it with sudo apt install ./ followed by the file’s name.',
+  rpm: 'Install it with sudo dnf install ./ (or sudo zypper install ./ on openSUSE) followed by the file’s name.',
+};
+function showStarNote(os) {
   if (!starNote) {
     starNote = document.createElement('aside');
     starNote.className = 'star-note';
@@ -196,9 +221,9 @@ function showStarNote() {
     title.className = 'star-note-title';
     title.textContent = 'Your download has started';
     const install = document.createElement('p');
-    install.textContent = 'Open the ZIP and drag Dashledge into your Applications folder.';
+    install.className = 'star-note-install';
     const ask = document.createElement('p');
-    ask.textContent = 'Dashledge is free and open source. If you like it, a star on GitHub helps other Mac owners find it.';
+    ask.textContent = 'Dashledge is free and open source. If you like it, a star on GitHub helps other people find it.';
     const actions = document.createElement('div');
     actions.className = 'star-note-actions';
     const star = document.createElement('a');
@@ -219,14 +244,16 @@ function showStarNote() {
     document.body.append(starNote);
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !starNote.hidden) close.click(); });
   }
+  starNote.querySelector('.star-note-install').textContent = INSTALL[os] || INSTALL.mac;
   starNote.hidden = false;
-  track('star_note_shown', {});
+  track('star_note_shown', {download_os: os});
 }
 if (!touchDevice) {
   document.addEventListener('click', e => {
-    if (!e.target.closest('a[data-download]') || starNoteSnoozed()) return;
+    const link = e.target.closest('a[data-download]');
+    if (!link || starNoteSnoozed()) return;
     // Let the download start first.
-    setTimeout(showStarNote, 600);
+    setTimeout(() => showStarNote(osOf(link)), 600);
   });
 }
 
@@ -240,14 +267,21 @@ if (typeof modelContext?.registerTool === 'function') {
   const tools = [
     {
       name: 'dashledge_download',
-      description: 'How to get Dashledge, the free macOS touch-dashboard app for the CORSAIR XENEON EDGE and USB-C touch monitors: the current version, the download link and what it runs on.',
+      description: 'How to get Dashledge, the free touch-dashboard app for the CORSAIR XENEON EDGE and USB-C touch monitors on Mac, Windows and Linux: the current version, the download link for each system and what it runs on.',
       inputSchema: {type: 'object', properties: {}},
       async execute() {
         const release = await fetch('/api/release').then(r => (r.ok ? r.json() : null)).catch(() => null);
-        return result({app: 'Dashledge', version: release?.version || null, download: 'https://dashledge.com/download',
+        return result({app: 'Dashledge', version: release?.version || null,
+          download: {mac: 'https://dashledge.com/download', windows: 'https://dashledge.com/download/windows',
+            linuxAppImage: 'https://dashledge.com/download/linux', linuxDeb: 'https://dashledge.com/download/deb',
+            ...(release?.files?.rpm ? {linuxRpm: 'https://dashledge.com/download/rpm'} : {})},
           releaseNotes: release?.page || 'https://github.com/dgruhin-hrizn/dashledge/releases',
-          requires: 'A Mac with Apple silicon (M1 or later). Intel Macs are not supported.',
-          price: 'Free and open source (MIT license)', setupGuide: 'https://dashledge.com/setup'});
+          requires: {mac: 'Apple silicon (M1 or later). Intel Macs are not supported.',
+            windows: '64-bit Intel or AMD. Windows on Arm runs the x64 build. The installer is not code-signed yet.',
+            linux: `64-bit Intel or AMD, X11 or Wayland. ${release?.files?.rpm ? 'AppImage, .deb or .rpm' : 'AppImage or .deb'}.`},
+          price: 'Free and open source (MIT license)',
+          setupGuides: {mac: 'https://dashledge.com/xeneon-edge-mac', windows: 'https://dashledge.com/xeneon-edge-windows',
+            linux: 'https://dashledge.com/xeneon-edge-linux', settings: 'https://dashledge.com/setup'}});
       },
     },
     {
@@ -266,7 +300,7 @@ if (typeof modelContext?.registerTool === 'function') {
     },
     {
       name: 'dashledge_site_pages',
-      description: 'The guides and pages on dashledge.com (setup, XENEON EDGE on a Mac, fixing touch, other touch monitors, the system monitor, the homelab dashboard, app comparison, Plugin Directory), each with a one-line summary and its URL.',
+      description: 'The guides and pages on dashledge.com (setup, XENEON EDGE on Mac, Windows and Linux, fixing touch, other touch monitors, the system monitor, the homelab dashboard, app comparison, Plugin Directory), each with a one-line summary and its URL.',
       inputSchema: {type: 'object', properties: {}},
       async execute() {
         return result([...document.querySelectorAll('.masthead .mm-links a')].map(a => ({

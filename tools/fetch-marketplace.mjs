@@ -1,7 +1,7 @@
 // Reads the Dashledge Plugin Directory (dgruhin-hrizn/dashledge-plugins) for the website: the newest
 // listed version of each plugin, its summary and screenshots, and, from the released package
 // itself, the title, category and icon. Writes .media-cache/marketplace/ (gitignored):
-//   listings.json   [{id, title, version, publisher, firstParty, category, summary, icon, screenshots}]
+//   listings.json   [{id, title, version, publisher, firstParty, category, platforms, summary, icon, screenshots}]
 //   <id>.<ext>      icons and screenshots
 // usage: node tools/fetch-marketplace.mjs
 import {mkdir, writeFile, rm, mkdtemp, readFile, readdir} from 'node:fs/promises';
@@ -71,6 +71,8 @@ for (const [id, version] of [...latest].sort()) {
     await rm(dir, {recursive: true, force: true});
     listings.push({id, title: manifest.title, version, publisher: listing.publisher,
       firstParty: id.startsWith('plugin.dashledge.'), category: manifest.category || '',
+      // Only what the manifest declares: no platforms means every system Dashledge runs on.
+      platforms: Array.isArray(manifest.platforms) && manifest.platforms.length ? manifest.platforms : null,
       summary: listing.summary || manifest.description || '', notes: listing.notes || '',
       description: manifest.description || '', minAppVersion: manifest.minAppVersion || '', icon, screenshots,
       homepage: manifest.homepage || `https://github.com/${repo}`});

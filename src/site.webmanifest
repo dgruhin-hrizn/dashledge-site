@@ -1,7 +1,7 @@
 {
   "name": "Dashledge",
   "short_name": "Dashledge",
-  "description": "A touch dashboard for the CORSAIR XENEON EDGE on your Mac.",
+  "description": "A free touch dashboard for the CORSAIR XENEON EDGE on Mac, Windows and Linux.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f3efe7",

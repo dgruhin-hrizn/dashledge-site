@@ -7,17 +7,19 @@ import {dirname, join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 const site = join(dirname(fileURLToPath(import.meta.url)), '..'), src = join(site, 'src');
-// [name, source, gravity]. Every source but the desktop scene is an Edge-shaped (32:9) shot, so the
+// [name, source, gravity]. Every source but the desktop scenes is an Edge-shaped (32:9) shot, so the
 // preview shows the display as it is.
 export const MENU_IMAGES = [
   ['try', 'guide/edge-weather.jpg'],
   ['widgets', 'system/orbit-five.jpg'],
   ['system', 'system/family-five.jpg'],
   ['homelab', 'homelab/unraid.jpg'],
-  // A 16:10 desktop scene: the 32:9 band across its top row of pins.
+  // Desktop scenes: a 32:9 band across the pins.
   ['desktop', 'desktop/work.jpg', 'north'],
   ['setup', 'guide/edge-system.jpg'],
   ['edge', 'system/console-five.jpg'],
+  ['windows', 'guide/windows-desktop-pin.jpg'],
+  ['linux', 'guide/linux-pages.jpg'],
   ['touch', 'marketplace-previews/plugin.dashledge.sonarr/1-queue-and-coming-up.jpg'],
   ['monitors', 'homelab/proxmox.jpg'],
   ['compare', 'homelab/comfy.jpg'],

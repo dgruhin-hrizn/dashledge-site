@@ -1,14 +1,20 @@
 // The latest Dashledge release, from GitHub. /download and the page's version label use it,
 // so a new release shows up here on its own (cached for five minutes at the edge).
+// The Windows and Linux files are attached about 15 minutes after the Mac build, so a missing
+// file falls back to the release's own page.
+const FILES = {mac: /macOS-arm64\.zip$/, windows: /windows-x64-setup\.exe$/, linux: /linux-x64\.AppImage$/, deb: /linux-x64\.deb$/, rpm: /linux-x64\.rpm$/};
 export async function latest() {
   const res = await fetch('https://api.github.com/repos/dgruhin-hrizn/dashledge/releases/latest', {
     headers: {accept: 'application/vnd.github+json', 'user-agent': 'dashledge.com'},
   });
   if (!res.ok) throw new Error('GitHub answered ' + res.status);
   const release = await res.json();
-  const zip = release.assets.find(a => /macOS-arm64\.zip$/.test(a.name));
+  const files = Object.fromEntries(Object.entries(FILES).map(([os, re]) => {
+    const a = release.assets.find(x => re.test(x.name));
+    return [os, a ? {url: a.browser_download_url, name: a.name, size: a.size} : null];
+  }));
   return {version: release.tag_name, published: release.published_at, page: release.html_url,
-    url: zip?.browser_download_url || release.html_url, size: zip?.size || null};
+    url: files.mac?.url || release.html_url, size: files.mac?.size || null, files};
 }
 
 export default async function handler(req, res) {
