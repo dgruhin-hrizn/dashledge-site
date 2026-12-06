@@ -92,7 +92,7 @@ if (!(await readdir(tvCache).catch(() => [])).length) {
 }
 
 // 1. The marketing page and its assets.
-await cp(join(here, 'src'), out, {recursive: true, filter: src => !src.includes('/edge/snapshots') && !src.endsWith('/_docs.html') && !src.endsWith('/_plugin.html')});
+await cp(join(here, 'src'), out, {recursive: true, filter: src => !src.includes('/edge/snapshots') && !src.endsWith('/_docs.html') && !src.endsWith('/_plugin.html') && !src.includes('/widget-pages')});
 await mkdir(join(out, 'brand'), {recursive: true});
 for (const f of ['dashledge-icon.svg', 'dashledge-icon.png', 'dashledge-mark.svg', 'dashledge-wordmark.svg'])
   await cp(join(repo, 'docs/brand', f), join(out, 'brand', f));
@@ -445,35 +445,63 @@ const pageGuard = (where, html) => {
   };
   const runsOn = l => l.platforms?.length ? l.platforms.map(p => PLUGIN_OS[p] || p) : ['Mac', 'Windows', 'Linux'];
   const by = l => l.firstParty ? 'Dashledge' : l.publisher.replace(/-hrizn$/, '');
-  const icon = (l, size) => l.icon ? `<span class="l-ico" style="--size:${size}px"><img src="/marketplace/${esc(l.icon)}" width="${size}" height="${size}" alt=""></span>` : '';
 
-  const all = [...pluginListings].sort((a, b) => a.title.localeCompare(b.title, 'en', {sensitivity: 'base'}));
-  const seen = new Map();
-  for (const l of all) {
-    if (seen.has(l.slug)) throw new Error(`Plugin pages: ${l.id} and ${seen.get(l.slug)} both want /plugins/${l.slug}`);
-    if (!/^[a-z0-9][a-z0-9-]*$/.test(l.slug) || /hrizn/i.test(l.slug)) throw new Error(`Plugin pages: bad slug "${l.slug}" for ${l.id}`);
-    seen.set(l.slug, l.id);
-  }
-  for (const l of all) {
-    const path = `/plugins/${l.slug}`, name = esc(l.title), oses = runsOn(l), md = markdown(l);
-    let {intro, sections} = readmeOf(l.readme);
-    // The README's opening often repeats the summary the page leads with.
-    const plain = t => t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').toLowerCase().slice(0, 48);
-    if (intro && plain(intro) === plain(l.summary)) intro = intro.split(/\n{2,}/).slice(1).join('\n\n');
-    const previews = l.previews || [];
-
-    // The previews on a small Edge, with a thumbnail for each.
-    const caps = previews.map(src => captionOf(l, src));
-    const shots = previews.length ? `<section class="pl-shots" aria-label="${name} on the XENEON EDGE">
+  const iconAt = (src, size) => src ? `<span class="l-ico" style="--size:${size}px"><img src="${esc(src)}" width="${size}" height="${size}" alt=""></span>` : '';
+  const factsHtml = pairs => `<dl class="mp-facts">${pairs.filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  const getStep = oses => `<li><b>Get Dashledge.</b> It’s free for ${oses.length === 3 ? 'Mac, Windows and Linux' : oses.join(' and ')}. ${oses.map(o => `<a href="/xeneon-edge-${o.toLowerCase()}">Set it up on ${o}</a>`).join(' · ')}</li>`;
+  const placeStep = name => `<li><b>Put it on the Edge.</b> In <b>Settings › Edge</b>, drag ${name} onto a page, full screen or in a section. Or pin it to your desktop from <b>Settings › Desktop</b>; that works without an EDGE.</li>`;
+  const forWhom = oses => oses.length === 3 ? 'For Macs with Apple silicon and 64-bit Windows and Linux PCs' : oses.length === 1 && oses[0] === 'Mac' ? 'Needs a Mac with Apple silicon' : 'For ' + oses.join(' and ');
+  const moreHtml = (heading, items, link) => `<section class="pl-more" aria-labelledby="more-title">
+      <h2 id="more-title">${heading}</h2>
+      <ul>${items.map(o => `<li><a href="${o.href}">${iconAt(o.icon, 52)}<span><b>${esc(o.title)}</b><span>${esc(o.summary)}</span></span></a></li>`).join('')}</ul>
+      <p><a class="more dark" href="${link.href}">${link.text}</a></p>
+    </section>`;
+  // The previews on a small Edge, with a caption and a thumbnail for each.
+  const shotsHtml = (name, previews, caps) => previews.length ? `<section class="pl-shots" aria-label="${name} on the XENEON EDGE">
         <div class="feature-device"><div class="feature-glass">${previews.map((src, i) =>
           `<img${i ? '' : ' class="on"'} src="${esc(src)}" width="2560" height="720" alt="${name} on the XENEON EDGE${caps[i] ? ': ' + esc(caps[i]) : ''}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async" data-caption="${esc(caps[i])}">`).join('')}</div></div>
         <div class="pl-shots-foot"><p class="pl-cap">${esc(caps[0])}</p>${previews.length > 1 ? `<div class="mp-thumbs">${previews.map((src, i) =>
           `<button type="button" class="mp-thumb" aria-pressed="${!i}" aria-label="Show ${esc(caps[i] || 'preview ' + (i + 1))}"><img src="${esc(src)}" alt="" sizes="128px" loading="lazy" decoding="async"></button>`).join('')}</div>` : ''}</div>
       </section>` : '';
+  const seen = new Map();
+  const claim = (slug, who) => {
+    if (seen.has(slug)) throw new Error(`Plugin pages: ${who} and ${seen.get(slug)} both want /plugins/${slug}`);
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(slug) || /hrizn/i.test(slug)) throw new Error(`Plugin pages: bad slug "${slug}" for ${who}`);
+    seen.set(slug, who);
+  };
+  // One page: fills the template, checks it and joins PAGES.
+  const page = async e => {
+    const path = `/plugins/${e.slug}`, name = esc(e.title);
+    const free = e.oses.length === 3 ? 'Free on Mac, Windows and Linux.' : `Free on ${e.oses.join(' and ')}.`;
+    const description = e.summary.length + free.length < 158 ? `${e.summary} ${free}` : e.summary;
+    const crumbs = [['Dashledge', '/'], ['Plugin Directory', '/plugins'], [e.title, path]];
+    const html = template
+      .replaceAll('{{title}}', `${name} widget for the CORSAIR XENEON EDGE · Dashledge`)
+      .replaceAll('{{ogTitle}}', `${name} for the XENEON EDGE`)
+      .replaceAll('{{description}}', esc(description)).replaceAll('{{path}}', path)
+      .replaceAll('{{ogImage}}', e.previews[0] ? SITE + esc(e.previews[0]) : SITE + '/og-marketplace.png?v=3')
+      .replaceAll('{{ogAlt}}', `${name} on the CORSAIR XENEON EDGE`)
+      .replace('{{crumbs}}', crumbs.map(([n, href], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${href}">${esc(n)}</a>`).join(' › '))
+      .replace('{{icon}}', iconAt(e.icon, 88)).replace('{{name}}', name).replace('{{kind}}', e.kind)
+      .replace('{{summary}}', esc(e.summary)).replace('{{facts}}', e.facts).replace('{{source}}', e.source)
+      .replace('{{shots}}', shotsHtml(name, e.previews, e.caps)).replace('{{body}}', e.body).replace('{{more}}', e.more)
+      .replace('{{getText}}', e.getText).replace('{{trademark}}', e.trademark);
+    if (/\{\{\w+\}\}/.test(html)) throw new Error(`Plugin pages: ${path} has an unfilled ${html.match(/\{\{\w+\}\}/)[0]}`);
+    pageGuard(`Plugin pages: ${path}`, html);
+    await mkdir(join(out, 'plugins'), {recursive: true});
+    await writeFile(join(out, `plugins/${e.slug}.html`), html);
+    PAGES.push({file: `plugins/${e.slug}.html`, path, priority: '0.7', generated: true, entry: e, images: [...e.previews, ...(e.small || [])]});
+  };
 
-    const facts = `<dl class="mp-facts">${[['By', by(l)], ['Category', l.category], ['Version', l.version],
-      ['Needs', l.minAppVersion && `Dashledge ${l.minAppVersion}+`], ['Runs on', oses.join(', ')], ['License', l.license]]
-      .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+  const all = [...pluginListings].sort((a, b) => a.title.localeCompare(b.title, 'en', {sensitivity: 'base'}));
+  for (const l of all) claim(l.slug, l.id);
+  for (const l of all) {
+    const name = esc(l.title), oses = runsOn(l), md = markdown(l);
+    let {intro, sections} = readmeOf(l.readme);
+    // The README's opening often repeats the summary the page leads with.
+    const plain = t => t.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[*_`]/g, '').toLowerCase().slice(0, 48);
+    if (intro && plain(intro) === plain(l.summary)) intro = intro.split(/\n{2,}/).slice(1).join('\n\n');
+    const previews = l.previews || [];
 
     // How to get it running: install, connect, place.
     const c = l.connection;
@@ -487,11 +515,11 @@ const pageGuard = (where, html) => {
           <p>Dashledge keeps the key encrypted on your computer, in the macOS Keychain, Windows Credential Manager or the Linux Secret Service. It adds the key to ${name}’s requests itself, so the plugin never sees it.${c.several ? ' One placement can show several servers: add a connection for each.' : ''}</p>
         </section>` : '';
     const steps = [
-      `<li><b>Get Dashledge.</b> It’s free for ${oses.length === 3 ? 'Mac, Windows and Linux' : oses.join(' and ')}. ${oses.map(o => `<a href="/xeneon-edge-${o.toLowerCase()}">Set it up on ${o}</a>`).join(' · ')}</li>`,
+      getStep(oses),
       `<li><b>Install ${name}.</b> In Dashledge, open <b>Settings › Widgets › Plugin Directory</b>, find ${name} and choose <b>Install</b>. Dashledge shows what it may reach before anything installs.</li>`,
       c ? `<li><b>Connect it.</b> Add a connection with the address and key described <a href="#connect-title">below</a>, then choose <b>Test</b>.</li>`
         : `<li><b>Nothing to connect.</b> ${name} needs no account, server or key.</li>`,
-      `<li><b>Put it on the Edge.</b> In <b>Settings › Edge</b>, drag ${name} onto a page, full screen or in a section. Or pin it to your desktop from <b>Settings › Desktop</b>; that works without an EDGE.</li>`,
+      placeStep(name),
     ];
     const body = [
       intro ? `        <section class="doc pl-sec pl-about">${md.parse(intro)}</section>` : '',
@@ -504,38 +532,76 @@ const pageGuard = (where, html) => {
 
     // The rest of its category, then the rest of the directory, up to six.
     const others = all.filter(o => o !== l);
-    const more = [...others.filter(o => o.category === l.category), ...others.filter(o => o.category !== l.category && o.firstParty)].slice(0, 6);
     const sameCat = others.some(o => o.category === l.category);
-    const moreHtml = `<section class="pl-more" aria-labelledby="more-title">
-      <h2 id="more-title">${sameCat ? `More ${esc(l.category)}.` : 'More plugins.'}</h2>
-      <ul>${more.map(o => `<li><a href="/plugins/${o.slug}">${icon(o, 52)}<span><b>${esc(o.title)}</b><span>${esc(o.summary)}</span></span></a></li>`).join('')}</ul>
-      <p><a class="more dark" href="/plugins${sameCat ? '?category=' + encodeURIComponent(l.category) : ''}">${sameCat ? `Every ${esc(l.category)} plugin` : 'The Plugin Directory'}</a></p>
-    </section>`;
+    const more = [...others.filter(o => o.category === l.category), ...others.filter(o => o.category !== l.category && o.firstParty)].slice(0, 6)
+      .map(o => ({href: `/plugins/${o.slug}`, icon: o.icon && `/marketplace/${o.icon}`, title: o.title, summary: o.summary}));
 
-    const free = oses.length === 3 ? 'Free on Mac, Windows and Linux.' : `Free on ${oses.join(' and ')}.`;
-    const description = l.summary.length + free.length < 158 ? `${l.summary} ${free}` : l.summary;
-    const crumbs = [['Dashledge', '/'], ['Plugin Directory', '/plugins'], [l.title, path]];
-    const html = template
-      .replaceAll('{{title}}', `${name} widget for the CORSAIR XENEON EDGE · Dashledge`)
-      .replaceAll('{{ogTitle}}', `${name} for the XENEON EDGE`)
-      .replaceAll('{{description}}', esc(description)).replaceAll('{{path}}', path)
-      .replaceAll('{{ogImage}}', previews[0] ? SITE + esc(previews[0]) : SITE + '/og-marketplace.png?v=3')
-      .replaceAll('{{ogAlt}}', `${name} on the CORSAIR XENEON EDGE`)
-      .replace('{{crumbs}}', crumbs.map(([n, href], i) => i === crumbs.length - 1 ? `<span aria-current="page">${esc(n)}</span>` : `<a href="${href}">${esc(n)}</a>`).join(' › '))
-      .replace('{{icon}}', icon(l, 88)).replace('{{name}}', name)
-      .replace('{{kind}}', `<span class="badge${l.firstParty ? ' first' : ''}">by ${esc(by(l))}</span>${l.platforms?.length ? ` <span class="badge os">${esc(oses.join(' and '))} only</span>` : ''} <span>${esc(l.category || 'Plugin')} · a plugin for Dashledge</span>`)
-      .replace('{{summary}}', esc(l.summary)).replace('{{facts}}', facts)
-      .replace('{{source}}', l.homepage ? `<a class="more dark" href="${esc(l.homepage)}">Source and docs</a>` : '')
-      .replace('{{shots}}', shots).replace('{{body}}', body).replace('{{more}}', moreHtml)
-      .replace('{{getText}}', `Free and open source. Get Dashledge, then install ${name} from its Plugin Directory. ${oses.length === 3 ? 'For Macs with Apple silicon and 64-bit Windows and Linux PCs' : oses.includes('Mac') && oses.length === 1 ? 'Needs a Mac with Apple silicon' : 'For ' + oses.join(' and ')}, with the XENEON EDGE, another USB-C touch monitor, or a window on the screen you have.`)
-      .replace('{{trademark}}', `${name} is a plugin for Dashledge; the service it connects to and its logo belong to their owners.`);
-    if (/\{\{\w+\}\}/.test(html)) throw new Error(`Plugin pages: ${path} has an unfilled ${html.match(/\{\{\w+\}\}/)[0]}`);
-    pageGuard(`Plugin pages: ${path}`, html);
-    await mkdir(join(out, 'plugins'), {recursive: true});
-    await writeFile(join(out, `plugins/${l.slug}.html`), html);
-    PAGES.push({file: `plugins/${l.slug}.html`, path, priority: '0.7', generated: true, listing: l, images: [...previews, ...(l.small || []).slice(0, 1)]});
+    await page({slug: l.slug, title: l.title, summary: l.summary, oses, icon: l.icon && `/marketplace/${l.icon}`, previews,
+      caps: previews.map(src => captionOf(l, src)), small: (l.small || []).slice(0, 1), body, listing: l,
+      kind: `<span class="badge${l.firstParty ? ' first' : ''}">by ${esc(by(l))}</span>${l.platforms?.length ? ` <span class="badge os">${esc(oses.join(' and '))} only</span>` : ''} <span>${esc(l.category || 'Plugin')} · a plugin for Dashledge</span>`,
+      facts: factsHtml([['By', by(l)], ['Category', l.category], ['Version', l.version], ['Needs', l.minAppVersion && `Dashledge ${l.minAppVersion}+`], ['Runs on', oses.join(', ')], ['License', l.license]]),
+      source: l.homepage ? `<a class="more dark" href="${esc(l.homepage)}">Source and docs</a>` : '',
+      more: moreHtml(sameCat ? `More ${esc(l.category)}.` : 'More plugins.', more,
+        {href: '/plugins' + (sameCat ? '?category=' + encodeURIComponent(l.category) : ''), text: sameCat ? `Every ${esc(l.category)} plugin` : 'The Plugin Directory'}),
+      getText: `Free and open source. Get Dashledge, then install ${name} from its Plugin Directory. ${forWhom(oses)}, with the XENEON EDGE, another USB-C touch monitor, or a window on the screen you have.`,
+      trademark: `${name} is a plugin for Dashledge; the service it connects to and its logo belong to their owners.`});
   }
-  console.log(`Plugin pages: ${all.length} at /plugins/<slug>`);
+  // The widgets that come with Dashledge get a page where the site has one written for them,
+  // src/widget-pages/<slug>.md, from the app's own code: front matter naming the widget's kind,
+  // its one-line summary and its pictures ("src = caption; …"), then what it shows, its settings
+  // and, when it needs one, how to connect it ("## Connect …"). One whose kind the release no
+  // longer has stops the build, so a page never outlives its widget.
+  const widgetDir = join(here, 'src/widget-pages');
+  const written = (await readdir(widgetDir).catch(() => [])).filter(f => f.endsWith('.md')).sort();
+  const ours = markdown({firstParty: true, homepage: SITE + '/'});
+  const widgets = [];
+  for (const f of written) {
+    const raw = await readFile(join(widgetDir, f), 'utf8');
+    const [, front, text] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) || [];
+    if (!front) throw new Error(`Widget pages: ${f} has no front matter`);
+    const meta = Object.fromEntries(front.split('\n').map(line => line.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map(([, k, v]) => [k, v.trim()]));
+    const b = bundled.find(w => w.kind === meta.kind);
+    if (!b) throw new Error(`Widget pages: ${f} is for "${meta.kind}", which Dashledge ${appVersion} doesn't ship`);
+    const slug = f.replace(/\.md$/, '');
+    claim(slug, `the ${b.title} widget`);
+    const shots = (meta.images || '').split(';').map(x => x.trim()).filter(Boolean).map(x => x.split('=').map(y => y.trim()));
+    for (const [src] of shots) await stat(join(out, src)).catch(() => { throw new Error(`Widget pages: ${f} shows ${src}, which isn't on the site`); });
+    widgets.push({b, slug, meta, text, shots});
+    b.page = `/plugins/${slug}`;
+  }
+  for (const {b, slug, meta, text, shots} of widgets) {
+    const name = esc(b.title), oses = b.mac ? ['Mac'] : ['Mac', 'Windows', 'Linux'];
+    const summary = meta.summary || b.description;
+    const [intro, ...rest] = text.trim().split(/^## +/m);
+    const sections = rest.map(p => { const nl = p.indexOf('\n'); return {title: p.slice(0, nl).trim(), body: p.slice(nl + 1).trim()}; });
+    const connect = sections.find(x => /^connect\b/i.test(x.title));
+    const steps = [
+      getStep(oses),
+      `<li><b>Nothing to install.</b> ${name} comes with Dashledge. You’ll find it in <b>Settings › Widgets</b>${b.category ? `, under ${esc(b.category)}` : ''}.</li>`,
+      connect ? `<li><b>Connect it.</b> Add a connection as described <a href="#connect-title">below</a>, then choose <b>Test</b>.</li>` : '',
+      placeStep(name),
+    ];
+    const body = [
+      intro.trim() ? `        <section class="doc pl-sec pl-about">${ours.parse(intro.trim())}</section>` : '',
+      ...sections.filter(x => x !== connect).map((x, i) => `        <section class="doc pl-sec" aria-labelledby="sec-${i}"><h2 id="sec-${i}">${esc(x.title)}</h2>${ours.parse(x.body)}</section>`),
+      `        <section class="doc pl-sec" aria-labelledby="install-title"><h2 id="install-title">Add ${name}</h2><ol class="steps">${steps.filter(Boolean).join('')}</ol></section>`,
+      connect ? `        <section class="doc pl-sec" aria-labelledby="connect-title"><h2 id="connect-title">${esc(connect.title)}</h2>${ours.parse(connect.body)}</section>` : '',
+    ].filter(Boolean).join('\n');
+    const peers = widgets.filter(w => w.b !== b);
+    const more = [...peers.filter(w => w.b.category === b.category), ...peers.filter(w => w.b.category !== b.category)].slice(0, 6)
+      .map(w => ({href: w.b.page, icon: w.b.icon, title: w.b.title, summary: w.meta.summary || w.b.description}));
+    const previews = shots.map(([src]) => src);
+    await page({slug, title: b.title, summary, oses, icon: b.icon, previews, caps: shots.map(([, cap]) => cap || ''), body,
+      listing: {slug, title: b.title, summary, description: summary, category: b.category, platforms: b.mac ? ['macos'] : null,
+        version: appVersion, previews, firstParty: true, minAppVersion: '', license: 'MIT'},
+      kind: `<span class="badge first">Comes with Dashledge</span>${b.mac ? ' <span class="badge os">Mac only</span>' : ''} <span>${esc(b.category)} · built into Dashledge</span>`,
+      facts: factsHtml([['Comes with', `Dashledge ${appVersion}`], ['Category', b.category], ['Runs on', oses.join(', ')], ['Needs', meta.needs], ['License', 'MIT']]),
+      source: b.demo ? `<a class="more dark" href="/?widget=${encodeURIComponent(b.kind)}#live">Try it in the demo</a>` : '',
+      more: moreHtml('More that comes with Dashledge.', more, {href: '/plugins#built-in', text: `All ${bundled.length} built-in widgets`}),
+      getText: `Free and open source. ${name} comes with Dashledge, no install needed. ${forWhom(oses)}, with the XENEON EDGE, another USB-C touch monitor, or a window on the screen you have.`,
+      trademark: meta.trademark ? esc(meta.trademark) : ''});
+  }
+  console.log(`Plugin pages: ${all.length} plugins and ${widgets.length} built-in widgets at /plugins/<slug>`);
 }
 
 // The masthead menu, written into every page at <!-- build:nav -->. Each group opens a panel
@@ -748,7 +814,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     'docs/reference.html': [app, docArticle(PAGES.find(p => p.path === '/docs/reference'))], 'setup.html': [app, edge, setup], 'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-windows.html': [app, edge, windowsGuide], 'xeneon-edge-linux.html': [app, edge, linuxGuide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
     'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab], 'mac-desktop-widgets.html': [app, desktop], 'docker-socket-proxy.html': [app, docker],
     'plugins.html': [market]};
-  for (const p of PAGES) if (p.generated) own[p.file] = [app, ...pluginPage(p, p.listing)];
+  for (const p of PAGES) if (p.generated) own[p.file] = [app, ...pluginPage(p, p.entry.listing)];
   for (const p of PAGES) {
     if (!own[p.file]) throw new Error(`PAGES: no JSON-LD for ${p.file}`);
     // Pages other than the home page carry their own FAQ, read from their markup, when they have one.
@@ -768,7 +834,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   const groups = Object.entries(bundled.reduce((g, b) => ((g[b.category] ||= []).push(b), g), {}));
   const built = groups.map(([category, list]) => `<div class="mp-bgroup"><h3>${esc(category)}</h3><ul>${list.map(b =>
     `<li${b.demo ? '' : ' class="no-demo"'}>${b.icon ? `<img src="${esc(b.icon)}" width="44" height="44" alt="" loading="lazy">` : '<span class="ph"></span>'}` +
-    `<div><h4>${esc(b.title)}${b.mac ? ' <span class="badge os">Mac only</span>' : ''}</h4><p>${esc(b.description)}</p>${b.demo ? `<a href="/?widget=${encodeURIComponent(b.kind)}#live">Try it in the demo</a>` : ''}</div></li>`).join('')}</ul></div>`).join('');
+    `<div><h4>${b.page ? `<a href="${b.page}">${esc(b.title)}</a>` : esc(b.title)}${b.mac ? ' <span class="badge os">Mac only</span>' : ''}</h4><p>${esc(b.description)}</p>${b.demo ? `<a href="/?widget=${encodeURIComponent(b.kind)}#live">Try it in the demo</a>` : ''}</div></li>`).join('')}</ul></div>`).join('');
   await writeFile(mp, (await readFile(mp, 'utf8'))
     .replace('<div class="mp-list" id="mp-list"></div>', `<div class="mp-list" id="mp-list">${items}</div>`)
     .replace('<div class="mp-bundled" id="mp-bundled"></div>', `<div class="mp-bundled" id="mp-bundled">${built}</div>`)
@@ -865,7 +931,7 @@ ${listings.map(l => `- [${l.title}](${SITE}/plugins/${l.slug}.md) (${l.firstPart
 
 No install needed; add them in Settings › Widgets.
 
-${bundled.map(b => `- ${b.title} (${b.category}${b.mac ? ', Mac only' : ''}): ${b.description}`).join('\n')}
+${bundled.map(b => `- ${b.page ? `[${b.title}](${SITE}${b.page}.md)` : b.title} (${b.category}${b.mac ? ', Mac only' : ''}): ${b.description}`).join('\n')}
 
 ## Build a plugin
 

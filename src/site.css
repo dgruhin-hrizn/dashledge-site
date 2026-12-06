@@ -751,3 +751,5 @@ html[data-os="windows"] .platforms li:nth-child(2), html[data-os="linux"] .platf
 .pl-more li a:hover b { text-decoration: underline; text-underline-offset: 4px; }
 .pl-more li a > span > span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
 @media (max-width: 860px) { .pl-intro { grid-template-columns: 1fr; } .pl-head .l-ico { --size: 64px !important; } }
+.mp-bgroup h4 a { display: inline; margin: 0; font-size: inherit; color: inherit; text-decoration: none; }
+.mp-bgroup h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }
