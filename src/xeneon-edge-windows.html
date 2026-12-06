@@ -244,7 +244,7 @@
           <div><dt>Windows</dt><dd><b>x64</b><span>64-bit Intel or AMD. Windows on Arm runs the x64 build.</span></dd></div>
           <div><dt>Touch</dt><dd><b>System</b><span>The EDGE stays Windows’ touchscreen; <b>Set up touch</b> maps it</span></dd></div>
           <div><dt>Saved keys</dt><dd><b>Credential Manager</b><span>Holds the key to Dashledge’s encrypted vault. Widgets never see your credentials.</span></dd></div>
-          <div><dt>Updates</dt><dd><b>Offered</b><span>Dashledge checks for new versions and opens the release page with the new installer</span></dd></div>
+          <div><dt>Updates</dt><!-- since 0.41.0 --><dd><b>Automatic</b><span>Dashledge installs new versions in the background, with no admin prompt</span></dd><!-- else --><dd><b>Offered</b><span>Dashledge checks for new versions and opens the release page with the new installer</span></dd><!-- /since --></div>
           <div><dt>Your data</dt><dd><b>Local</b><span><code>%LOCALAPPDATA%\dev.edgeworkbench.desktop</code>: plugins and the encrypted vault</span></dd></div>
           <div><dt>Price</dt><dd><b>Free</b><span>Open source under the MIT license</span></dd></div>
         </dl>
@@ -316,7 +316,7 @@
           </div>
           <div class="qa">
             <h3>How do I update Dashledge on Windows?</h3>
-            <p>With <b>Check for Dashledge updates automatically</b> on, Dashledge checks at launch and every 24 hours. When a newer version is out it offers it, and installing it opens the release page, where you download the new installer.</p>
+            <!-- since 0.41.0 --><p>It updates itself, as it does on the Mac. With <b>Install Dashledge updates automatically</b> on, in <b>Settings › Updates &amp; about</b>, Dashledge checks at launch and every day. It runs the new installer in the background, with no admin prompt, and reopens. Every update is checked against a signed checksum before it installs. A copy older than 0.41.0 needs one manual update to 0.41.0, and updates itself after that.</p><!-- else --><p>With <b>Check for Dashledge updates automatically</b> on, Dashledge checks at launch and every 24 hours. When a newer version is out it offers it, and installing it opens the release page, where you download the new installer.</p><!-- /since -->
           </div>
           <div class="qa">
             <h3>Does it work without a XENEON EDGE?</h3>
@@ -352,7 +352,7 @@
       <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
       <h2 id="get-title"><a data-download="windows" href="/download/windows">Download for&nbsp;Windows</a></h2>
       <p>Free and open source. Needs a 64-bit Intel or AMD PC, and works with the XENEON EDGE or another USB touch monitor. Questions? See the <a href="/#faq">FAQ</a> or <a href="https://github.com/dgruhin-hrizn/dashledge/issues">ask on GitHub</a>.</p>
-      <p class="get-alts"><a class="get-alt" data-download="mac" href="/download">Mac</a> <a class="get-alt" data-download="linux" href="/download/linux">Linux (AppImage)</a> <a class="get-alt" data-download="deb" href="/download/deb">Linux (.deb)</a></p>
+      <p class="get-alts"><a class="get-alt" data-download="mac" href="/download">Mac</a> <a class="get-alt" data-download="linux" href="/download/linux">Linux (AppImage)</a> <a class="get-alt" data-download="deb" href="/download/deb">Linux (.deb)</a><!-- since 0.41.0 --> <a class="get-alt" data-download="rpm" href="/download/rpm">Linux (.rpm)</a><!-- else --><!-- /since --></p>
     </section>
   </main>
 

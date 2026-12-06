@@ -2,7 +2,7 @@
 // so a new release shows up here on its own (cached for five minutes at the edge).
 // The Windows and Linux files are attached about 15 minutes after the Mac build, so a missing
 // file falls back to the release's own page.
-const FILES = {mac: /macOS-arm64\.zip$/, windows: /windows-x64-setup\.exe$/, linux: /linux-x64\.AppImage$/, deb: /linux-x64\.deb$/};
+const FILES = {mac: /macOS-arm64\.zip$/, windows: /windows-x64-setup\.exe$/, linux: /linux-x64\.AppImage$/, deb: /linux-x64\.deb$/, rpm: /linux-x64\.rpm$/};
 export async function latest() {
   const res = await fetch('https://api.github.com/repos/dgruhin-hrizn/dashledge/releases/latest', {
     headers: {accept: 'application/vnd.github+json', 'user-agent': 'dashledge.com'},
