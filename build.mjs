@@ -248,8 +248,8 @@ async function imageSize(file) {
 const PAGES = [
   {file: 'index.html', path: '/', freq: 'weekly', priority: '1.0', images: ['/og.png']},
   {file: 'xeneon-edge-mac.html', path: '/xeneon-edge-mac', priority: '0.9', images: ['/guide/edge-weather.jpg', '/guide/edge-system.jpg']},
-  {file: 'xeneon-edge-windows.html', path: '/xeneon-edge-windows', priority: '0.9', images: ['/guide/edge-weather.jpg']},
-  {file: 'xeneon-edge-linux.html', path: '/xeneon-edge-linux', priority: '0.9', images: ['/guide/edge-weather.jpg']},
+  {file: 'xeneon-edge-windows.html', path: '/xeneon-edge-windows', priority: '0.9', images: ['/guide/edge-weather.jpg', '/guide/windows-display.jpg', '/guide/windows-smartscreen.jpg', '/guide/windows-desktop-pin.jpg']},
+  {file: 'xeneon-edge-linux.html', path: '/xeneon-edge-linux', priority: '0.9', images: ['/guide/edge-weather.jpg', '/guide/linux-display.jpg', '/guide/linux-pages.jpg']},
   {file: 'xeneon-edge-touch-mac.html', path: '/xeneon-edge-touch-mac'},
   {file: 'xeneon-edge-mac-apps.html', path: '/xeneon-edge-mac-apps'},
   {file: 'touch-monitor-mac.html', path: '/touch-monitor-mac', priority: '0.8'},
@@ -508,14 +508,14 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
       {'@type': 'ListItem', position: 1, name: 'Dashledge', item: SITE + '/'},
       {'@type': 'ListItem', position: 2, name: 'XENEON EDGE on Mac', item: SITE + '/xeneon-edge-mac'}]}};
-  const osGuide = (path, name, headline, description) => ({'@type': 'TechArticle', '@id': SITE + path + '#article', url: SITE + path,
-    headline, description, inLanguage: 'en-US', dateModified: today, image: [SITE + '/guide/edge-weather.jpg', SITE + '/og.png?v=4'],
+  const osGuide = (path, name, headline, description, shots) => ({'@type': 'TechArticle', '@id': SITE + path + '#article', url: SITE + path,
+    headline, description, inLanguage: 'en-US', dateModified: today, image: [SITE + '/guide/edge-weather.jpg', ...shots.map(s => SITE + '/guide/' + s), SITE + '/og.png?v=4'],
     author: {'@id': SITE + '/#org'}, publisher: {'@id': SITE + '/#org'}, about: [{'@id': SITE + '/#edge'}, {'@id': SITE + '/#app'}],
     proficiencyLevel: 'Beginner', isPartOf: {'@id': SITE + '/#website'}, breadcrumb: crumbs(['Dashledge', '/'], [name, path])});
   const windowsGuide = osGuide('/xeneon-edge-windows', 'XENEON EDGE on Windows', 'How to use the CORSAIR XENEON EDGE on Windows with Dashledge',
-    'Install Dashledge on Windows, get past SmartScreen, map the XENEON EDGE’s touch to its screen, keep the taskbar off it and fill it with widgets.');
+    'Install Dashledge on Windows, get past SmartScreen, map the XENEON EDGE’s touch to its screen, keep the taskbar off it and fill it with widgets.', ['windows-display.jpg', 'windows-smartscreen.jpg', 'windows-desktop-pin.jpg']);
   const linuxGuide = osGuide('/xeneon-edge-linux', 'XENEON EDGE on Linux', 'How to use the CORSAIR XENEON EDGE on Linux with Dashledge',
-    'Install Dashledge on Linux as an AppImage or .deb, turn on direct touch with a udev rule, and set it up on Wayland or X11 with desktop pins.');
+    'Install Dashledge on Linux as an AppImage or .deb, turn on direct touch with a udev rule, and set it up on Wayland or X11 with desktop pins.', ['linux-display.jpg', 'linux-pages.jpg']);
   const OS_NAMES = {macos: 'macOS', windows: 'Windows', linux: 'Linux'};
   const plugin = l => ({'@type': 'SoftwareApplication', name: l.title, description: l.summary,
     url: `${SITE}/plugins#${encodeURIComponent(l.id)}`, applicationCategory: 'UtilitiesApplication',

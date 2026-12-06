@@ -712,3 +712,5 @@ html[data-os="windows"] .platforms li:nth-child(2), html[data-os="linux"] .platf
 .desk-band .eyebrow-new { font: 600 13px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
 .desk-band .more { margin-top: 26px; }
 @media (max-width: 960px) { .desk-band { grid-template-columns: 1fr; } }
+.settings-shot.narrow img { max-width: 520px; margin: 0 auto; }
+.settings-shot.narrow figcaption { text-align: center; }
