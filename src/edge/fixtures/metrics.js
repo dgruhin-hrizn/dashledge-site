@@ -32,7 +32,7 @@ function sample(now) {
   while (history.length && history[0].at < now - 93000) history.shift();
   return {
     extra: {gpuName: 'Apple M4 Max', wired: 9.6 * GiB, compressed: 2.1 * GiB,
-      power: {battery: null, charging: false, source: 'AC'}, thermal: 'Nominal'},
+      battery: 84, power: 'AC Power', charging: true, thermal: 'Nominal'},  // as src-tauri/native.m reports them
     interfaces: [{name: 'en0', rx: point.rx * 0.97, tx: point.tx * 0.95}, {name: 'en1', rx: point.rx * 0.03, tx: point.tx * 0.05}],
     gpu: point.gpu, cpu: point.cpu, cores, perCore: perCore.map(f => f(t)),
     freeGiB: Math.round((1 - memory) * 64 * 10) / 10,
