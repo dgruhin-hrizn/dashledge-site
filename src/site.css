@@ -714,3 +714,42 @@ html[data-os="windows"] .platforms li:nth-child(2), html[data-os="linux"] .platf
 @media (max-width: 960px) { .desk-band { grid-template-columns: 1fr; } }
 .settings-shot.narrow img { max-width: 520px; margin: 0 auto; }
 .settings-shot.narrow figcaption { text-align: center; }
+
+/* A plugin's own page, /plugins/<slug> (build.mjs step 6c). */
+.mp-head h2 a { color: inherit; text-decoration: none; }
+.mp-head h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.mp-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; margin-top: 20px; }
+.mp-links .more { margin-top: 0; }
+.mp-src { font: 500 15px var(--display); color: var(--ink-2); }
+.pl-hero { padding: clamp(40px, 8vh, 96px) var(--gutter) 0; }
+.pl-head { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); }
+.pl-head h1 { font-size: clamp(52px, 8.5vw, 150px); letter-spacing: -.06em; line-height: .9; }
+.pl-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font: 500 15px var(--display); color: var(--ink-3); }
+.pl-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, 1fr); gap: 28px 64px; align-items: start; margin-top: clamp(32px, 5vh, 56px); }
+.pl-intro .lede { font-size: clamp(20px, 1.7vw, 25px); line-height: 1.45; color: var(--ink-2); max-width: 34em; }
+.pl-intro .mp-facts { margin-top: 0; padding-top: 0; border-top: 0; }
+.pl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 26px; }
+.pl-actions .more { margin-top: 0; }
+.pl-shots { padding: clamp(40px, 6vh, 72px) var(--gutter) 0; }
+.pl-shots-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 14px; }
+.pl-cap { margin: 0; font-style: italic; color: var(--ink-3); min-height: 1.5em; }
+.pl-shots .mp-thumbs { margin-top: 0; }
+.mp-thumb { padding: 0; overflow: hidden; }
+.mp-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pl-body { padding: clamp(24px, 4vh, 48px) var(--gutter) 0; max-width: calc(820px + 2 * var(--gutter)); }
+.pl-sec { margin-top: clamp(56px, 8vh, 84px); }
+.pl-sec.doc h2 { margin-top: 0; }
+.pl-about { font-size: 19px; }
+.pl-small { margin: clamp(56px, 8vh, 84px) 0 0; }
+.pl-small img { display: block; max-width: min(100%, 720px); height: auto; border-radius: 10px; box-shadow: 0 0 0 1px var(--rule), 0 30px 50px -34px rgb(40 30 20 / .55); background: #111; }
+.pl-small figcaption { margin-top: 12px; font-style: italic; color: var(--ink-3); }
+.pl-more { margin: clamp(100px, 14vh, 150px) var(--gutter) 0; padding-top: 34px; border-top: 1px solid var(--rule); }
+.pl-more h2 { font-size: clamp(40px, 5vw, 76px); letter-spacing: -.045em; margin-bottom: 36px; }
+.pl-more ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 26px 36px; }
+.pl-more li a { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; color: inherit; text-decoration: none; }
+.pl-more li b { display: block; font: 600 18px var(--display); letter-spacing: -.01em; }
+.pl-more li a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.pl-more li a > span > span { display: block; margin-top: 4px; font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+@media (max-width: 860px) { .pl-intro { grid-template-columns: 1fr; } .pl-head .l-ico { --size: 64px !important; } }
+.mp-bgroup h4 a { display: inline; margin: 0; font-size: inherit; color: inherit; text-decoration: none; }
+.mp-bgroup h4 a:hover { text-decoration: underline; text-underline-offset: 3px; }

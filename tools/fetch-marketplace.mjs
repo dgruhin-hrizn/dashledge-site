@@ -1,7 +1,9 @@
 // Reads the Dashledge Plugin Directory (dgruhin-hrizn/dashledge-plugins) for the website: the newest
 // listed version of each plugin, its summary and screenshots, and, from the released package
 // itself, the title, category and icon. Writes .media-cache/marketplace/ (gitignored):
-//   listings.json   [{id, title, version, publisher, firstParty, category, platforms, summary, icon, screenshots}]
+//   listings.json   [{id, title, version, publisher, firstParty, category, platforms, summary, icon, screenshots,
+//                    setup, readme, license}]
+//   schema          the format above (SCHEMA); build.mjs refetches when it differs
 //   <id>.<ext>      icons and screenshots
 // usage: node tools/fetch-marketplace.mjs
 import {mkdir, writeFile, rm, mkdtemp, readFile, readdir} from 'node:fs/promises';
@@ -15,6 +17,24 @@ const out = join(here, '../.media-cache/marketplace');
 const REGISTRY = 'dgruhin-hrizn/dashledge-plugins';
 // Examples and templates stay out of the showcase.
 const SKIP = new Set(['plugin.dashledge.weather-example']);
+// Bump when listings.json gains or changes a field, so an older cache is fetched again.
+const SCHEMA = '2';
+
+// The connection form's own text (sources.setup, and each sources.types entry's): what the plugin
+// shows, the steps to find an address and key, and the help link. Never the hosts, routes, auth or
+// grants. Only strings are kept, and the link only when it's https.
+const text = v => typeof v === 'string' ? v.trim() : '';
+function setupOf(s) {
+  if (!s || typeof s !== 'object') return null;
+  const link = s.link && /^https:\/\//.test(s.link.url || '') ? {label: text(s.link.label), url: s.link.url} : null;
+  const out = {intro: text(s.intro), steps: (Array.isArray(s.steps) ? s.steps : []).map(text).filter(Boolean), link};
+  return out.intro || out.steps.length || link ? out : null;
+}
+function connectionOf(sources) {
+  if (!sources) return null;
+  const types = (Array.isArray(sources.types) ? sources.types : []).map(t => ({label: text(t.label), setup: setupOf(t.setup)})).filter(t => t.label);
+  return {setup: setupOf(sources.setup), types, several: (sources.max || 1) > 1};
+}
 
 const headers = {'user-agent': 'dashledge.com build', accept: 'application/vnd.github+json',
   ...(process.env.GITHUB_TOKEN ? {authorization: `Bearer ${process.env.GITHUB_TOKEN}`} : {})};
@@ -56,6 +76,8 @@ for (const [id, version] of [...latest].sort()) {
     const top = await readdir(pkgRoot);
     const root = top.includes('widget.json') ? pkgRoot : join(pkgRoot, top[0]);
     const manifest = JSON.parse(await readFile(join(root, 'widget.json'), 'utf8'));
+    // The README, as the package ships it; build.mjs keeps only its allowlisted sections.
+    const readme = await readFile(join(root, 'README.md'), 'utf8').catch(() => '');
     let icon = null;
     if (manifest.icon) {
       const ext = manifest.icon.split('.').pop();
@@ -75,6 +97,7 @@ for (const [id, version] of [...latest].sort()) {
       platforms: Array.isArray(manifest.platforms) && manifest.platforms.length ? manifest.platforms : null,
       summary: listing.summary || manifest.description || '', notes: listing.notes || '',
       description: manifest.description || '', minAppVersion: manifest.minAppVersion || '', icon, screenshots,
+      connection: connectionOf(manifest.sources), readme, license: text(manifest.license),
       homepage: manifest.homepage || `https://github.com/${repo}`});
     console.log(`  ${id} ${version}`);
   } catch (error) {
@@ -82,4 +105,5 @@ for (const [id, version] of [...latest].sort()) {
   }
 }
 await writeFile(join(out, 'listings.json'), JSON.stringify(listings, null, 2));
+await writeFile(join(out, 'schema'), SCHEMA);
 console.log(`Plugin Directory: ${listings.length} listings`);

@@ -1,5 +1,5 @@
 // /marketplace: every listed plugin with its previews, details and how to install it.
-import {listings, byName, badge, platformBadge, platformsOf, icon, previewer} from '/market.js';
+import {listings, byName, badge, platformBadge, platformsOf, icon, previewer, detailsUrl} from '/market.js';
 
 const $ = s => document.querySelector(s);
 const masthead = $('.masthead');
@@ -45,7 +45,9 @@ for (const l of all) {
   const info = document.createElement('div');
   info.className = 'mp-info';
   const head = document.createElement('div'); head.className = 'mp-head';
-  const name = document.createElement('h2'); name.textContent = l.title;
+  const name = document.createElement('h2');
+  const nameLink = document.createElement('a'); nameLink.href = detailsUrl(l); nameLink.textContent = l.title;
+  name.append(nameLink);
   const titles = document.createElement('div');
   titles.append(name, badge(l));
   const os = platformBadge(l);
@@ -63,8 +65,12 @@ for (const l of all) {
   info.append(head, summary, facts);
   const how = document.createElement('p'); how.className = 'mp-how';
   how.innerHTML = 'Install it from <b>Settings › Widgets › Plugin Directory</b> in Dashledge.';
-  const src = document.createElement('a'); src.className = 'more dark'; src.href = l.homepage; src.textContent = 'Source and docs';
-  info.append(how, src);
+  const details = document.createElement('a'); details.className = 'more dark'; details.href = detailsUrl(l);
+  details.textContent = 'Details, settings and setup';
+  const src = document.createElement('a'); src.className = 'mp-src'; src.href = l.homepage; src.textContent = 'Source';
+  const links = document.createElement('p'); links.className = 'mp-links';
+  links.append(details, ' ', src);
+  info.append(how, links);
 
   article.append(shotBox, info);
   list.append(article);
