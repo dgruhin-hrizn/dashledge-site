@@ -1,5 +1,5 @@
 // /marketplace: every listed plugin with its previews, details and how to install it.
-import {listings, byName, badge, icon, previewer} from '/market.js';
+import {listings, byName, badge, platformBadge, platformsOf, icon, previewer} from '/market.js';
 
 const $ = s => document.querySelector(s);
 const masthead = $('.masthead');
@@ -48,10 +48,12 @@ for (const l of all) {
   const name = document.createElement('h2'); name.textContent = l.title;
   const titles = document.createElement('div');
   titles.append(name, badge(l));
+  const os = platformBadge(l);
+  if (os) titles.append(' ', os);
   head.append(icon(l, 72), titles);
   const summary = document.createElement('p'); summary.className = 'mp-sum'; summary.textContent = l.summary;
   const facts = document.createElement('dl'); facts.className = 'mp-facts';
-  for (const [k, v] of [['Category', l.category], ['Version', l.version], ['Needs', l.minAppVersion && `Dashledge ${l.minAppVersion} or later`]]) {
+  for (const [k, v] of [['Category', l.category], ['Version', l.version], ['Needs', l.minAppVersion && `Dashledge ${l.minAppVersion} or later`], ['Runs on', platformsOf(l)?.join(', ')]]) {
     if (!v) continue;
     const d = document.createElement('div');
     d.innerHTML = '<dt></dt><dd></dd>';

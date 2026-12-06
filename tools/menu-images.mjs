@@ -18,6 +18,8 @@ export const MENU_IMAGES = [
   ['desktop', 'desktop/work.jpg', 'north'],
   ['setup', 'guide/edge-system.jpg'],
   ['edge', 'system/console-five.jpg'],
+  ['windows', 'marketplace-previews/plugin.dashledge.radarr/1-queue-and-coming-up.jpg'],
+  ['linux', 'marketplace-previews/plugin.dashledge.snmp/2-server-and-ups.jpg'],
   ['touch', 'marketplace-previews/plugin.dashledge.sonarr/1-queue-and-coming-up.jpg'],
   ['monitors', 'homelab/proxmox.jpg'],
   ['compare', 'homelab/comfy.jpg'],

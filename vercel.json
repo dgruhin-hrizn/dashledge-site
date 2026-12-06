@@ -6,6 +6,28 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/xeneon-edge-windows",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/xeneon-edge-windows.md"
+    },
+    {
+      "source": "/xeneon-edge-linux",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/xeneon-edge-linux.md"
+    },
+    {
       "source": "/plugins",
       "has": [
         {
@@ -142,12 +164,24 @@
       "destination": "/api/download"
     },
     {
+      "source": "/download/:os(windows|linux|deb|mac)",
+      "destination": "/api/download?os=:os"
+    },
+    {
       "source": "/plugins",
       "destination": "/plugins.html"
     },
     {
       "source": "/xeneon-edge-mac",
       "destination": "/xeneon-edge-mac.html"
+    },
+    {
+      "source": "/xeneon-edge-windows",
+      "destination": "/xeneon-edge-windows.html"
+    },
+    {
+      "source": "/xeneon-edge-linux",
+      "destination": "/xeneon-edge-linux.html"
     },
     {
       "source": "/xeneon-edge-touch-mac",
@@ -310,6 +344,16 @@
     {
       "source": "/xeneon-edge-mac.html",
       "destination": "/xeneon-edge-mac",
+      "permanent": true
+    },
+    {
+      "source": "/xeneon-edge-windows.html",
+      "destination": "/xeneon-edge-windows",
+      "permanent": true
+    },
+    {
+      "source": "/xeneon-edge-linux.html",
+      "destination": "/xeneon-edge-linux",
       "permanent": true
     },
     {

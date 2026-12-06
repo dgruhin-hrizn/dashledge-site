@@ -184,9 +184,11 @@ const bundled = [];
         }
       }
       const slack = slackWidgets[kind] ? Object.keys(slackWidgets).length : 0;
-      bundled.push({kind, category: slack ? 'Productivity' : category, icon,
+      bundled.push({kind, category: slack ? 'Productivity' : category === 'Mac system' ? 'System' : category, icon,
         title: slack ? 'Slack' : pkg?.title || info.title,
         description: slack ? `${slack} widgets: a full-screen Slack reader, mentions, direct messages, channel and keyword watches, threads, pins, people, your status and quiet hours.` : info.description,
+        // Mac only when the app's catalog hides it off the Mac, or its package names only macOS.
+        mac: !!(catalog.macOnly?.has(kind) || (pkg?.platforms?.length && !pkg.platforms.some(p => p !== 'macos'))),
         demo: inDemo.has(kind)});
     }
   }
@@ -246,6 +248,8 @@ async function imageSize(file) {
 const PAGES = [
   {file: 'index.html', path: '/', freq: 'weekly', priority: '1.0', images: ['/og.png']},
   {file: 'xeneon-edge-mac.html', path: '/xeneon-edge-mac', priority: '0.9', images: ['/guide/edge-weather.jpg', '/guide/edge-system.jpg']},
+  {file: 'xeneon-edge-windows.html', path: '/xeneon-edge-windows', priority: '0.9', images: ['/guide/edge-weather.jpg']},
+  {file: 'xeneon-edge-linux.html', path: '/xeneon-edge-linux', priority: '0.9', images: ['/guide/edge-weather.jpg']},
   {file: 'xeneon-edge-touch-mac.html', path: '/xeneon-edge-touch-mac'},
   {file: 'xeneon-edge-mac-apps.html', path: '/xeneon-edge-mac-apps'},
   {file: 'touch-monitor-mac.html', path: '/touch-monitor-mac', priority: '0.8'},
@@ -376,6 +380,8 @@ const MENU = [
   {id: 'setup', label: 'Set up', links: [
     {href: '/setup', title: 'Setting up Dashledge', text: 'A guided tour of every Settings screen.', img: 'setup'},
     {href: '/xeneon-edge-mac', title: 'XENEON EDGE on a Mac', text: 'Set it up on macOS, get touch working, replace iCUE’s widgets.', img: 'edge'},
+    {href: '/xeneon-edge-windows', title: 'XENEON EDGE on Windows', text: 'Install, SmartScreen, touch mapping and the taskbar.', img: 'windows'},
+    {href: '/xeneon-edge-linux', title: 'XENEON EDGE on Linux', text: 'AppImage or .deb, direct touch, Wayland and X11.', img: 'linux'},
     {href: '/xeneon-edge-touch-mac', title: 'Fix touch on the Edge', text: 'When taps click your main display, or do nothing.', img: 'touch'},
     {href: '/touch-monitor-mac', title: 'Other touch monitors', text: 'Turn a USB-C touch monitor into a dashboard.', img: 'monitors'},
     {href: '/xeneon-edge-mac-apps', title: 'Compare apps', text: 'Every Mac app for the Edge, side by side.', img: 'compare'},
@@ -403,7 +409,7 @@ const navHtml = path => {
   }).join('\n      ');
   return `<nav id="site-nav" aria-label="Sections">\n      ${groups}\n` +
     `      <a class="mm-plain nav-star" href="https://github.com/dgruhin-hrizn/dashledge" aria-label="Star Dashledge on GitHub">${ghIcon}<span>Star on GitHub</span></a>\n` +
-    `      <a class="nav-get" data-download href="/download">Download</a>\n    </nav>`;
+    `      <a class="nav-get" data-download="auto" href="/download">Download</a>\n    </nav>`;
 };
 for (const p of PAGES) {
   const file = join(out, p.file), html = await readFile(file, 'utf8').catch(() => '');
@@ -449,18 +455,18 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   const site = {'@type': 'WebSite', '@id': SITE + '/#website', url: SITE + '/', name: 'Dashledge',
     inLanguage: 'en-US', publisher: {'@id': SITE + '/#org'}};
   const app = {'@type': 'SoftwareApplication', '@id': SITE + '/#app', name: 'Dashledge',
-    description: 'A touch dashboard for your Mac on the CORSAIR XENEON EDGE or another USB-C touch monitor: music, live system stats, weather, mail and calendar, your homelab and more, with widgets from the Dashledge Plugin Directory.',
-    alternateName: ['Dashledge for Mac', 'Dashledge for XENEON EDGE'],
+    description: 'A free, open-source touch dashboard for the CORSAIR XENEON EDGE or another USB-C touch monitor, on Mac, Windows and Linux: live system stats, weather, music, your homelab and more, with widgets from the Dashledge Plugin Directory.',
+    alternateName: ['Dashledge for Mac', 'Dashledge for Windows', 'Dashledge for Linux', 'Dashledge for XENEON EDGE'],
     url: SITE + '/', applicationCategory: 'UtilitiesApplication', applicationSubCategory: 'Dashboard',
-    operatingSystem: 'macOS', processorRequirements: 'Apple silicon (M1 or later)',
-    keywords: 'CORSAIR XENEON EDGE, XENEON EDGE Mac, XENEON EDGE macOS, touch dashboard for Mac, Mac widgets, Apple silicon, second screen, touchscreen, USB-C touch monitor, portable touch monitor Mac, homelab dashboard, Unraid, Proxmox',
-    featureList: ['Touch support for the CORSAIR XENEON EDGE on macOS', 'Direct touch for other USB-C touch monitors', 'Spotify and Apple Music controls', 'Live Mac CPU, GPU, memory and network stats',
-      'Weather, Mail, Calendar, Reminders and Shortcuts', 'Homelab widgets for Unraid, Proxmox, Emby, ComfyUI and Parallels Desktop', 'Live widgets pinned to the Mac desktop, a different set on each Space', 'Plugins for Frigate, Sonarr, Radarr, SNMP devices and Lutron Caseta from the Plugin Directory', 'Sandboxed plugins in a reviewed Plugin Directory'], ...(version ? {softwareVersion: version} : {}), downloadUrl: SITE + '/download',
+    operatingSystem: 'macOS, Windows, Linux', processorRequirements: 'Mac: Apple silicon (M1 or later). Windows and Linux: 64-bit Intel or AMD (x64); Windows on Arm runs the x64 build.',
+    keywords: 'CORSAIR XENEON EDGE, Corsair Xeneon Edge widgets, XENEON EDGE Mac, XENEON EDGE Windows, XENEON EDGE Linux, iCUE alternative, touch dashboard, touchscreen dashboard Windows, touchscreen dashboard Linux, Mac widgets, desktop widgets, second screen, USB-C touch monitor, homelab dashboard, Unraid, Proxmox, Home Assistant',
+    featureList: ['Touch dashboard for the CORSAIR XENEON EDGE on macOS, Windows and Linux', 'Touch mapped to the EDGE on macOS and Linux, and set up with Windows’ own calibration on Windows', 'Direct touch for other USB-C touch monitors', 'Live CPU, memory, disk and network stats', 'Spotify and Apple Music controls on the Mac',
+      'Weather, world clocks, Market Watch and Slack', 'Mail, Calendar, Reminders and Shortcuts on the Mac', 'Homelab widgets for Unraid, Proxmox, Emby, ComfyUI and Parallels Desktop', 'Live widgets pinned to the desktop on Mac, Windows and Linux, a different set on each Mac Space', 'Plugins for Frigate, Sonarr, Radarr, SNMP devices and Lutron Caseta from the Plugin Directory', 'Sandboxed plugins in a reviewed Plugin Directory'], ...(version ? {softwareVersion: version} : {}), downloadUrl: SITE + '/download',
     installUrl: SITE + '/download', license: 'https://opensource.org/licenses/MIT', isAccessibleForFree: true,
     image: SITE + '/og.png?v=4', screenshot: SITE + '/og.png?v=4',
     offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD', availability: 'https://schema.org/InStock'},
     publisher: {'@id': SITE + '/#org'}, codeRepository: 'https://github.com/dgruhin-hrizn/dashledge'};
-  const home = {'@type': 'WebPage', '@id': SITE + '/#page', url: SITE + '/', name: 'Dashledge: Touch Dashboard for the CORSAIR XENEON EDGE on Mac',
+  const home = {'@type': 'WebPage', '@id': SITE + '/#page', url: SITE + '/', name: 'Dashledge: Touch Dashboard for the CORSAIR XENEON EDGE on Mac, Windows and Linux',
     isPartOf: {'@id': SITE + '/#website'}, about: [{'@id': SITE + '/#app'}, {'@id': SITE + '/#edge'}], inLanguage: 'en-US',
     primaryImageOfPage: {'@type': 'ImageObject', url: SITE + '/og.png?v=4', width: 1200, height: 630}};
   // The hardware the site is about (CORSAIR's product, described, not sold here).
@@ -502,9 +508,18 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     breadcrumb: {'@type': 'BreadcrumbList', itemListElement: [
       {'@type': 'ListItem', position: 1, name: 'Dashledge', item: SITE + '/'},
       {'@type': 'ListItem', position: 2, name: 'XENEON EDGE on Mac', item: SITE + '/xeneon-edge-mac'}]}};
+  const osGuide = (path, name, headline, description) => ({'@type': 'TechArticle', '@id': SITE + path + '#article', url: SITE + path,
+    headline, description, inLanguage: 'en-US', dateModified: today, image: [SITE + '/guide/edge-weather.jpg', SITE + '/og.png?v=4'],
+    author: {'@id': SITE + '/#org'}, publisher: {'@id': SITE + '/#org'}, about: [{'@id': SITE + '/#edge'}, {'@id': SITE + '/#app'}],
+    proficiencyLevel: 'Beginner', isPartOf: {'@id': SITE + '/#website'}, breadcrumb: crumbs(['Dashledge', '/'], [name, path])});
+  const windowsGuide = osGuide('/xeneon-edge-windows', 'XENEON EDGE on Windows', 'How to use the CORSAIR XENEON EDGE on Windows with Dashledge',
+    'Install Dashledge on Windows, get past SmartScreen, map the XENEON EDGE’s touch to its screen, keep the taskbar off it and fill it with widgets.');
+  const linuxGuide = osGuide('/xeneon-edge-linux', 'XENEON EDGE on Linux', 'How to use the CORSAIR XENEON EDGE on Linux with Dashledge',
+    'Install Dashledge on Linux as an AppImage or .deb, turn on direct touch with a udev rule, and set it up on Wayland or X11 with desktop pins.');
+  const OS_NAMES = {macos: 'macOS', windows: 'Windows', linux: 'Linux'};
   const plugin = l => ({'@type': 'SoftwareApplication', name: l.title, description: l.summary,
     url: `${SITE}/plugins#${encodeURIComponent(l.id)}`, applicationCategory: 'UtilitiesApplication',
-    applicationSubCategory: l.category || undefined, operatingSystem: 'macOS', softwareVersion: l.version,
+    applicationSubCategory: l.category || undefined, operatingSystem: (l.platforms?.length ? l.platforms.map(p => OS_NAMES[p] || p) : Object.values(OS_NAMES)).join(', '), softwareVersion: l.version,
     image: l.previews?.[0] ? SITE + l.previews[0] : undefined, isAccessibleForFree: true,
     offers: {'@type': 'Offer', price: '0', priceCurrency: 'USD'},
     author: l.firstParty ? {'@id': SITE + '/#org'} : {'@type': 'Person', name: byline(l), url: `https://github.com/${l.publisher}`},
@@ -543,7 +558,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
     about: [{'@id': SITE + '/#app'}], proficiencyLevel: 'Expert',
     breadcrumb: crumbs(['Dashledge', '/'], ['Docs', '/docs'], ...(p.path === '/docs' ? [] : [[DOCS[p.path].crumb, p.path]]))});
   const own = {'docs.html': [app, docArticle(PAGES.find(p => p.path === '/docs'))],
-    'docs/reference.html': [app, docArticle(PAGES.find(p => p.path === '/docs/reference'))], 'setup.html': [app, edge, setup], 'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
+    'docs/reference.html': [app, docArticle(PAGES.find(p => p.path === '/docs/reference'))], 'setup.html': [app, edge, setup], 'mac-system-monitor.html': [app, system], 'index.html': [app, home, edge, faq], 'xeneon-edge-mac.html': [app, edge, guide], 'xeneon-edge-windows.html': [app, edge, windowsGuide], 'xeneon-edge-linux.html': [app, edge, linuxGuide], 'xeneon-edge-touch-mac.html': [app, edge, touch],
     'xeneon-edge-mac-apps.html': [app, edge, apps], 'touch-monitor-mac.html': [app, edge, monitor], 'homelab-dashboard-mac.html': [app, homelab], 'mac-desktop-widgets.html': [app, desktop], 'docker-socket-proxy.html': [app, docker],
     'plugins.html': [market]};
   for (const p of PAGES) {
@@ -557,7 +572,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   // Only the first listing's preview loads up front; the rest wait until they're near the screen.
   const items = listings.map((l, n) => `<article class="mp-item" id="${esc(l.id)}"><div class="mp-shots"><div class="feature-device"><div class="feature-glass">${
     l.previews?.[0] ? `<img class="on" src="${esc(l.previews[0])}" alt="${esc(l.title)} on the Edge" width="2560" height="720"${n ? ' loading="lazy"' : ''} decoding="async">` : ''}</div></div></div>` +
-    `<div class="mp-info"><div class="mp-head"><div><h2>${esc(l.title)}</h2><span class="badge${l.firstParty ? ' first' : ''}">by ${esc(byline(l))}</span></div></div>` +
+    `<div class="mp-info"><div class="mp-head"><div><h2>${esc(l.title)}</h2><span class="badge${l.firstParty ? ' first' : ''}">by ${esc(byline(l))}</span>${l.platforms?.length ? ` <span class="badge os">${esc(l.platforms.map(p => OS_NAMES[p] === 'macOS' ? 'Mac' : OS_NAMES[p] || p).join(' and '))} only</span>` : ''}</div></div>` +
     `<p class="mp-sum">${esc(l.summary)}</p><p class="mp-how">Install it from <b>Settings › Widgets › Plugin Directory</b> in Dashledge.</p>` +
     (l.homepage ? `<a class="more dark" href="${esc(l.homepage)}">Source and docs</a>` : '') + `</div></article>`).join('');
   const mp = join(out, 'plugins.html');
@@ -565,7 +580,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   const groups = Object.entries(bundled.reduce((g, b) => ((g[b.category] ||= []).push(b), g), {}));
   const built = groups.map(([category, list]) => `<div class="mp-bgroup"><h3>${esc(category)}</h3><ul>${list.map(b =>
     `<li${b.demo ? '' : ' class="no-demo"'}>${b.icon ? `<img src="${esc(b.icon)}" width="44" height="44" alt="" loading="lazy">` : '<span class="ph"></span>'}` +
-    `<div><h4>${esc(b.title)}</h4><p>${esc(b.description)}</p>${b.demo ? `<a href="/?widget=${encodeURIComponent(b.kind)}#live">Try it in the demo</a>` : ''}</div></li>`).join('')}</ul></div>`).join('');
+    `<div><h4>${esc(b.title)}${b.mac ? ' <span class="badge os">Mac only</span>' : ''}</h4><p>${esc(b.description)}</p>${b.demo ? `<a href="/?widget=${encodeURIComponent(b.kind)}#live">Try it in the demo</a>` : ''}</div></li>`).join('')}</ul></div>`).join('');
   await writeFile(mp, (await readFile(mp, 'utf8'))
     .replace('<div class="mp-list" id="mp-list"></div>', `<div class="mp-list" id="mp-list">${items}</div>`)
     .replace('<div class="mp-bundled" id="mp-bundled"></div>', `<div class="mp-bundled" id="mp-bundled">${built}</div>`)
@@ -633,15 +648,17 @@ ${PAGES.map(p => {
   const APP = 'https://github.com/dgruhin-hrizn/dashledge';
   const llms = `# Dashledge
 
-> Dashledge is a free, open-source macOS app (MIT license) that turns the CORSAIR XENEON EDGE, a 2560 × 720 touchscreen, or another USB-C touch monitor into a touch dashboard for the Mac. It runs on Macs with Apple silicon (M1 or later)${version ? `; the current version is ${version}` : ''}. Download: ${SITE}/download
+> Dashledge is a free, open-source app (MIT license) for macOS, Windows and Linux that turns the CORSAIR XENEON EDGE, a 2560 × 720 touchscreen, or another USB-C touch monitor into a touch dashboard. It runs on Macs with Apple silicon (M1 or later) and on 64-bit Intel or AMD PCs with Windows or Linux; Windows on Arm runs the x64 build${version ? `. The current version is ${version}` : ''}. Downloads: Mac ${SITE}/download/mac, Windows ${SITE}/download/windows, Linux AppImage ${SITE}/download/linux, Linux .deb ${SITE}/download/deb
 
 Key facts:
 
-- Not made by or affiliated with CORSAIR. CORSAIR's iCUE for macOS doesn't support the XENEON EDGE; Dashledge is a Mac app that fills it instead.
-- macOS treats the EDGE as an extra display over USB-C (DisplayPort Alt Mode) or HDMI. Dashledge maps the EDGE's touch panel to its own screen (macOS asks once for Input Monitoring).
-- Built-in widgets: Spotify and Apple Music, CPU, GPU, memory, disk and network for the Mac (three looks: Family, Orbit, Console), weather, Mail and Calendar, Reminders, Shortcuts, stocks, AI plan limits, Parallels Desktop, and homelab servers (Unraid, Proxmox, Emby, ComfyUI).
-- Since version 0.26, any widget or page can also be pinned to the Mac's own desktop (Settings › Desktop): live and clickable, behind or above windows, with a different set on each Space (macOS Desktop). This works without a XENEON EDGE or any touchscreen.
-- Plugins come from the Plugin Directory, in Settings › Widgets › Plugin Directory. They run sandboxed, and their credentials stay encrypted on the Mac, added by the app, never seen by the plugin.
+- Not made by or affiliated with CORSAIR. CORSAIR's iCUE has EDGE widgets on Windows only and doesn't support the XENEON EDGE on macOS; Dashledge is an open-source alternative on all three systems.
+- Every system treats the EDGE as an extra display over USB-C (DisplayPort Alt Mode) or HDMI. On macOS, Dashledge maps the EDGE's touch panel to its own screen (macOS asks once for Input Monitoring). On Linux it takes the panel over the same way (the .deb installs a udev rule; with the AppImage, Settings shows a one-line command). On Windows the panel stays the system touchscreen, and Set up touch runs Windows' Digitizer Calibration Tool if taps land on another screen.
+- Setup guides: Mac ${SITE}/xeneon-edge-mac, Windows ${SITE}/xeneon-edge-windows, Linux ${SITE}/xeneon-edge-linux.
+- The Windows installer isn't code-signed yet: SmartScreen shows "Windows protected your PC"; choose More info, then Run anyway.
+- Built-in widgets: CPU, memory, disk and network (three looks: Family, Orbit, Console), weather, world clocks, a focus timer, a scratchpad, stocks, Slack, and homelab servers (Unraid, Proxmox, Emby, ComfyUI) on every system. Mac only: Apple Music, Spotify, Apple Photos, Mail & Calendar, Mac Shortcuts, Reminders, GPU, Power & thermal, Parallels Desktop and AI Plan Monitor.
+- Any widget or page can also be pinned to the desktop (Settings › Desktop): live and clickable, behind or above windows. On the Mac each Space can have its own set; on Windows and Linux there's one desktop (on Wayland, KDE Plasma, Sway and Hyprland need gtk-layer-shell). This works without a XENEON EDGE or any touchscreen.
+- Plugins come from the Plugin Directory, in Settings › Widgets › Plugin Directory. They run sandboxed, and their credentials stay encrypted on the computer, with the key in the macOS Keychain, Windows Credential Manager or the Linux Secret Service, added by the app, never seen by the plugin. A plugin that needs a Mac lists only macOS in its platforms.
 - A live demo of the real app runs in the browser at ${SITE}/#live.
 
 ## Pages
@@ -652,13 +669,13 @@ ${pages.filter(p => !p.source).map(line).join('\n')}
 
 ## Plugins in the Plugin Directory
 
-${listings.map(l => `- [${l.title}](${SITE}/plugins#${l.id}) (${l.firstParty ? 'by Dashledge' : 'by ' + (l.publisher || 'a third party')}, ${l.category || 'plugin'}): ${l.summary}`).join('\n')}
+${listings.map(l => `- [${l.title}](${SITE}/plugins#${l.id}) (${l.firstParty ? 'by Dashledge' : 'by ' + (l.publisher || 'a third party')}, ${l.category || 'plugin'}${l.platforms?.length ? ', runs on ' + l.platforms.join(' and ') + ' only' : ''}): ${l.summary}`).join('\n')}
 
 ## Widgets that come with Dashledge
 
 No install needed; add them in Settings › Widgets.
 
-${bundled.map(b => `- ${b.title} (${b.category}): ${b.description}`).join('\n')}
+${bundled.map(b => `- ${b.title} (${b.category}${b.mac ? ', Mac only' : ''}): ${b.description}`).join('\n')}
 
 ## Build a plugin
 

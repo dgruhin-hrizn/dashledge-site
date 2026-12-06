@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CORSAIR XENEON EDGE on Linux: Touch Dashboard and Widgets · Dashledge</title>
+  <meta name="description" content="Yes, the CORSAIR XENEON EDGE works on Linux. Set it up with Dashledge, a free, open-source touch dashboard: AppImage or .deb, direct touch with a udev rule, Wayland and X11, KDE, GNOME and Sway, keyring, desktop pins and fixes.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://dashledge.com/xeneon-edge-linux">
+  <meta name="author" content="Dashledge">
+  <meta name="application-name" content="Dashledge">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="Dashledge">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dashledge.com/xeneon-edge-linux">
+  <meta property="og:title" content="Use the CORSAIR XENEON EDGE on Linux with Dashledge">
+  <meta property="og:description" content="AppImage or .deb, direct touch on Wayland and X11, the keyring, desktop pins with layer shell, and pages of widgets for your machine and your homelab. Free and open source.">
+  <meta property="og:image" content="https://dashledge.com/og.png?v=4">
+  <meta property="og:image:secure_url" content="https://dashledge.com/og.png?v=4">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dashledge on the CORSAIR XENEON EDGE: weather, system stats, and mail with the calendar.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Use the CORSAIR XENEON EDGE on Linux with Dashledge">
+  <meta name="twitter:description" content="AppImage or .deb, direct touch on Wayland and X11, desktop pins, and pages of widgets for your machine and your homelab. Free and open source.">
+  <meta name="twitter:image" content="https://dashledge.com/og.png?v=4">
+  <meta name="twitter:image:alt" content="Dashledge on the CORSAIR XENEON EDGE: weather, system stats, and mail with the calendar.">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/brand/dashledge-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preload" href="/fonts/fonts.css" as="style">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <!-- build:jsonld -->
+  <script type="module" src="/guide.js"></script>
+  <script type="module" src="/nav.js"></script>
+</head>
+<body class="guide-page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Dashledge home">
+      <img src="/brand/dashledge-icon.svg" width="36" height="36" alt="">
+      <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg>
+    </button>
+    <!-- build:nav -->
+  </header>
+
+  <main>
+    <article class="guide" aria-labelledby="guide-title">
+      <header class="guide-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dashledge</a> › <span aria-current="page">XENEON EDGE on Linux</span></nav>
+        <div class="guide-head">
+          <h1 id="guide-title">Use the CORSAIR XENEON EDGE on&nbsp;<span class="ledge">Linux.</span></h1>
+          <div>
+            <p class="lede"><b>Yes, the XENEON EDGE works on Linux.</b> Your desktop shows the 14.5-inch, 2560 by 720 touchscreen as another display. Dashledge, free and open source, fills it with pages of live widgets you swipe between, and takes its touch panel over so taps land on the EDGE whatever your desktop does with it. Here’s how to install it, give it the touch panel, and get the most from Wayland and X11.</p>
+            <ul class="facts-row" aria-label="Before you start">
+              <li><b>10</b><span>minutes</span></li>
+              <li><b>x86-64</b><span>AppImage or .deb</span></li>
+              <li><b>$0</b><span>open source</span></li>
+            </ul>
+          </div>
+        </div>
+        <figure class="guide-shot">
+          <div class="feature-device"><div class="feature-glass"><img class="on" src="/guide/edge-weather.jpg" width="2560" height="720" alt="Dashledge on the CORSAIR XENEON EDGE showing the weather with an hourly forecast and a seven-day outlook" fetchpriority="high"></div></div>
+          <figcaption>Where you’ll end up: the Weather page on the EDGE. <a href="/?widget=weather">Try it live</a></figcaption>
+        </figure>
+      </header>
+
+      <section class="works" id="what-works" aria-labelledby="works-title">
+        <h2 id="works-title">What you get on Linux</h2>
+        <div class="compare-wrap">
+          <table class="compare">
+            <thead><tr><th scope="col">XENEON EDGE on Linux</th><th scope="col">Linux on its own</th><th scope="col">With Dashledge</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Picture, 2560 × 720</th><td class="yes">Yes, over USB-C or HDMI</td><td class="yes">Yes, full screen on the EDGE</td></tr>
+              <tr><th scope="row">Touch that lands on the EDGE</th><td>Depends on your desktop’s touch mapping</td><td class="yes">Yes: direct touch, read from the panel itself</td></tr>
+              <tr><th scope="row">Pages of widgets you swipe between</th><td class="no">No</td><td class="yes">Yes: system stats, weather, clocks, markets, Slack, homelab</td></tr>
+              <tr><th scope="row">Homelab and media servers</th><td class="no">No</td><td class="yes">Unraid, Proxmox, Emby, ComfyUI and Plugin Directory plugins</td></tr>
+              <tr><th scope="row">Widgets on the desktop</th><td class="no">No</td><td class="yes">Yes, desktop pins, with layer shell on KDE, Sway and Hyprland</td></tr>
+              <tr><th scope="row">Price</th><td>—</td><td class="yes">Free, open source (MIT)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta">CORSAIR’s iCUE software, with its EDGE widgets, is for Windows. Dashledge is an independent, open-source alternative that runs on Linux too. Also on <a href="/xeneon-edge-mac">Mac</a> and <a href="/xeneon-edge-windows">Windows</a>.</p>
+      </section>
+
+      <div class="guide-layout">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol>
+            <li><a href="#connect">Connect it</a></li>
+            <li><a href="#install">Install Dashledge</a></li>
+            <li><a href="#on-the-edge">Put it on the EDGE</a></li>
+            <li><a href="#touch">Turn on direct touch</a></li>
+            <li><a href="#pages">Build your pages</a></li>
+            <li><a href="#pins">Pin widgets to the desktop</a></li>
+            <li><a href="#other-monitors">Another touch monitor</a></li>
+          </ol>
+          <ul>
+            <li><a href="#good-to-know">Updates, data and keys</a></li>
+            <li><a href="#mac-only">What’s Mac only</a></li>
+            <li><a href="#fixes">Troubleshooting</a></li>
+            <li><a href="#questions">Questions</a></li>
+          </ul>
+          <a class="button toc-get" data-download="linux" href="/download/linux">Download for Linux</a>
+        </nav>
+
+        <div class="guide-main">
+          <section class="chapter" id="connect" aria-labelledby="connect-title">
+            <p class="chapter-num" aria-hidden="true">01</p>
+            <h2 id="connect-title">Connect it to your computer</h2>
+            <ol class="steps">
+              <li><b>Plug in the picture.</b> Use a USB-C cable to a port that carries video (DisplayPort Alt Mode), or use HDMI. Your desktop shows the EDGE as another display.</li>
+              <li><b>Plug in touch.</b> The touch panel connects over USB. A single USB-C connection carries it with the picture. With HDMI, connect the USB-C cable as well.</li>
+              <li><b>Arrange it.</b> In your desktop’s display settings, such as <b>System Settings › Display &amp; Monitor</b> on KDE Plasma or <b>Settings › Displays</b> on GNOME, keep the EDGE as an extended display at 2560 by 720 in landscape, below your main display.</li>
+            </ol>
+          </section>
+
+          <section class="chapter" id="install" aria-labelledby="install-title">
+            <p class="chapter-num" aria-hidden="true">02</p>
+            <h2 id="install-title">Install Dashledge</h2>
+            <p class="chapter-lede">Each release has an AppImage, which runs on most 64-bit distributions, and a <code>.deb</code> for Debian, Ubuntu and their relatives. Both are on the <a href="https://github.com/dgruhin-hrizn/dashledge/releases/latest">latest release</a> page.</p>
+            <h3>The .deb (Debian, Ubuntu, Pop!_OS, Mint)</h3>
+            <p><a data-download="deb" href="/download/deb">Download the .deb</a>, then install it with apt. It also installs the udev rule that gives you the EDGE’s touch panel.</p>
+            <div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install ./Dashledge-v&lt;version&gt;-linux-x64.deb</code></pre></div>
+            <h3>The AppImage (any distribution)</h3>
+            <p><a data-download="linux" href="/download/linux">Download the AppImage</a>, make it executable and run it.</p>
+            <div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>chmod +x Dashledge-v&lt;version&gt;-linux-x64.AppImage
+./Dashledge-v&lt;version&gt;-linux-x64.AppImage</code></pre></div>
+            <aside class="tip"><b>Check the download.</b> Each file has a <code>.sha256</code> file beside it. Keep them in the same folder and run <code>sha256sum -c Dashledge-v&lt;version&gt;-linux-x64.AppImage.sha256</code>, or the same with the <code>.deb</code>’s file.</aside>
+            <aside class="tip"><b>The keyring.</b> Saved connections need the Secret Service, which GNOME Keyring and KWallet provide. It holds the key to Dashledge’s encrypted vault. If the keyring isn’t running or declines access, start it and choose <b>Unlock connections</b> in <b>Settings › Connections</b>.</aside>
+          </section>
+
+          <section class="chapter" id="on-the-edge" aria-labelledby="edge-title">
+            <p class="chapter-num" aria-hidden="true">03</p>
+            <h2 id="edge-title">Put it on the EDGE</h2>
+            <ol class="steps">
+              <li><b>Open Display &amp; touch.</b> Click the Dashledge icon in the system tray to open Settings, then open <b>This computer › Display &amp; touch</b>. It shows a map of your displays.</li>
+              <li><b>Turn on Show on the Edge.</b> Turn on the switch beside the map. If Dashledge picks another screen, click the EDGE on the map or choose it under <b>Display</b>.</li>
+              <li><b>Full screen, over the panel.</b> Dashledge fills the EDGE full screen, which should cover your desktop’s panel there. On Wayland too, Dashledge names the display and your desktop puts the window on it.</li>
+            </ol>
+            <aside class="tip"><b>No EDGE yet?</b> <b>Show Window Preview</b> runs the same dashboard in a resizable window on any screen.</aside>
+          </section>
+
+          <section class="chapter" id="touch" aria-labelledby="touch-title">
+            <p class="chapter-num" aria-hidden="true">04</p>
+            <h2 id="touch-title">Turn on direct touch</h2>
+            <p class="chapter-lede">Direct touch works as it does on the Mac. Dashledge takes the touch panel over, so taps go to its window wherever your desktop would have mapped the panel, and nothing else sees them. Reading the panel needs access to its input device.</p>
+            <ol class="steps">
+              <li><b>Give Dashledge the panel.</b> The <code>.deb</code> installs a udev rule that gives the signed-in user access to the EDGE’s panel. With the AppImage, or another panel, <b>Display &amp; touch</b> shows a one-line command that installs the same rule. Run it once, and Dashledge picks the panel up within a few seconds.</li>
+              <li><b>Turn on direct touch</b> in <b>Display &amp; touch</b>.</li>
+              <li><b>Test it.</b> <b>Test touch</b> puts a circle on the EDGE. Tap it, and Settings shows where your tap landed.</li>
+            </ol>
+            <figure class="diagram">
+              <svg viewBox="0 0 720 210" role="img" aria-labelledby="dg3">
+                <title id="dg3">Test touch puts a circle on the XENEON EDGE for you to tap.</title>
+                <rect x="20" y="20" width="680" height="170" rx="16" class="dg-bezel"/>
+                <rect x="34" y="34" width="652" height="142" rx="6" class="dg-glass"/>
+                <circle cx="452" cy="104" r="44" class="dg-ring"/>
+                <circle cx="452" cy="104" r="22" class="dg-ring strong"/>
+                <path d="M452 72 v64 M420 104 h64" class="dg-cross"/>
+                <text x="70" y="96" class="dg-label light start">Test touch</text>
+                <text x="70" y="124" class="dg-note light start">Tap it to see where your touch lands.</text>
+              </svg>
+            </figure>
+            <aside class="tip"><b>Want the panel back?</b> Turn direct touch off and the panel goes back to your desktop, which maps it to its screen. On X11, <code>xinput map-to-output</code> ties a touch panel to a screen by hand.</aside>
+          </section>
+
+          <section class="chapter" id="pages" aria-labelledby="pages-title">
+            <p class="chapter-num" aria-hidden="true">05</p>
+            <h2 id="pages-title">Give it something to show</h2>
+            <div class="mini-presets" aria-hidden="true">
+              <div class="preset p-one"><i class="lit"></i></div>
+              <div class="preset p-featured"><i class="lit"></i><i></i><i></i></div>
+              <div class="preset p-six"><i></i><i class="lit"></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <ol class="steps">
+              <li><b>Add a page.</b> In Settings, open the <b>Edge</b> tab and choose <b>+ Add page</b>, then a <b>Shape</b>: one widget across the whole screen, or a split into up to six sections. Drag widgets from the tray onto the sections. The EDGE updates live as you edit, and <b>Undo</b> steps back.</li>
+              <li><b>Pick widgets.</b> CPU, memory, disk and network for this machine, storage volumes and network interfaces, weather, world clocks, a focus timer, a scratchpad, Market Watch and Slack, plus servers such as Unraid, Proxmox, Emby and ComfyUI. More are in the <a href="/plugins">Plugin Directory</a>: Home Assistant, Frigate, Sonarr, Radarr, Tautulli and more.</li>
+              <li><b>Get around.</b> Swipe sideways to change pages. Swipe up from the bottom middle, tap the middle of the left edge or press <b>Alt+P</b> for the page selector. Its <b>Edit on this computer</b> opens the current page in Settings, and a widget’s gear edits that one placement.</li>
+            </ol>
+            <aside class="tip"><b>Running a homelab?</b> The <a href="/homelab-dashboard-mac">homelab dashboard guide</a> and the <a href="/docker-socket-proxy">Docker socket proxy</a> guide work the same from Linux.</aside>
+          </section>
+
+          <section class="chapter" id="pins" aria-labelledby="pins-title">
+            <p class="chapter-num" aria-hidden="true">06</p>
+            <h2 id="pins-title">Pin widgets to your desktop</h2>
+            <p class="chapter-lede">Any widget, or a whole page, can also sit on your desktop. In <b>Settings › Edge</b>, choose <b>Pin to desktop…</b> for a page or a widget, or open <b>Settings › Desktop</b>, which has one column, <b>Your desktop</b>. A pin keeps working when the EDGE is off.</p>
+            <h3>On X11</h3>
+            <p>Move a pin by dragging the bar at its top, which shows while the pointer is over it, and drag an edge to resize it. Pins sit behind your windows, or above them with <b>Show above windows</b> in a pin’s <b>⋯</b> menu. They stay out of the taskbar and Alt+Tab, and show on every workspace.</p>
+            <h3>On Wayland with layer shell: KDE Plasma, Sway, Hyprland</h3>
+            <p>Wayland doesn’t let ordinary windows place themselves or stay behind others. On desktops that offer layer shell, install gtk-layer-shell and pins sit on the desktop the way panels do: behind or above windows, where you left them, and expected on every workspace. Move them by the bar at the top and resize them from the bottom-right corner.</p>
+            <div class="code-block"><div class="code-head"><span>Debian and Ubuntu</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install libgtk-layer-shell0</code></pre></div>
+            <div class="code-block"><div class="code-head"><span>Fedora</span><button class="copy" type="button">Copy</button></div><pre><code>sudo dnf install gtk-layer-shell</code></pre></div>
+            <div class="code-block"><div class="code-head"><span>Arch</span><button class="copy" type="button">Copy</button></div><pre><code>sudo pacman -S gtk-layer-shell</code></pre></div>
+            <h3>On GNOME</h3>
+            <p>GNOME doesn’t offer layer shell, so pins sit among your other windows, and each one opens where Wayland puts it. The same goes for any Wayland desktop without gtk-layer-shell installed.</p>
+          </section>
+
+          <section class="chapter" id="other-monitors" aria-labelledby="other-monitors-title">
+            <p class="chapter-num" aria-hidden="true">07</p>
+            <h2 id="other-monitors-title">Use another touch monitor</h2>
+            <p class="chapter-lede">No EDGE? Dashledge can drive another touch monitor, such as a portable USB-C touchscreen, if its touch panel connects over USB as a standard touchscreen. Linux takes its panel over the same way as the EDGE’s. <a href="/touch-monitor-mac">More on touch monitors</a></p>
+            <ol class="steps">
+              <li><b>Connect it like the EDGE</b> and extend your desktop onto it.</li>
+              <li><b>Choose its screen</b> under <b>Display</b> in <b>Settings › This computer › Display &amp; touch</b>, and its panel under <b>Touch › Touchscreen</b>.</li>
+              <li><b>Run the command</b> that <b>Display &amp; touch</b> shows for it once, then turn on direct touch and use <b>Test touch</b>.</li>
+            </ol>
+            <aside class="tip"><b>Why isn’t it picked automatically?</b> <b>Automatic</b> means the EDGE’s own panel only. Taking a panel over takes it away from your desktop, so Dashledge never takes another touchscreen unless you choose it.</aside>
+          </section>
+        </div>
+      </div>
+
+      <section class="glance" id="good-to-know" aria-labelledby="specs-title">
+        <h2 id="specs-title">Good to know</h2>
+        <dl class="glance-grid">
+          <div><dt>Computers</dt><dd><b>x86-64</b><span>64-bit Intel or AMD, as an AppImage or a .deb</span></dd></div>
+          <div><dt>Touch</dt><dd><b>Direct</b><span>Read from the panel, with a udev rule for access</span></dd></div>
+          <div><dt>Saved keys</dt><dd><b>Secret Service</b><span>GNOME Keyring or KWallet holds the key to the encrypted vault</span></dd></div>
+          <div><dt>Updates</dt><dd><b>Offered</b><span>Dashledge checks for new versions and opens the release page with the new package</span></dd></div>
+          <div><dt>Your data</dt><dd><b>Local</b><span><code>~/.local/share/dev.edgeworkbench.desktop</code>: plugins and the encrypted vault</span></dd></div>
+          <div><dt>Price</dt><dd><b>Free</b><span>Open source under the MIT license</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="works" id="mac-only" aria-labelledby="mac-only-title">
+        <h2 id="mac-only-title">What stays on the Mac</h2>
+        <p>Most widgets and every plugin that doesn’t ask for a Mac run on Linux. These need macOS itself, so Linux doesn’t offer them: <b>Apple Music</b>, <b>Spotify</b>, <b>Apple Photos</b>, <b>Mail &amp; Calendar</b>, <b>Mac Shortcuts</b>, <b>Reminders</b>, <b>GPU</b>, <b>Power &amp; thermal</b>, <b>Parallels</b> and <b>AI Plan Monitor</b>. Voice, macOS permissions and the Dock card are Mac only too. In the <a href="/plugins">Plugin Directory</a>, a plugin that needs a Mac says so.</p>
+      </section>
+
+      <section class="faq guide-faq" id="fixes" aria-labelledby="fixes-title">
+        <div class="faq-head">
+          <h2 id="fixes-title">Troubleshooting on Linux</h2>
+          <p>The fixes for what trips people up first.</p>
+        </div>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>Touch doesn’t reach Dashledge</h3>
+            <p>Dashledge can’t open the panel’s input device yet. With the AppImage, run the one-line command <b>Display &amp; touch</b> shows, which installs the udev rule. Dashledge picks the panel up within a few seconds.</p>
+          </div>
+          <div class="qa">
+            <h3>Saved connections are locked</h3>
+            <p>The keyring isn’t running or declined access. Start GNOME Keyring or KWallet, then choose <b>Unlock connections</b> in <b>Settings › Connections</b>.</p>
+          </div>
+          <div class="qa">
+            <h3>Desktop pins float among my windows on Wayland</h3>
+            <p>Your desktop doesn’t offer layer shell, or gtk-layer-shell isn’t installed. On KDE Plasma, Sway or Hyprland, install it (<code>libgtk-layer-shell0</code> on Debian and Ubuntu, <code>gtk-layer-shell</code> on Fedora and Arch). GNOME doesn’t offer layer shell.</p>
+          </div>
+          <div class="qa">
+            <h3>Dashledge is on the wrong screen</h3>
+            <p>Click the EDGE on the map in <b>Display &amp; touch</b>, or choose it under <b>Display</b>. Check that your desktop extends onto the EDGE rather than mirroring it.</p>
+          </div>
+          <div class="qa">
+            <h3>I turned direct touch off and taps go to the wrong screen</h3>
+            <p>Your desktop maps the panel now. Set the touchscreen’s screen in your desktop’s settings, or on X11 run <code>xinput map-to-output</code> with the panel and the EDGE’s output.</p>
+          </div>
+          <div class="qa">
+            <h3>A widget I use on my Mac is missing</h3>
+            <p>Widgets that need macOS, such as Apple Music, Reminders and Mac Shortcuts, aren’t offered on Linux. See <a href="#mac-only">What stays on the Mac</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq guide-faq" id="questions" aria-labelledby="questions-title">
+        <div class="faq-head">
+          <h2 id="questions-title">XENEON EDGE and Linux, answered.</h2>
+          <p>The questions people ask before and after installing.</p>
+        </div>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>Does the CORSAIR XENEON EDGE work on Linux?</h3>
+            <p>Yes. Linux shows it as another 2560 by 720 display over USB-C with DisplayPort Alt Mode, or over HDMI. Dashledge adds direct touch that lands on the EDGE and pages of widgets, for free.</p>
+          </div>
+          <div class="qa">
+            <h3>Does Dashledge work on Wayland?</h3>
+            <p>Yes, and on X11. On Wayland, Dashledge names the EDGE and your desktop puts the window on it. Desktop pins sit on the desktop with layer shell on KDE Plasma, Sway and Hyprland, and among your windows on GNOME.</p>
+          </div>
+          <div class="qa">
+            <h3>Which distributions does it run on?</h3>
+            <p>The AppImage runs on 64-bit Intel and AMD distributions, and the <code>.deb</code> installs on Debian, Ubuntu and their relatives.</p>
+          </div>
+          <div class="qa">
+            <h3>Do I need a driver for touch?</h3>
+            <p>No. Dashledge reads the panel itself. It needs access to the panel’s input device, which the <code>.deb</code>’s udev rule gives, or the one-line command in <b>Display &amp; touch</b> with the AppImage.</p>
+          </div>
+          <div class="qa">
+            <h3>Where are my credentials stored?</h3>
+            <p>In an encrypted vault whose key is in the Secret Service, from GNOME Keyring or KWallet. Dashledge adds credentials to requests on the connection’s own address, so widget views and plugin code never see them.</p>
+          </div>
+          <div class="qa">
+            <h3>How do I update Dashledge on Linux?</h3>
+            <p>With <b>Check for Dashledge updates automatically</b> on, Dashledge checks at launch and every 24 hours. When a newer version is out it offers it, and installing it opens the release page, where you download the new AppImage or <code>.deb</code>.</p>
+          </div>
+          <div class="qa">
+            <h3>Is there an iCUE for Linux?</h3>
+            <p>CORSAIR’s iCUE, with its EDGE widgets, is for Windows. Dashledge is an independent, open-source app that puts widgets on the EDGE on Linux. It doesn’t control lighting, fans or other CORSAIR devices.</p>
+          </div>
+          <div class="qa">
+            <h3>Is Dashledge made by CORSAIR?</h3>
+            <p>No. Dashledge is an independent project, not affiliated with or endorsed by CORSAIR.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="buy" id="buy" aria-labelledby="buy-title">
+        <div>
+          <h2 id="buy-title">Don’t have one yet?</h2>
+          <p>The XENEON EDGE is CORSAIR’s product. See it on <a href="https://www.corsair.com/us/en/p/monitors/cc-9011306-ww/xeneon-edge-14-5-lcd-touchscreen-cc-9011306-ww">CORSAIR’s site</a>, or find it at these retailers.</p>
+        </div>
+        <div>
+          <ul class="stores">
+            <li><a href="https://www.corsair.com/us/en/p/monitors/cc-9011306-ww/xeneon-edge-14-5-lcd-touchscreen-cc-9011306-ww">CORSAIR</a></li>
+            <li><a href="https://www.amazon.com/s?k=corsair+xeneon+edge">Amazon</a></li>
+            <li><a href="https://www.microcenter.com/search/search_results.aspx?Ntt=corsair+xeneon+edge">Micro Center</a></li>
+            <li><a href="https://www.bestbuy.com/site/searchpage.jsp?st=corsair+xeneon+edge">Best Buy</a></li>
+            <li><a href="https://www.newegg.com/p/pl?d=corsair+xeneon+edge">Newegg</a></li>
+            <li><a href="https://www.bhphotovideo.com/c/search?q=corsair%20xeneon%20edge">B&amp;H</a></li>
+          </ul>
+          <p class="meta">Dashledge isn’t a seller and earns nothing from these links. Prices and stock are the stores’ own.</p>
+        </div>
+      </section>
+    </article>
+
+    <section class="get" aria-labelledby="get-title">
+      <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
+      <h2 id="get-title"><a data-download="linux" href="/download/linux">Download for&nbsp;Linux</a></h2>
+      <p>Free and open source. Needs a 64-bit Intel or AMD computer, and works with the XENEON EDGE or another USB touch monitor. Questions? See the <a href="/#faq">FAQ</a> or <a href="https://github.com/dgruhin-hrizn/dashledge/issues">ask on GitHub</a>.</p>
+      <p class="get-alts"><a class="get-alt" data-download="deb" href="/download/deb">Linux (.deb)</a> <a class="get-alt" data-download="mac" href="/download">Mac</a> <a class="get-alt" data-download="windows" href="/download/windows">Windows</a></p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR. CORSAIR, iCUE and XENEON EDGE are trademarks of CORSAIR. Linux is a registered trademark of Linus Torvalds.</p>
+    <p><a href="/">Home</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-windows">XENEON EDGE on Windows</a> · <a href="/plugins">Plugin Directory</a> · <a href="/setup">Set up Dashledge</a> · <a href="/homelab-dashboard-mac">Homelab dashboard</a> · <a href="/docker-socket-proxy">Docker socket proxy</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a> · <a href="https://github.com/dgruhin-hrizn/dashledge/releases">Releases</a></p>
+  </footer>
+</body>
+</html>

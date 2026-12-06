@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CORSAIR XENEON EDGE on Windows: Free Widgets and Touch Dashboard · Dashledge</title>
+  <meta name="description" content="Set up the CORSAIR XENEON EDGE on Windows 64-bit with Dashledge, a free, open-source touch dashboard and iCUE alternative: install, SmartScreen, touch mapping, the taskbar, widgets, desktop pins and fixes.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://dashledge.com/xeneon-edge-windows">
+  <meta name="author" content="Dashledge">
+  <meta name="application-name" content="Dashledge">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="Dashledge">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://dashledge.com/xeneon-edge-windows">
+  <meta property="og:title" content="Use the CORSAIR XENEON EDGE on Windows with Dashledge">
+  <meta property="og:description" content="Install it, get past SmartScreen, map touch to the EDGE, keep the taskbar off it, and fill it with widgets for your PC, your day and your homelab. Free and open source.">
+  <meta property="og:image" content="https://dashledge.com/og.png?v=4">
+  <meta property="og:image:secure_url" content="https://dashledge.com/og.png?v=4">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dashledge on the CORSAIR XENEON EDGE: weather, system stats, and mail with the calendar.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Use the CORSAIR XENEON EDGE on Windows with Dashledge">
+  <meta name="twitter:description" content="Install it, get past SmartScreen, map touch to the EDGE, keep the taskbar off it, and fill it with widgets. Free and open source.">
+  <meta name="twitter:image" content="https://dashledge.com/og.png?v=4">
+  <meta name="twitter:image:alt" content="Dashledge on the CORSAIR XENEON EDGE: weather, system stats, and mail with the calendar.">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/brand/dashledge-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preload" href="/fonts/fonts.css" as="style">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <!-- build:jsonld -->
+  <script type="module" src="/guide.js"></script>
+  <script type="module" src="/nav.js"></script>
+</head>
+<body class="guide-page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Dashledge home">
+      <img src="/brand/dashledge-icon.svg" width="36" height="36" alt="">
+      <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg>
+    </button>
+    <!-- build:nav -->
+  </header>
+
+  <main>
+    <article class="guide" aria-labelledby="guide-title">
+      <header class="guide-hero">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Dashledge</a> › <span aria-current="page">XENEON EDGE on Windows</span></nav>
+        <div class="guide-head">
+          <h1 id="guide-title">Use the CORSAIR XENEON EDGE on&nbsp;<span class="ledge">Windows.</span></h1>
+          <div>
+            <p class="lede"><b>Dashledge runs on Windows, free.</b> It turns the 14.5-inch, 2560 by 720 touchscreen into pages of live widgets you swipe between: your PC’s CPU, memory, disk and network, the weather, your servers, cameras and media, and plugins from the <a href="/plugins">Plugin Directory</a>. Here’s how to install it, get past SmartScreen, send touch to the EDGE and keep the taskbar off it.</p>
+            <ul class="facts-row" aria-label="Before you start">
+              <li><b>10</b><span>minutes</span></li>
+              <li><b>x64</b><span>64-bit Intel or AMD</span></li>
+              <li><b>$0</b><span>open source</span></li>
+            </ul>
+          </div>
+        </div>
+        <figure class="guide-shot">
+          <div class="feature-device"><div class="feature-glass"><img class="on" src="/guide/edge-weather.jpg" width="2560" height="720" alt="Dashledge on the CORSAIR XENEON EDGE showing the weather with an hourly forecast and a seven-day outlook" fetchpriority="high"></div></div>
+          <figcaption>Where you’ll end up: the Weather page on the EDGE. <a href="/?widget=weather">Try it live</a></figcaption>
+        </figure>
+      </header>
+
+      <section class="works" id="what-works" aria-labelledby="works-title">
+        <h2 id="works-title">What you get on Windows</h2>
+        <div class="compare-wrap">
+          <table class="compare">
+            <thead><tr><th scope="col">XENEON EDGE on Windows</th><th scope="col">Windows on its own</th><th scope="col">With Dashledge</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Picture, 2560 × 720</th><td class="yes">Yes, over USB-C or HDMI</td><td class="yes">Yes, full screen on the EDGE</td></tr>
+              <tr><th scope="row">Touch on the EDGE</th><td class="yes">Yes, as the system touchscreen</td><td class="yes">Yes, with <b>Set up touch</b> if taps land on another screen</td></tr>
+              <tr><th scope="row">Pages of widgets you swipe between</th><td class="no">No</td><td class="yes">Yes: system stats, weather, clocks, markets, Slack, homelab</td></tr>
+              <tr><th scope="row">Homelab and media servers</th><td class="no">No</td><td class="yes">Unraid, Proxmox, Emby, ComfyUI and Plugin Directory plugins</td></tr>
+              <tr><th scope="row">Widgets on the desktop, behind windows</th><td class="no">No</td><td class="yes">Yes, desktop pins</td></tr>
+              <tr><th scope="row">Price</th><td>—</td><td class="yes">Free, open source (MIT)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="meta">CORSAIR’s own iCUE software has widgets for the EDGE on Windows. Dashledge is an independent, open-source alternative you can run instead, with plugins for the servers and services in your home. Also on <a href="/xeneon-edge-mac">Mac</a> and <a href="/xeneon-edge-linux">Linux</a>.</p>
+      </section>
+
+      <div class="guide-layout">
+        <nav class="toc" aria-label="On this page">
+          <p class="toc-label">On this page</p>
+          <ol>
+            <li><a href="#connect">Connect it</a></li>
+            <li><a href="#install">Install Dashledge</a></li>
+            <li><a href="#on-the-edge">Put it on the EDGE</a></li>
+            <li><a href="#touch">Make touch land on the EDGE</a></li>
+            <li><a href="#pages">Build your pages</a></li>
+            <li><a href="#pins">Pin widgets to the desktop</a></li>
+            <li><a href="#other-monitors">Another touch monitor</a></li>
+          </ol>
+          <ul>
+            <li><a href="#good-to-know">Updates, data and keys</a></li>
+            <li><a href="#mac-only">What’s Mac only</a></li>
+            <li><a href="#fixes">Troubleshooting</a></li>
+            <li><a href="#questions">Questions</a></li>
+          </ul>
+          <a class="button toc-get" data-download="windows" href="/download/windows">Download for Windows</a>
+        </nav>
+
+        <div class="guide-main">
+          <section class="chapter" id="connect" aria-labelledby="connect-title">
+            <p class="chapter-num" aria-hidden="true">01</p>
+            <h2 id="connect-title">Connect it to your PC</h2>
+            <figure class="diagram">
+              <svg viewBox="0 0 720 260" role="img" aria-labelledby="dg1">
+                <title id="dg1">A PC connects to the XENEON EDGE by one USB-C cable for picture and touch, or by HDMI plus USB-C.</title>
+                <g class="dg-ink">
+                  <rect x="40" y="30" width="150" height="190" rx="10"/>
+                  <rect x="58" y="52" width="114" height="10" rx="3" class="dg-screen"/>
+                  <rect x="58" y="72" width="114" height="10" rx="3" class="dg-screen"/>
+                  <circle cx="115" cy="180" r="14" class="dg-screen"/>
+                </g>
+                <text x="115" y="246" class="dg-label">Your PC</text>
+                <g class="dg-ink">
+                  <rect x="440" y="96" width="256" height="78" rx="9"/>
+                  <rect x="448" y="104" width="240" height="62" rx="3" class="dg-screen"/>
+                  <rect x="552" y="174" width="32" height="18" rx="2"/>
+                  <rect x="520" y="192" width="96" height="6" rx="3"/>
+                </g>
+                <text x="568" y="226" class="dg-label">XENEON EDGE</text>
+                <path class="dg-cable" d="M192 130 C 300 130, 340 120, 438 120"/>
+                <text x="318" y="104" class="dg-note">USB-C · picture + touch</text>
+                <path class="dg-cable alt" d="M192 160 C 300 172, 350 160, 438 156"/>
+                <text x="318" y="196" class="dg-note alt">or HDMI + USB-C for touch</text>
+              </svg>
+            </figure>
+            <ol class="steps">
+              <li><b>Plug in the picture.</b> Use a USB-C cable to a port that carries video (DisplayPort Alt Mode), or use HDMI. Windows shows the EDGE as another display.</li>
+              <li><b>Plug in touch.</b> The touch panel connects over USB. A single USB-C connection carries it with the picture. With HDMI, connect the USB-C cable as well.</li>
+              <li><b>Extend, don’t duplicate.</b> In <b>Settings › System › Display</b>, choose <b>Extend these displays</b>, keep the EDGE at 2560 by 720 in landscape, and drag it under your main display, where it sits on your desk.</li>
+            </ol>
+          </section>
+
+          <section class="chapter" id="install" aria-labelledby="install-title">
+            <p class="chapter-num" aria-hidden="true">02</p>
+            <h2 id="install-title">Install Dashledge</h2>
+            <ol class="steps">
+              <li><b>Download the installer.</b> <a data-download="windows" href="/download/windows">Download for Windows</a> gets <code>Dashledge-v&lt;version&gt;-windows-x64-setup.exe</code> from the <a href="https://github.com/dgruhin-hrizn/dashledge/releases/latest">latest release</a>. It runs on 64-bit Intel and AMD PCs, and Windows on Arm runs it too.</li>
+              <li><b>Run it, past SmartScreen.</b> The installer isn’t code-signed yet, so the first time Windows says <b>Windows protected your PC</b>. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
+              <li><b>Find it in the tray.</b> Dashledge lives in the system tray, by the clock. Click its icon to open Settings.</li>
+            </ol>
+            <aside class="tip"><b>Smart App Control on?</b> On a PC with <b>Smart App Control</b> turned on, Windows blocks unsigned apps without offering <b>Run anyway</b>, so the installer won’t start until the installer is signed or Smart App Control is off.</aside>
+            <aside class="tip"><b>Check the download.</b> Each file has a <code>.sha256</code> file beside it on the release page. In PowerShell, run <code>Get-FileHash Dashledge-v&lt;version&gt;-windows-x64-setup.exe</code> and compare the hash with the one in the <code>.sha256</code> file.</aside>
+          </section>
+
+          <section class="chapter" id="on-the-edge" aria-labelledby="edge-title">
+            <p class="chapter-num" aria-hidden="true">03</p>
+            <h2 id="edge-title">Put it on the EDGE</h2>
+            <ol class="steps">
+              <li><b>Open Display &amp; touch.</b> In Settings, open <b>This computer › Display &amp; touch</b>. It shows a map of your displays.</li>
+              <li><b>Turn on Show on the Edge.</b> Turn on the switch beside the map. If Dashledge picks another screen, click the EDGE on the map or choose it under <b>Display</b>.</li>
+              <li><b>Keep the taskbar off it.</b> Dashledge fills the EDGE full screen, which should cover the taskbar. If your taskbar still shows on the EDGE, turn off <b>Show my taskbar on all displays</b> under <b>Settings › Personalization › Taskbar › Taskbar behaviors</b>.</li>
+            </ol>
+            <aside class="tip"><b>No EDGE yet?</b> <b>Show Window Preview</b> runs the same dashboard in a resizable window on any screen.</aside>
+          </section>
+
+          <section class="chapter" id="touch" aria-labelledby="touch-title">
+            <p class="chapter-num" aria-hidden="true">04</p>
+            <h2 id="touch-title">Make touch land on the EDGE</h2>
+            <p class="chapter-lede">On Windows, the EDGE’s touch panel stays the system’s own touchscreen, so there’s nothing to take over or turn on. Taps, swipes and scrolling work on the EDGE without taking the keyboard from the app you’re typing in. The one thing to check is which screen Windows sends those taps to.</p>
+            <ol class="steps">
+              <li><b>Read the Touch card.</b> <b>Touch</b> in <b>Display &amp; touch</b> says which screen Windows sends the panel’s taps to.</li>
+              <li><b>If it’s another screen, choose Set up touch.</b> Windows shows its Digitizer Calibration Tool, and may ask for permission first. Tap the EDGE when it asks. Dashledge comes back when you close the tool.</li>
+              <li><b>Test it.</b> <b>Test touch</b> shows where a tap lands, so you can see it lines up.</li>
+            </ol>
+            <figure class="diagram">
+              <svg viewBox="0 0 720 210" role="img" aria-labelledby="dg3">
+                <title id="dg3">Test touch puts a circle on the XENEON EDGE for you to tap.</title>
+                <rect x="20" y="20" width="680" height="170" rx="16" class="dg-bezel"/>
+                <rect x="34" y="34" width="652" height="142" rx="6" class="dg-glass"/>
+                <circle cx="452" cy="104" r="44" class="dg-ring"/>
+                <circle cx="452" cy="104" r="22" class="dg-ring strong"/>
+                <path d="M452 72 v64 M420 104 h64" class="dg-cross"/>
+                <text x="70" y="96" class="dg-label light start">Test touch</text>
+                <text x="70" y="124" class="dg-note light start">Tap it to see where your touch lands.</text>
+              </svg>
+            </figure>
+            <aside class="tip"><b>Typing into a widget.</b> Tapping a text field in a widget brings Dashledge forward so you can type. Everywhere else, touch on the EDGE leaves the keyboard with the app you were using.</aside>
+          </section>
+
+          <section class="chapter" id="pages" aria-labelledby="pages-title">
+            <p class="chapter-num" aria-hidden="true">05</p>
+            <h2 id="pages-title">Give it something to show</h2>
+            <div class="mini-presets" aria-hidden="true">
+              <div class="preset p-one"><i class="lit"></i></div>
+              <div class="preset p-featured"><i class="lit"></i><i></i><i></i></div>
+              <div class="preset p-six"><i></i><i class="lit"></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <ol class="steps">
+              <li><b>Add a page.</b> In Settings, open the <b>Edge</b> tab and choose <b>+ Add page</b>, then a <b>Shape</b>: one widget across the whole screen, or a split into up to six sections. Drag widgets from the tray onto the sections. The EDGE updates live as you edit, and <b>Undo</b> steps back.</li>
+              <li><b>Pick widgets.</b> CPU, memory, disk and network for this PC, storage volumes and network interfaces, weather, world clocks, a focus timer, a scratchpad, Market Watch and Slack, plus servers such as Unraid, Proxmox, Emby and ComfyUI. More are in the <a href="/plugins">Plugin Directory</a>: Home Assistant, Frigate, Sonarr, Radarr, Tautulli and more.</li>
+              <li><b>Get around.</b> Swipe sideways to change pages. Swipe up from the bottom middle, tap the middle of the left edge or press <b>Alt+P</b> for the page selector. Its <b>Edit on this computer</b> opens the current page in Settings, and a widget’s gear edits that one placement.</li>
+            </ol>
+            <aside class="tip"><b>Every setting, explained.</b> <a href="/setup">Set up Dashledge</a> walks through each Settings screen with screenshots. It shows the Mac, and Windows works the same way, with <b>This computer</b> where the Mac says <b>This Mac</b>.</aside>
+          </section>
+
+          <section class="chapter" id="pins" aria-labelledby="pins-title">
+            <p class="chapter-num" aria-hidden="true">06</p>
+            <h2 id="pins-title">Pin widgets to your desktop</h2>
+            <p class="chapter-lede">Any widget, or a whole page, can also sit on your Windows desktop, behind your windows. It keeps working when the EDGE is off. <a href="/mac-desktop-widgets">More on desktop pins</a></p>
+            <ol class="steps">
+              <li><b>Pin something.</b> In <b>Settings › Edge</b>, choose <b>Pin to desktop…</b> in <b>Page options</b> for a page, or in the section panel for one widget. Or open <b>Settings › Desktop</b>, which has one column, <b>Your desktop</b>, with <b>+ Add</b>.</li>
+              <li><b>Move and resize it.</b> Drag the bar at its top, which shows while the pointer is over the pin. Drag an edge to resize it. The pin keeps its widget’s shape.</li>
+              <li><b>Behind or above windows.</b> Pins sit behind your windows. Choose <b>Show above windows</b> in a pin’s <b>⋯</b> menu to keep it in view. A pin shown above windows steps aside while a full-screen app, game or presentation is in front.</li>
+            </ol>
+            <aside class="tip"><b>Out of the way.</b> Pins stay out of the taskbar and Alt+Tab, and they’re expected to show on every virtual desktop.</aside>
+          </section>
+
+          <section class="chapter" id="other-monitors" aria-labelledby="other-monitors-title">
+            <p class="chapter-num" aria-hidden="true">07</p>
+            <h2 id="other-monitors-title">Use another touch monitor</h2>
+            <p class="chapter-lede">No EDGE? Dashledge can drive another touch monitor, such as a portable USB-C touchscreen, if its touch panel connects over USB as a standard touchscreen. <a href="/touch-monitor-mac">More on touch monitors</a></p>
+            <ol class="steps">
+              <li><b>Connect it like the EDGE</b> and extend your desktop onto it.</li>
+              <li><b>Choose its screen</b> under <b>Display</b> in <b>Settings › This computer › Display &amp; touch</b>.</li>
+              <li><b>Check Touch.</b> If it says the monitor’s taps go to another screen, choose <b>Set up touch</b> and tap the monitor when Windows asks.</li>
+            </ol>
+            <aside class="tip"><b>On other shapes.</b> Pages are laid out for the EDGE’s wide 32:9 shape. On a 16:9 screen, split pages show smaller with empty bands, while full-screen widgets fill the display.</aside>
+          </section>
+        </div>
+      </div>
+
+      <section class="glance" id="good-to-know" aria-labelledby="specs-title">
+        <h2 id="specs-title">Good to know</h2>
+        <dl class="glance-grid">
+          <div><dt>Windows</dt><dd><b>x64</b><span>64-bit Intel or AMD. Windows on Arm runs the x64 build.</span></dd></div>
+          <div><dt>Touch</dt><dd><b>System</b><span>The EDGE stays Windows’ touchscreen; <b>Set up touch</b> maps it</span></dd></div>
+          <div><dt>Saved keys</dt><dd><b>Credential Manager</b><span>Holds the key to Dashledge’s encrypted vault. Widgets never see your credentials.</span></dd></div>
+          <div><dt>Updates</dt><dd><b>Offered</b><span>Dashledge checks for new versions and opens the release page with the new installer</span></dd></div>
+          <div><dt>Your data</dt><dd><b>Local</b><span><code>%LOCALAPPDATA%\dev.edgeworkbench.desktop</code>: plugins and the encrypted vault</span></dd></div>
+          <div><dt>Price</dt><dd><b>Free</b><span>Open source under the MIT license</span></dd></div>
+        </dl>
+      </section>
+
+      <section class="works" id="mac-only" aria-labelledby="mac-only-title">
+        <h2 id="mac-only-title">What stays on the Mac</h2>
+        <p>Most widgets and every plugin that doesn’t ask for a Mac run on Windows. These need macOS itself, so Windows doesn’t offer them: <b>Apple Music</b>, <b>Spotify</b>, <b>Apple Photos</b>, <b>Mail &amp; Calendar</b>, <b>Mac Shortcuts</b>, <b>Reminders</b>, <b>GPU</b>, <b>Power &amp; thermal</b>, <b>Parallels</b> and <b>AI Plan Monitor</b>. Voice, macOS permissions and the Dock card are Mac only too. In the <a href="/plugins">Plugin Directory</a>, a plugin that needs a Mac says so.</p>
+      </section>
+
+      <section class="faq guide-faq" id="fixes" aria-labelledby="fixes-title">
+        <div class="faq-head">
+          <h2 id="fixes-title">Troubleshooting on Windows</h2>
+          <p>The fixes for what trips people up first.</p>
+        </div>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>Windows says “Windows protected your PC”</h3>
+            <p>That’s SmartScreen, because the installer isn’t code-signed yet. Choose <b>More info</b>, then <b>Run anyway</b>. If there’s no <b>Run anyway</b>, Smart App Control is on and blocks unsigned apps.</p>
+          </div>
+          <div class="qa">
+            <h3>Tapping the EDGE clicks my main display</h3>
+            <p>Windows is sending the panel’s taps to another screen. In <b>Settings › This computer › Display &amp; touch</b>, choose <b>Set up touch</b>, tap the EDGE when the Digitizer Calibration Tool asks, then close it and use <b>Test touch</b>.</p>
+          </div>
+          <div class="qa">
+            <h3>The taskbar shows on the EDGE</h3>
+            <p>Turn off <b>Show my taskbar on all displays</b> under <b>Settings › Personalization › Taskbar › Taskbar behaviors</b>.</p>
+          </div>
+          <div class="qa">
+            <h3>Dashledge is on the wrong screen</h3>
+            <p>Click the EDGE on the map in <b>Display &amp; touch</b>, or choose it under <b>Display</b>. Make sure Windows extends your desktop onto the EDGE rather than duplicating it.</p>
+          </div>
+          <div class="qa">
+            <h3>My pins vanished when I pressed Win+D</h3>
+            <p>Pins shown behind windows are part of the desktop layer, so showing the desktop can hide them with everything else. Choose <b>Show above windows</b> in a pin’s <b>⋯</b> menu if you want it to stay in view.</p>
+          </div>
+          <div class="qa">
+            <h3>A widget I use on my Mac is missing</h3>
+            <p>Widgets that need macOS, such as Apple Music, Reminders and Mac Shortcuts, aren’t offered on Windows. See <a href="#mac-only">What stays on the Mac</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq guide-faq" id="questions" aria-labelledby="questions-title">
+        <div class="faq-head">
+          <h2 id="questions-title">XENEON EDGE and Windows, answered.</h2>
+          <p>The questions people ask before and after installing.</p>
+        </div>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>Does Dashledge run on Windows?</h3>
+            <p>Yes, on 64-bit Intel and AMD PCs, and Windows on Arm runs the same x64 build. Download the installer from the <a href="https://github.com/dgruhin-hrizn/dashledge/releases/latest">latest release</a>.</p>
+          </div>
+          <div class="qa">
+            <h3>Is Dashledge an iCUE alternative for the XENEON EDGE?</h3>
+            <p>For the EDGE’s screen, yes. Dashledge is a free, open-source app that fills the EDGE with pages of widgets and plugins for your PC, your day and your homelab. It isn’t made by CORSAIR, and it doesn’t control lighting, fans or other CORSAIR devices.</p>
+          </div>
+          <div class="qa">
+            <h3>Do I need a driver for touch?</h3>
+            <p>No. Windows drives the EDGE’s touch panel itself. If its taps land on another screen, <b>Set up touch</b> opens Windows’ Digitizer Calibration Tool to map the panel to the EDGE.</p>
+          </div>
+          <div class="qa">
+            <h3>Does touch on the EDGE steal my keyboard?</h3>
+            <p>No. Taps, swipes and scrolling on the EDGE leave the keyboard with the app you’re typing in. Only tapping a text field in a widget brings Dashledge forward.</p>
+          </div>
+          <div class="qa">
+            <h3>Where are my credentials stored?</h3>
+            <p>In an encrypted vault whose key is in Windows Credential Manager. Dashledge adds credentials to requests on the connection’s own address, so widget views and plugin code never see them.</p>
+          </div>
+          <div class="qa">
+            <h3>How do I update Dashledge on Windows?</h3>
+            <p>With <b>Check for Dashledge updates automatically</b> on, Dashledge checks at launch and every 24 hours. When a newer version is out it offers it, and installing it opens the release page, where you download the new installer.</p>
+          </div>
+          <div class="qa">
+            <h3>Does it work without a XENEON EDGE?</h3>
+            <p>Yes. <b>Show Window Preview</b> runs the dashboard in a resizable window, desktop pins put widgets on any screen, and another USB touch monitor can stand in for the EDGE.</p>
+          </div>
+          <div class="qa">
+            <h3>Is Dashledge made by CORSAIR?</h3>
+            <p>No. Dashledge is an independent project, not affiliated with or endorsed by CORSAIR.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="buy" id="buy" aria-labelledby="buy-title">
+        <div>
+          <h2 id="buy-title">Don’t have one yet?</h2>
+          <p>The XENEON EDGE is CORSAIR’s product. See it on <a href="https://www.corsair.com/us/en/p/monitors/cc-9011306-ww/xeneon-edge-14-5-lcd-touchscreen-cc-9011306-ww">CORSAIR’s site</a>, or find it at these retailers.</p>
+        </div>
+        <div>
+          <ul class="stores">
+            <li><a href="https://www.corsair.com/us/en/p/monitors/cc-9011306-ww/xeneon-edge-14-5-lcd-touchscreen-cc-9011306-ww">CORSAIR</a></li>
+            <li><a href="https://www.amazon.com/s?k=corsair+xeneon+edge">Amazon</a></li>
+            <li><a href="https://www.microcenter.com/search/search_results.aspx?Ntt=corsair+xeneon+edge">Micro Center</a></li>
+            <li><a href="https://www.bestbuy.com/site/searchpage.jsp?st=corsair+xeneon+edge">Best Buy</a></li>
+            <li><a href="https://www.newegg.com/p/pl?d=corsair+xeneon+edge">Newegg</a></li>
+            <li><a href="https://www.bhphotovideo.com/c/search?q=corsair%20xeneon%20edge">B&amp;H</a></li>
+          </ul>
+          <p class="meta">Dashledge isn’t a seller and earns nothing from these links. Prices and stock are the stores’ own.</p>
+        </div>
+      </section>
+    </article>
+
+    <section class="get" aria-labelledby="get-title">
+      <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
+      <h2 id="get-title"><a data-download="windows" href="/download/windows">Download for&nbsp;Windows</a></h2>
+      <p>Free and open source. Needs a 64-bit Intel or AMD PC, and works with the XENEON EDGE or another USB touch monitor. Questions? See the <a href="/#faq">FAQ</a> or <a href="https://github.com/dgruhin-hrizn/dashledge/issues">ask on GitHub</a>.</p>
+      <p class="get-alts"><a class="get-alt" data-download="mac" href="/download">Mac</a> <a class="get-alt" data-download="linux" href="/download/linux">Linux (AppImage)</a> <a class="get-alt" data-download="deb" href="/download/deb">Linux (.deb)</a></p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR. CORSAIR, iCUE and XENEON EDGE are trademarks of CORSAIR. Windows is a trademark of Microsoft Corporation.</p>
+    <p><a href="/">Home</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-linux">XENEON EDGE on Linux</a> · <a href="/plugins">Plugin Directory</a> · <a href="/setup">Set up Dashledge</a> · <a href="/homelab-dashboard-mac">Homelab dashboard</a> · <a href="/docker-socket-proxy">Docker socket proxy</a> · <a href="https://github.com/dgruhin-hrizn/dashledge">GitHub</a> · <a href="https://github.com/dgruhin-hrizn/dashledge/releases">Releases</a></p>
+  </footer>
+</body>
+</html>

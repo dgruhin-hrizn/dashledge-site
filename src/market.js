@@ -39,6 +39,19 @@ export function icon(l, size = 56) {
   return box;
 }
 
+// The systems a plugin runs on, only when its manifest names them; none named means all three.
+const OS_NAMES = {macos: 'Mac', windows: 'Windows', linux: 'Linux'};
+export const platformsOf = l => l.platforms?.length ? l.platforms.map(p => OS_NAMES[p] || p) : null;
+export const platformLabel = l => { const n = platformsOf(l); return n ? n.join(' and ') + ' only' : ''; };
+export function platformBadge(l) {
+  const text = platformLabel(l);
+  if (!text) return null;
+  const b = document.createElement('span');
+  b.className = 'badge os';
+  b.textContent = text;
+  return b;
+}
+
 export function badge(l) {
   const b = document.createElement('span');
   b.className = 'badge' + (l.firstParty ? ' first' : '');

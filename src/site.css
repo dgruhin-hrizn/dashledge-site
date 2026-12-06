@@ -164,6 +164,14 @@ section[id] { scroll-margin-top: 80px; }
 .hero-aside { padding-bottom: .6vw; }
 .lede { font-size: 20px; line-height: 1.55; color: var(--ink-2); }
 .actions { display: grid; gap: 12px; margin-top: 26px; justify-items: start; }
+.platforms { list-style: none; margin: 22px 0 0; padding: 14px 0 0; border-top: 1px solid var(--rule); display: grid; gap: 4px; }
+.platforms li { display: flex; align-items: baseline; gap: 14px; min-height: 32px; }
+.platforms li > a:first-child { display: inline-flex; align-items: baseline; gap: 10px; min-width: 15em; color: var(--ink); text-decoration: none; }
+.platforms li > a:first-child:hover b { text-decoration: underline; }
+.platforms b { font: 600 16px var(--display); }
+.platforms span { font-size: 14px; color: var(--ink-3); font-style: italic; }
+.platforms .guide-link { font-size: 14px; color: var(--ink-2); }
+html[data-os="windows"] .platforms li:nth-child(2), html[data-os="linux"] .platforms li:nth-child(3) { order: -1; }
 .button { display: inline-flex; align-items: center; gap: 12px; padding: 16px 24px 16px 20px; background: var(--ink); color: var(--paper); text-decoration: none; font: 600 17px var(--display); letter-spacing: -.01em; border-radius: 4px; transition: transform .2s, background .2s; }
 .button svg { width: 19px; height: 19px; fill: currentColor; margin-top: -3px; }
 .button:hover { background: #000; transform: translateY(-2px); }
@@ -315,6 +323,8 @@ section[id] { scroll-margin-top: 80px; }
 .more.dark { color: var(--ink); margin-top: 22px; }
 .badge { display: inline-block; padding: 3px 9px; border-radius: 4px; font: 600 12.5px var(--display); letter-spacing: 0; background: var(--paper-2); color: var(--ink-2); white-space: nowrap; }
 .badge.first, #feature-by.first { background: var(--ink); color: var(--paper); }
+.badge.os { background: transparent; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-2); }
+.mp-bgroup h4 .badge.os { margin-left: 6px; vertical-align: 2px; font-size: 11.5px; padding: 2px 7px; }
 .listings { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 @media (max-width: 1100px) { .listings { grid-template-columns: repeat(2, 1fr); } }
 /* Each listing is a still card: hover and selection change its color and lift the icon, never its
@@ -412,6 +422,10 @@ section[id] { scroll-margin-top: 80px; }
 .get h2 a { display: inline-block; padding-bottom: .1em; line-height: .9; text-decoration: none; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 .07em no-repeat; transition: background-size .5s cubic-bezier(.2,.7,.1,1); }
 .get h2 a:hover { background-size: 100% .09em; }
 .get p { max-width: 60ch; color: var(--ink-2); }
+.get:has(.get-alts) img { grid-row: span 3; }
+.get-alts { font-size: 15px; }
+.get-alts a { color: var(--ink); }
+.get-alt { color: var(--ink-3); }
 
 .colophon { display: grid; grid-template-columns: auto 1fr; gap: 14px 40px; padding: 34px var(--gutter) 60px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--ink-3); }
 .colophon .wordmark { width: 110px; grid-row: span 2; color: var(--ink); }
@@ -502,6 +516,10 @@ section[id] { scroll-margin-top: 80px; }
 .chapter { scroll-margin-top: 100px; }
 .chapter-num { font: 700 clamp(64px, 7vw, 108px)/.8 var(--display); letter-spacing: -.06em; color: transparent; -webkit-text-stroke: 1.5px var(--ink); margin-bottom: 18px; }
 .chapter h2 { font-size: clamp(38px, 4.6vw, 68px); letter-spacing: -.045em; margin-bottom: 30px; }
+.chapter h3 { margin-top: 36px; font-size: 22px; letter-spacing: -.02em; line-height: 1.2; }
+.chapter > p:not(.chapter-num):not(.chapter-lede) { margin-top: 12px; color: var(--ink-2); max-width: 62ch; }
+.chapter > .code-block + .code-block { margin-top: 12px; }
+.guide code:not(pre code) { padding: .08em .32em; border-radius: 4px; background: var(--paper-2); font: .84em/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); overflow-wrap: anywhere; }
 .chapter-lede { font-size: 20px; line-height: 1.55; color: var(--ink-2); max-width: 58ch; margin-bottom: 32px; }
 .chapter .steps { gap: 0; }
 .chapter .steps li { padding: 22px 0 22px 64px; border-top: 1px solid var(--rule); }
@@ -653,11 +671,11 @@ section[id] { scroll-margin-top: 80px; }
 .doc li + li { margin-top: 6px; }
 .doc a { color: var(--ink); }
 .doc code { padding: .08em .32em; border-radius: 4px; background: var(--paper-2); font: .84em/1.4 ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); overflow-wrap: anywhere; }
-.doc pre { margin-top: 22px; padding: 20px 22px; border-radius: 6px; background: #1a1917; overflow-x: auto; }
-.doc pre code { padding: 0; background: none; color: #f3efe7; font-size: 13.5px; line-height: 1.65; overflow-wrap: normal; white-space: pre; }
+.doc pre, .chapter pre { margin-top: 22px; padding: 20px 22px; border-radius: 6px; background: #1a1917; overflow-x: auto; }
+.doc pre code, .chapter pre code { padding: 0; background: none; color: #f3efe7; font-size: 13.5px; line-height: 1.65; overflow-wrap: normal; white-space: pre; }
 /* A code block with its label and a Copy button (/docker-socket-proxy). The code scrolls sideways inside it. */
-.doc .code-block { margin-top: 22px; border-radius: 6px; background: #1a1917; overflow: hidden; }
-.doc .code-block pre { margin: 0; padding-top: 16px; border-radius: 0; }
+.doc .code-block, .chapter .code-block { margin-top: 22px; border-radius: 6px; background: #1a1917; overflow: hidden; }
+.doc .code-block pre, .chapter .code-block pre { margin: 0; padding-top: 16px; border-radius: 0; }
 .code-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 6px 22px; border-bottom: 1px solid rgb(243 239 231 / .12); font: 600 13px var(--display); letter-spacing: .08em; text-transform: uppercase; color: rgb(243 239 231 / .55); }
 .code-head .copy { min-width: 76px; min-height: 36px; padding: 0 14px; border: 1px solid rgb(243 239 231 / .3); border-radius: 4px; background: transparent; color: #f3efe7; font: 600 14px var(--display); cursor: pointer; }
 .code-head .copy:hover { background: rgb(243 239 231 / .1); }
