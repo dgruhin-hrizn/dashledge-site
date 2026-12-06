@@ -2,6 +2,7 @@
 kind: photos
 summary: A moving gallery from your Apple Photos library on the XENEON EDGE, in nine styles from a slow cinema fade to a panorama wall.
 needs: A Mac
+images: /widgets/apple-photos.jpg = A panorama in the Cinema style
 trademark: Apple and Apple Photos are trademarks of Apple Inc.
 ---
 Your photographs, given the whole screen. Pick a source and a style, and the EDGE becomes a slow, changing frame.

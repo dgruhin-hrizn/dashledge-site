@@ -2,6 +2,7 @@
 kind: parallels
 summary: Your Parallels Desktop virtual machines on the XENEON EDGE: what's running, what it costs the Mac, live screenshots, and start, suspend, shut down and snapshots by touch.
 needs: Parallels Desktop Pro or Business
+images: /widgets/parallels.jpg = Four virtual machines, two of them running
 trademark: Parallels is a trademark of Parallels International GmbH.
 ---
 Every virtual machine on this Mac, with the controls you reach for most. See which VMs are running and how hard they're working the Mac, and start, suspend or snapshot one without opening Parallels.

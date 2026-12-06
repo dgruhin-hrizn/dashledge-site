@@ -2,6 +2,7 @@
 kind: slackworkspace
 summary: Slack on the XENEON EDGE: a full-screen reader for mentions, direct messages and channels, plus ten tiles for watches, threads, pins, people, your status and quiet hours.
 needs: A Slack app you create in your workspace
+images: /widgets/slack.jpg = The Workspace reader on its built-in sample workspace
 trademark: Slack is a trademark of Slack Technologies, LLC.
 ---
 Eleven Slack widgets that share one connection. Keep a reader full screen, or put the one thing you watch for in a corner: mentions, a channel, a keyword, a thread.

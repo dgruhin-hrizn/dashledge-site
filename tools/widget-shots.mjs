@@ -25,6 +25,10 @@ const SHOTS = {
   'spotify': {page: 'spotify'},
   'mac-shortcuts': {kind: 'desk-sc'},
   'mail-calendar': {page: 'desk'},
+  'slack': {kind: 'slackworkspace'},
+  'apple-music': {kind: 'applemusic'},
+  'apple-photos': {kind: 'photos'},
+  'parallels': {kind: 'parallels'},
   // The small widgets read best together, four to a page.
   'clocks-and-notes': {kind: 'clock,world,focus,notes', note: 'Pick up the dry cleaning\nCall Sam back about Saturday\nEDGE stand: 10° tilt'},
   'system-details': {kind: 'machine,power,interfaces,volumes'},

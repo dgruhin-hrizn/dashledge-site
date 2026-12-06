@@ -2,6 +2,7 @@
 kind: applemusic
 summary: Apple Music on the XENEON EDGE: album art, touch playback controls, what's next, AirPlay speakers, ratings, lyrics and a visualizer, from the Music app on your Mac.
 needs: A Mac
+images: /widgets/apple-music.jpg = Now playing, with the next songs in the playlist
 trademark: Apple and Apple Music are trademarks of Apple Inc.
 ---
 A now-playing deck for the Music app on your Mac, with the controls Music hides in its menus: AirPlay speakers, the equalizer, star ratings and lyrics, all a tap away.
