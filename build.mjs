@@ -185,8 +185,8 @@ const bundled = [];
       }
       const slack = slackWidgets[kind] ? Object.keys(slackWidgets).length : 0;
       bundled.push({kind, category: slack ? 'Productivity' : category === 'Mac system' ? 'System' : category, icon,
-        title: slack ? 'Slack' : pkg?.title || info.title,
-        description: slack ? `${slack} widgets: a full-screen Slack reader, mentions, direct messages, channel and keyword watches, threads, pins, people, your status and quiet hours.` : info.description,
+        title: slack ? 'Slack' : kind === 'machine' ? 'This computer' : pkg?.title || info.title,
+        description: kind === 'machine' ? 'Hardware, operating system and uptime for this computer.' : slack ? `${slack} widgets: a full-screen Slack reader, mentions, direct messages, channel and keyword watches, threads, pins, people, your status and quiet hours.` : info.description,
         // Mac only when the app's catalog hides it off the Mac, or its package names only macOS.
         mac: !!(catalog.macOnly?.has(kind) || (pkg?.platforms?.length && !pkg.platforms.some(p => p !== 'macos'))),
         demo: inDemo.has(kind)});
@@ -669,7 +669,7 @@ ${pages.filter(p => !p.source).map(line).join('\n')}
 
 ## Plugins in the Plugin Directory
 
-${listings.map(l => `- [${l.title}](${SITE}/plugins#${l.id}) (${l.firstParty ? 'by Dashledge' : 'by ' + (l.publisher || 'a third party')}, ${l.category || 'plugin'}${l.platforms?.length ? ', runs on ' + l.platforms.join(' and ') + ' only' : ''}): ${l.summary}`).join('\n')}
+${listings.map(l => `- [${l.title}](${SITE}/plugins#${l.id}) (${l.firstParty ? 'by Dashledge' : 'by ' + (l.publisher || 'a third party')}, ${l.category || 'plugin'}${l.platforms?.length ? ', runs on ' + l.platforms.map(p => ({macos: 'macOS', windows: 'Windows', linux: 'Linux'})[p] || p).join(' and ') + ' only' : ''}): ${l.summary}`).join('\n')}
 
 ## Widgets that come with Dashledge
 

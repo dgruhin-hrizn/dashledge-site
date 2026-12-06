@@ -152,13 +152,13 @@ addEventListener('resize', () => requestAnimationFrame(fitImmersive));
 // ── The widget index: each row puts that page on the Edge ─────────────────────
 const icon = id => packages.find(p => p.id === id)?.iconData;
 const rows = [
-  ['spotify', 'Spotify', 'The cover, the queue, your playlists and a live spectrum. Skip a track without leaving your work.', '/app/widget-icons/spotify.svg'],
-  ['system', 'Mac instruments', 'CPU, GPU, memory, disk and network in three looks, with ninety seconds of history and every core.', '/app/widget-icons/cpu.svg'],
+  ['spotify', 'Spotify', 'The cover, the queue, your playlists and a live spectrum. Skip a track without leaving your work. On the Mac.', '/app/widget-icons/spotify.svg'],
+  ['system', 'System instruments', 'CPU, memory, disk and network in three looks, with ninety seconds of history and every core. GPU too, on the Mac.', '/app/widget-icons/cpu.svg'],
   ['weather', 'Weather', 'Conditions over a live sky, the next 24 hours with the chance of rain, and the week ahead.', icon('weather')],
-  ['plans', 'AI Plan Monitor', 'How much of your Claude or Codex allowance is left, when it resets, and whether your pace runs it out first.', icon('plans')],
+  ['plans', 'AI Plan Monitor', 'How much of your Claude or Codex allowance is left, when it resets, and whether your pace runs it out first. On the Mac.', icon('plans')],
   ['omlx', 'oMLX', 'Your local model’s decode speed as it writes, memory by loaded model, a week of usage.', icon('omlx')],
-  ['desk', 'Mail & Calendar', 'Your inbox beside the week ahead. Tap a meeting link to join it.', '/app/widget-icons/googledesk.svg'],
-  ['today', 'Reminders & Shortcuts', 'Tick off reminders with a fingertip and run Mac Shortcuts from big buttons.', icon('reminders')],
+  ['desk', 'Mail & Calendar', 'Your inbox beside the week ahead. Tap a meeting link to join it. On the Mac.', '/app/widget-icons/googledesk.svg'],
+  ['today', 'Reminders & Shortcuts', 'Tick off reminders with a fingertip and run Mac Shortcuts from big buttons. On the Mac.', icon('reminders')],
   ['markets', 'Market Watch', 'Real-time trades for the US stocks and ETFs you follow, before and after the bell.', '/app/widget-icons/markets.svg'],
   ['unraid', 'Unraid', 'Array health, disk temperatures, storage activity and your containers.', icon('unraid')],
   ['proxmox', 'Proxmox', 'Cluster nodes, virtual machines and guest GPU telemetry.', icon('proxmox')],
@@ -177,7 +177,7 @@ for (const [page, title, text, src] of rows) {
   b.onclick = () => { go(page); $('#live').scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'center'}); };
   li.append(b); index.append(li);
 }
-$('#also').textContent = 'Apple Music, Slack, Apple Photos, Parallels Desktop VMs, battery and thermal state, network interfaces, storage volumes, world clocks, a focus timer, a scratchpad, Run-DMD with your own card image, Ember, a JSON widget for your own endpoint, and whatever people build next.';
+$('#also').textContent = 'Slack, network interfaces, storage volumes, world clocks, a focus timer, a scratchpad, Apple Music, Apple Photos, Parallels Desktop VMs and battery and thermal state on the Mac, Run-DMD with your own card image, Ember, a JSON widget for your own endpoint, and whatever people build next.';
 
 // ── Layout presets: light up one section after another ───────────────────────
 const cells = [...document.querySelectorAll('.preset i')];
