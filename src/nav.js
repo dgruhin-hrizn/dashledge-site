@@ -5,8 +5,8 @@ const touchDevice = /iPhone|iPad|iPod|Android/i.test(ua) || (/Macintosh/.test(ua
 document.documentElement.classList.toggle('is-touch-device', touchDevice);
 // The visitor's system, for links marked data-download="auto": Mac unless the browser says otherwise.
 const OS = /Windows/.test(ua) ? 'windows' : /Linux|X11|CrOS/.test(ua) && !/Android/.test(ua) ? 'linux' : 'mac';
-const OS_NAME = {mac: 'Mac', windows: 'Windows', linux: 'Linux', deb: 'Linux'};
-const HREF = {mac: '/download', windows: '/download/windows', linux: '/download/linux', deb: '/download/deb'};
+const OS_NAME = {mac: 'Mac', windows: 'Windows', linux: 'Linux', deb: 'Linux', rpm: 'Linux'};
+const HREF = {mac: '/download', windows: '/download/windows', linux: '/download/linux', deb: '/download/deb', rpm: '/download/rpm'};
 const ICON = {
   mac: '<path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/>',
   windows: '<path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.3 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/>',
@@ -208,6 +208,7 @@ const INSTALL = {
   windows: 'Run the installer. It isn’t code-signed yet, so if Windows says it protected your PC, choose More info, then Run anyway.',
   linux: 'Make the AppImage executable (chmod +x) and run it.',
   deb: 'Install it with sudo apt install ./ followed by the file’s name.',
+  rpm: 'Install it with sudo dnf install ./ (or sudo zypper install ./ on openSUSE) followed by the file’s name.',
 };
 function showStarNote(os) {
   if (!starNote) {
@@ -272,11 +273,12 @@ if (typeof modelContext?.registerTool === 'function') {
         const release = await fetch('/api/release').then(r => (r.ok ? r.json() : null)).catch(() => null);
         return result({app: 'Dashledge', version: release?.version || null,
           download: {mac: 'https://dashledge.com/download', windows: 'https://dashledge.com/download/windows',
-            linuxAppImage: 'https://dashledge.com/download/linux', linuxDeb: 'https://dashledge.com/download/deb'},
+            linuxAppImage: 'https://dashledge.com/download/linux', linuxDeb: 'https://dashledge.com/download/deb',
+            ...(release?.files?.rpm ? {linuxRpm: 'https://dashledge.com/download/rpm'} : {})},
           releaseNotes: release?.page || 'https://github.com/dgruhin-hrizn/dashledge/releases',
           requires: {mac: 'Apple silicon (M1 or later). Intel Macs are not supported.',
             windows: '64-bit Intel or AMD. Windows on Arm runs the x64 build. The installer is not code-signed yet.',
-            linux: '64-bit Intel or AMD, X11 or Wayland. AppImage or .deb.'},
+            linux: `64-bit Intel or AMD, X11 or Wayland. ${release?.files?.rpm ? 'AppImage, .deb or .rpm' : 'AppImage or .deb'}.`},
           price: 'Free and open source (MIT license)',
           setupGuides: {mac: 'https://dashledge.com/xeneon-edge-mac', windows: 'https://dashledge.com/xeneon-edge-windows',
             linux: 'https://dashledge.com/xeneon-edge-linux', settings: 'https://dashledge.com/setup'}});

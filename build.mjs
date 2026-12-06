@@ -93,6 +93,25 @@ if (!(await readdir(tvCache).catch(() => [])).length) {
 
 // 1. The marketing page and its assets.
 await cp(join(here, 'src'), out, {recursive: true, filter: src => !src.includes('/edge/snapshots') && !src.endsWith('/_docs.html')});
+// Copy for a release that isn't out yet: <!-- since 0.41.0 -->new<!-- else -->old<!-- /since -->
+// keeps the new text once the latest release is that version or later, and the old text until
+// then. Each release rebuilds the site, so the copy switches when the release publishes.
+// `--as-release <version>` previews either side.
+const released = (arg('--as-release') || latestRelease?.tag_name || '').replace(/^v/, '');
+const since = min => {
+  const a = released.split('.').map(Number), b = min.split('.').map(Number);
+  if (!released || a.some(Number.isNaN)) return false;
+  for (let i = 0; i < 3; i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) > (b[i] || 0);
+  return true;
+};
+for (const f of (await readdir(out, {recursive: true})).filter(f => f.endsWith('.html'))) {
+  const html = await readFile(join(out, f), 'utf8');
+  if (!html.includes('<!-- since ')) continue;
+  const done = html.replace(/<!-- since (\d+\.\d+\.\d+) -->([\s\S]*?)(?:<!-- else -->([\s\S]*?))?<!-- \/since -->/g,
+    (_, min, now, before = '') => since(min) ? now : before);
+  if (/<!-- (since |else|\/since)/.test(done)) throw new Error(`${f}: an unmatched since/else marker`);
+  await writeFile(join(out, f), done);
+}
 await mkdir(join(out, 'brand'), {recursive: true});
 for (const f of ['dashledge-icon.svg', 'dashledge-icon.png', 'dashledge-mark.svg', 'dashledge-wordmark.svg'])
   await cp(join(repo, 'docs/brand', f), join(out, 'brand', f));
@@ -381,7 +400,7 @@ const MENU = [
     {href: '/setup', title: 'Setting up Dashledge', text: 'A guided tour of every Settings screen.', img: 'setup'},
     {href: '/xeneon-edge-mac', title: 'XENEON EDGE on a Mac', text: 'Set it up on macOS, get touch working, replace iCUE’s widgets.', img: 'edge'},
     {href: '/xeneon-edge-windows', title: 'XENEON EDGE on Windows', text: 'Install, SmartScreen, touch mapping and the taskbar.', img: 'windows'},
-    {href: '/xeneon-edge-linux', title: 'XENEON EDGE on Linux', text: 'AppImage or .deb, direct touch, Wayland and X11.', img: 'linux'},
+    {href: '/xeneon-edge-linux', title: 'XENEON EDGE on Linux', text: since('0.41.0') ? 'AppImage, .deb or .rpm, direct touch, Wayland and X11.' : 'AppImage or .deb, direct touch, Wayland and X11.', img: 'linux'},
     {href: '/xeneon-edge-touch-mac', title: 'Fix touch on the Edge', text: 'When taps click your main display, or do nothing.', img: 'touch'},
     {href: '/touch-monitor-mac', title: 'Other touch monitors', text: 'Turn a USB-C touch monitor into a dashboard.', img: 'monitors'},
     {href: '/xeneon-edge-mac-apps', title: 'Compare apps', text: 'Every Mac app for the Edge, side by side.', img: 'compare'},
@@ -515,7 +534,7 @@ for (const g of MENU) for (const l of g.links) await stat(join(out, 'menu', l.im
   const windowsGuide = osGuide('/xeneon-edge-windows', 'XENEON EDGE on Windows', 'How to use the CORSAIR XENEON EDGE on Windows with Dashledge',
     'Install Dashledge on Windows, get past SmartScreen, map the XENEON EDGE’s touch to its screen, keep the taskbar off it and fill it with widgets.', ['windows-display.jpg', 'windows-smartscreen.jpg', 'windows-desktop-pin.jpg']);
   const linuxGuide = osGuide('/xeneon-edge-linux', 'XENEON EDGE on Linux', 'How to use the CORSAIR XENEON EDGE on Linux with Dashledge',
-    'Install Dashledge on Linux as an AppImage or .deb, turn on direct touch with a udev rule, and set it up on Wayland or X11 with desktop pins.', ['linux-display.jpg', 'linux-pages.jpg']);
+    `Install Dashledge on Linux as an AppImage or ${since('0.41.0') ? 'a .deb or .rpm' : '.deb'}, turn on direct touch with a udev rule, and set it up on Wayland or X11 with desktop pins.`, ['linux-display.jpg', 'linux-pages.jpg']);
   const OS_NAMES = {macos: 'macOS', windows: 'Windows', linux: 'Linux'};
   const plugin = l => ({'@type': 'SoftwareApplication', name: l.title, description: l.summary,
     url: `${SITE}/plugins#${encodeURIComponent(l.id)}`, applicationCategory: 'UtilitiesApplication',
@@ -648,12 +667,12 @@ ${PAGES.map(p => {
   const APP = 'https://github.com/dgruhin-hrizn/dashledge';
   const llms = `# Dashledge
 
-> Dashledge is a free, open-source app (MIT license) for macOS, Windows and Linux that turns the CORSAIR XENEON EDGE, a 2560 × 720 touchscreen, or another USB-C touch monitor into a touch dashboard. It runs on Macs with Apple silicon (M1 or later) and on 64-bit Intel or AMD PCs with Windows or Linux; Windows on Arm runs the x64 build${version ? `. The current version is ${version}` : ''}. Downloads: Mac ${SITE}/download/mac, Windows ${SITE}/download/windows, Linux AppImage ${SITE}/download/linux, Linux .deb ${SITE}/download/deb
+> Dashledge is a free, open-source app (MIT license) for macOS, Windows and Linux that turns the CORSAIR XENEON EDGE, a 2560 × 720 touchscreen, or another USB-C touch monitor into a touch dashboard. It runs on Macs with Apple silicon (M1 or later) and on 64-bit Intel or AMD PCs with Windows or Linux; Windows on Arm runs the x64 build${version ? `. The current version is ${version}` : ''}. Downloads: Mac ${SITE}/download/mac, Windows ${SITE}/download/windows, Linux AppImage ${SITE}/download/linux, Linux .deb ${SITE}/download/deb${since('0.41.0') ? `, Linux .rpm ${SITE}/download/rpm (dnf on Fedora and RHEL, zypper on openSUSE)` : ''}
 
 Key facts:
 
 - Not made by or affiliated with CORSAIR. CORSAIR's iCUE has EDGE widgets on Windows only and doesn't support the XENEON EDGE on macOS; Dashledge is an open-source alternative on all three systems.
-- Every system treats the EDGE as an extra display over USB-C (DisplayPort Alt Mode) or HDMI. On macOS, Dashledge maps the EDGE's touch panel to its own screen (macOS asks once for Input Monitoring). On Linux it takes the panel over the same way (the .deb installs a udev rule; with the AppImage, Settings shows a one-line command). On Windows the panel stays the system touchscreen, and Set up touch runs Windows' Digitizer Calibration Tool if taps land on another screen.
+- Every system treats the EDGE as an extra display over USB-C (DisplayPort Alt Mode) or HDMI. On macOS, Dashledge maps the EDGE's touch panel to its own screen (macOS asks once for Input Monitoring). On Linux it takes the panel over the same way (the ${since('0.41.0') ? '.deb and .rpm install' : '.deb installs'} a udev rule; with the AppImage, Settings shows a one-line command). On Windows the panel stays the system touchscreen, and Set up touch runs Windows' Digitizer Calibration Tool if taps land on another screen.
 - Setup guides: Mac ${SITE}/xeneon-edge-mac, Windows ${SITE}/xeneon-edge-windows, Linux ${SITE}/xeneon-edge-linux.
 - The Windows installer isn't code-signed yet: SmartScreen shows "Windows protected your PC"; choose More info, then Run anyway.
 - Built-in widgets: CPU, memory, disk and network (three looks: Family, Orbit, Console), weather, world clocks, a focus timer, a scratchpad, stocks, Slack, and homelab servers (Unraid, Proxmox, Emby, ComfyUI) on every system. Mac only: Apple Music, Spotify, Apple Photos, Mail & Calendar, Mac Shortcuts, Reminders, GPU, Power & thermal, Parallels Desktop and AI Plan Monitor.
