@@ -39,6 +39,17 @@
       "destination": "/plugins.md"
     },
     {
+      "source": "/plugins/:slug",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(.*)text/markdown(.*)"
+        }
+      ],
+      "destination": "/plugins/:slug.md"
+    },
+    {
       "source": "/xeneon-edge-mac",
       "has": [
         {
@@ -170,6 +181,10 @@
     {
       "source": "/plugins",
       "destination": "/plugins.html"
+    },
+    {
+      "source": "/plugins/:slug",
+      "destination": "/plugins/:slug.html"
     },
     {
       "source": "/xeneon-edge-mac",

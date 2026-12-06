@@ -25,7 +25,8 @@ export const categoryUrl = c => '/plugins?category=' + encodeURIComponent(c);
 
 // How a publisher reads on the page; links keep the real GitHub login.
 export const byline = l => l.firstParty ? 'by Dashledge' : 'by ' + l.publisher.replace(/-hrizn$/, '');
-export const detailsUrl = l => '/plugins#' + encodeURIComponent(l.id);
+// Each plugin's own page (build.mjs step 6c); an older listing without a slug lands on its card.
+export const detailsUrl = l => l.slug ? '/plugins/' + l.slug : '/plugins#' + encodeURIComponent(l.id);
 
 export function icon(l, size = 56) {
   const box = document.createElement('span');

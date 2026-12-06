@@ -1,0 +1,96 @@
+<!-- A plugin's own page (/plugins/<slug>): build.mjs fills this from the Plugin Directory listing and
+     the released package (step 6c). Never served as is. -->
+<!doctype html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://dashledge.com{{path}}">
+  <meta name="author" content="Dashledge">
+  <meta name="application-name" content="Dashledge">
+  <meta name="theme-color" content="#f3efe7">
+  <meta name="color-scheme" content="light">
+  <meta property="og:site_name" content="Dashledge">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://dashledge.com{{path}}">
+  <meta property="og:title" content="{{ogTitle}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="{{ogImage}}">
+  <meta property="og:image:alt" content="{{ogAlt}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ogTitle}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="{{ogImage}}">
+  <meta name="twitter:image:alt" content="{{ogAlt}}">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/brand/dashledge-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="preload" href="/fonts/fonts.css" as="style">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/site.css">
+  <!-- build:jsonld -->
+  <script type="module" src="/plugin-page.js"></script>
+  <script type="module" src="/nav.js"></script>
+</head>
+<body class="market-page plugin-page">
+  <header class="masthead">
+    <a class="brand" href="/" aria-label="Dashledge home">
+      <img src="/brand/dashledge-icon.svg" width="36" height="36" alt="">
+      <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg>
+    </button>
+    <!-- build:nav -->
+  </header>
+
+  <main>
+    <article class="pl" aria-labelledby="pl-title">
+      <header class="pl-hero">
+        <nav class="crumbs" aria-label="Breadcrumb">{{crumbs}}</nav>
+        <div class="pl-head">
+          {{icon}}
+          <div>
+            <h1 id="pl-title">{{name}}</h1>
+            <p class="pl-kind">{{kind}}</p>
+          </div>
+        </div>
+        <div class="pl-intro">
+          <p class="lede">{{summary}}</p>
+          <div>
+            {{facts}}
+            <p class="pl-actions"><a class="button" data-download="auto" href="/download"><span>Get Dashledge for <span class="os-name">Mac</span></span></a>{{source}}</p>
+          </div>
+        </div>
+      </header>
+
+      {{shots}}
+
+      <div class="pl-body">
+{{body}}
+      </div>
+    </article>
+
+    {{more}}
+
+    <section class="get" aria-labelledby="get-title">
+      <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
+      <h2 id="get-title"><a data-download="auto" href="/download">Download for&nbsp;<span class="os-name">Mac</span></a></h2>
+      <p>{{getText}}</p>
+      <p class="get-alts"><span class="get-alt">Also for <a data-download href="/download">Mac</a> · <a data-download="windows" href="/download/windows">Windows</a> · <a data-download="linux" href="/download/linux">Linux (AppImage)</a> · <a data-download="deb" href="/download/deb">Linux (.deb)</a></span></p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <svg class="wordmark" viewBox="0 0 1410 300" aria-hidden="true"><use href="/brand/wordmark.svg#w"/></svg>
+    <p>Dashledge is an independent project, not affiliated with or endorsed by CORSAIR or Apple. CORSAIR, iCUE and XENEON EDGE are trademarks of CORSAIR. {{trademark}} The preview shows the plugin’s own view with demo data.</p>
+    <p><a href="/">Home</a> · <a href="/plugins">Plugin Directory</a> · <a href="/xeneon-edge-mac">XENEON EDGE on Mac</a> · <a href="/xeneon-edge-windows">on Windows</a> · <a href="/xeneon-edge-linux">on Linux</a> · <a href="/setup">Set up Dashledge</a> · <a href="/mac-desktop-widgets">Desktop widgets</a> · <a href="/docs">Build a plugin</a></p>
+  </footer>
+</body>
+</html>
