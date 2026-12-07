@@ -175,7 +175,7 @@
       "destination": "/api/download"
     },
     {
-      "source": "/download/:os(windows|linux|deb|rpm|mac)",
+      "source": "/download/:os(windows|linux|deb|rpm|mac|windows-arm|linux-arm|deb-arm|rpm-arm)",
       "destination": "/api/download?os=:os"
     },
     {

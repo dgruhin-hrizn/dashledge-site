@@ -62,7 +62,7 @@
             <p class="lede"><b>Dashledge runs on Windows, free.</b> It turns the 14.5-inch, 2560 by 720 touchscreen into pages of live widgets you swipe between: your PC’s CPU, memory, disk and network, the weather, your servers, cameras and media, and plugins from the <a href="/plugins">Plugin Directory</a>. Here’s how to install it, get past SmartScreen, send touch to the EDGE and keep the taskbar off it.</p>
             <ul class="facts-row" aria-label="Before you start">
               <li><b>10</b><span>minutes</span></li>
-              <li><b>x64</b><span>64-bit Intel or AMD</span></li>
+              <li><b>x64 · Arm</b><span>Intel, AMD or Arm PCs</span></li>
               <li><b>$0</b><span>open source</span></li>
             </ul>
           </div>
@@ -150,13 +150,14 @@
             <p class="chapter-num" aria-hidden="true">02</p>
             <h2 id="install-title">Install Dashledge</h2>
             <ol class="steps">
-              <li><b>Download the installer.</b> <a data-download="windows" href="/download/windows">Download for Windows</a> gets <code>Dashledge-v&lt;version&gt;-windows-x64-setup.exe</code> from the <a href="https://github.com/dgruhin-hrizn/dashledge/releases/latest">latest release</a>. It runs on 64-bit Intel and AMD PCs, and Windows on Arm runs it too.</li>
+              <li><b>Download the installer.</b> <a data-download="windows" href="/download/windows">Download for Windows</a> gets <code>Dashledge-v&lt;version&gt;-windows-x64-setup.exe</code> from the <a href="https://github.com/dgruhin-hrizn/dashledge/releases/latest">latest release</a>, for 64-bit Intel and AMD PCs. On an Arm PC, such as one with a Snapdragon chip, <a data-download="windows-arm" href="/download/windows-arm">download the Arm installer</a>, <code>Dashledge-v&lt;version&gt;-windows-arm64-setup.exe</code>, instead. A copy of the x64 build on an Arm PC moves to the Arm build at its next update.</li>
               <li><b>Run it, past SmartScreen.</b> The installer isn’t code-signed yet, so the first time Windows says <b>Windows protected your PC</b>. Choose <b>More info</b>, then <b>Run anyway</b>.</li>
-              <li><b>Find it in the tray.</b> Dashledge lives in the system tray, by the clock. Click its icon to open Settings.</li>
+              <li><b>Find it beside the clock.</b> Dashledge’s icon sits beside the clock. Click it to open Settings. Opening Dashledge again from Start brings Settings back too.</li>
             </ol>
             <figure class="settings-shot narrow"><img src="/guide/windows-smartscreen.jpg" width="760" height="640" alt="Windows SmartScreen saying Windows protected your PC, for the Dashledge installer from an unknown publisher, with Run anyway and Don’t run" loading="lazy" decoding="async"><figcaption>After <b>More info</b>, SmartScreen names the installer and offers <b>Run anyway</b>.</figcaption></figure>
             <aside class="tip"><b>Smart App Control on?</b> On a PC with <b>Smart App Control</b> turned on, Windows blocks unsigned apps without offering <b>Run anyway</b>, so the installer won’t start until the installer is signed or Smart App Control is off.</aside>
-            <aside class="tip"><b>Check the download.</b> Each file has a <code>.sha256</code> file beside it on the release page. In PowerShell, run <code>Get-FileHash Dashledge-v&lt;version&gt;-windows-x64-setup.exe</code> and compare the hash with the one in the <code>.sha256</code> file.</aside>
+            <aside class="tip"><b>Check the download.</b> Each file has a <code>.sha256</code> file beside it on the release page. In PowerShell, run <code>Get-FileHash Dashledge-v&lt;version&gt;-windows-x64-setup.exe</code> (or the <code>windows-arm64</code> file’s name) and compare the hash with the one in the <code>.sha256</code> file.</aside>
+            <aside class="tip"><b>Start it with Windows.</b> Turn on <b>Start with Windows</b> in <b>Settings › Updates &amp; about</b>, or in the menu of Dashledge’s icon, and Dashledge opens when you sign in and waits for the EDGE.</aside>
           </section>
 
           <section class="chapter" id="on-the-edge" aria-labelledby="edge-title">
@@ -241,7 +242,7 @@
       <section class="glance" id="good-to-know" aria-labelledby="specs-title">
         <h2 id="specs-title">Good to know</h2>
         <dl class="glance-grid">
-          <div><dt>Windows</dt><dd><b>x64</b><span>64-bit Intel or AMD. Windows on Arm runs the x64 build.</span></dd></div>
+          <div><dt>Windows</dt><dd><b>x64 or Arm</b><span>64-bit Intel or AMD, or Arm, each with its own installer</span></dd></div>
           <div><dt>Touch</dt><dd><b>System</b><span>The EDGE stays Windows’ touchscreen; <b>Set up touch</b> maps it</span></dd></div>
           <div><dt>Saved keys</dt><dd><b>Credential Manager</b><span>Holds the key to Dashledge’s encrypted vault. Widgets never see your credentials.</span></dd></div>
           <div><dt>Updates</dt><!-- since 0.41.0 --><dd><b>Automatic</b><span>Dashledge installs new versions in the background, with no admin prompt</span></dd><!-- else --><dd><b>Offered</b><span>Dashledge checks for new versions and opens the release page with the new installer</span></dd><!-- /since --></div>
@@ -296,7 +297,7 @@
         <div class="qa-list">
           <div class="qa">
             <h3>Does Dashledge run on Windows?</h3>
-            <p>Yes, on 64-bit Intel and AMD PCs, and Windows on Arm runs the same x64 build. Download the installer from the <a href="https://github.com/dgruhin-hrizn/dashledge/releases/latest">latest release</a>.</p>
+            <p>Yes, on 64-bit Intel and AMD PCs and on Arm PCs, each with its own installer. Download it from the <a href="https://github.com/dgruhin-hrizn/dashledge/releases/latest">latest release</a>.</p>
           </div>
           <div class="qa">
             <h3>Is Dashledge an iCUE alternative for the XENEON EDGE?</h3>
@@ -351,7 +352,7 @@
     <section class="get" aria-labelledby="get-title">
       <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
       <h2 id="get-title"><a data-download="windows" href="/download/windows">Download for&nbsp;Windows</a></h2>
-      <p>Free and open source. Needs a 64-bit Intel or AMD PC, and works with the XENEON EDGE or another USB touch monitor. Questions? See the <a href="/#faq">FAQ</a> or <a href="https://github.com/dgruhin-hrizn/dashledge/issues">ask on GitHub</a>.</p>
+      <p>Free and open source. Needs a 64-bit Intel, AMD or Arm PC, and works with the XENEON EDGE or another USB touch monitor. Questions? See the <a href="/#faq">FAQ</a> or <a href="https://github.com/dgruhin-hrizn/dashledge/issues">ask on GitHub</a>.</p>
       <p class="get-alts"><a class="get-alt" data-download="mac" href="/download">Mac</a> <a class="get-alt" data-download="linux" href="/download/linux">Linux (AppImage)</a> <a class="get-alt" data-download="deb" href="/download/deb">Linux (.deb)</a><!-- since 0.41.0 --> <a class="get-alt" data-download="rpm" href="/download/rpm">Linux (.rpm)</a><!-- else --><!-- /since --></p>
     </section>
   </main>

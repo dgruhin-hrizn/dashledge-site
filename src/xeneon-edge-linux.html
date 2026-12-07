@@ -62,7 +62,7 @@
             <p class="lede"><b>Yes, the XENEON EDGE works on Linux.</b> Your desktop shows the 14.5-inch, 2560 by 720 touchscreen as another display. Dashledge, free and open source, fills it with pages of live widgets you swipe between, and takes its touch panel over so taps land on the EDGE whatever your desktop does with it. Here’s how to install it, give it the touch panel, and get the most from Wayland and X11.</p>
             <ul class="facts-row" aria-label="Before you start">
               <li><b>10</b><span>minutes</span></li>
-              <!-- since 0.41.0 --><li><b>x86-64</b><span>AppImage, .deb or .rpm</span></li><!-- else --><li><b>x86-64</b><span>AppImage or .deb</span></li><!-- /since -->
+              <li><b>x86-64 · Arm</b><span>AppImage, .deb or .rpm</span></li>
               <li><b>$0</b><span>open source</span></li>
             </ul>
           </div>
@@ -126,7 +126,8 @@
           <section class="chapter" id="install" aria-labelledby="install-title">
             <p class="chapter-num" aria-hidden="true">02</p>
             <h2 id="install-title">Install Dashledge</h2>
-            <p class="chapter-lede">Each release has an AppImage, which runs on most 64-bit distributions, <!-- since 0.41.0 -->a <code>.deb</code> for Debian, Ubuntu and their relatives, and an <code>.rpm</code> for Fedora, RHEL and openSUSE. All three are on the<!-- else -->and a <code>.deb</code> for Debian, Ubuntu and their relatives. Both are on the<!-- /since --> <a href="https://github.com/dgruhin-hrizn/dashledge/releases/latest">latest release</a> page.</p>
+            <p class="chapter-lede">Each release has an AppImage, which runs on most 64-bit distributions, <!-- since 0.41.0 -->a <code>.deb</code> for Debian, Ubuntu and their relatives, and an <code>.rpm</code> for Fedora, RHEL and openSUSE. All three are on the<!-- else -->and a <code>.deb</code> for Debian, Ubuntu and their relatives. Both are on the<!-- /since --> <a href="https://github.com/dgruhin-hrizn/dashledge/releases/latest">latest release</a> page, built for 64-bit Intel and AMD (<code>linux-x64</code>) and for Arm (<code>linux-arm64</code>).</p>
+            <aside class="tip"><b>On an Arm computer?</b> Get the Arm <a data-download="deb-arm" href="/download/deb-arm">.deb</a>, <a data-download="rpm-arm" href="/download/rpm-arm">.rpm</a> or <a data-download="linux-arm" href="/download/linux-arm">AppImage</a>. Their names end in <code>linux-arm64</code> instead of <code>linux-x64</code>; the commands below are otherwise the same.</aside>
             <h3>The .deb (Debian, Ubuntu, Pop!_OS, Mint)</h3>
             <p><a data-download="deb" href="/download/deb">Download the .deb</a>, then install it with apt. It also installs the udev rule that gives you the EDGE’s touch panel.</p>
             <!-- since 0.41.0 --><div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>sudo apt install ./Dashledge-v&lt;version&gt;-linux-x64.deb</code></pre></div>
@@ -139,6 +140,7 @@
             <div class="code-block"><div class="code-head"><span>Terminal</span><button class="copy" type="button">Copy</button></div><pre><code>chmod +x Dashledge-v&lt;version&gt;-linux-x64.AppImage
 ./Dashledge-v&lt;version&gt;-linux-x64.AppImage</code></pre></div>
             <aside class="tip"><b>Check the download.</b> Each file has a <code>.sha256</code> file beside it. Keep them in the same folder and run <code>sha256sum -c Dashledge-v&lt;version&gt;-linux-x64.AppImage.sha256</code>, <!-- since 0.41.0 -->or the same with the <code>.deb</code>’s or <code>.rpm</code>’s file.<!-- else -->or the same with the <code>.deb</code>’s file.<!-- /since --></aside>
+            <aside class="tip"><b>Start it when you sign in.</b> Turn on <b>Start at Login</b> in <b>Settings › Updates &amp; about</b>, or in the menu of Dashledge’s icon in the system tray, and Dashledge opens when you sign in and waits for the EDGE.</aside>
             <aside class="tip"><b>The keyring.</b> Saved connections need the Secret Service, which GNOME Keyring and KWallet provide. It holds the key to Dashledge’s encrypted vault. If the keyring isn’t running or declines access, start it and choose <b>Unlock connections</b> in <b>Settings › Connections</b>.</aside>
           </section>
 
@@ -227,7 +229,7 @@
       <section class="glance" id="good-to-know" aria-labelledby="specs-title">
         <h2 id="specs-title">Good to know</h2>
         <dl class="glance-grid">
-          <div><dt>Computers</dt><dd><b>x86-64</b><!-- since 0.41.0 --><span>64-bit Intel or AMD, as an AppImage, a .deb or an .rpm</span><!-- else --><span>64-bit Intel or AMD, as an AppImage or a .deb</span><!-- /since --></dd></div>
+          <div><dt>Computers</dt><dd><b>x86-64 or Arm</b><span>64-bit Intel, AMD or Arm, as an AppImage, a .deb or an .rpm</span></dd></div>
           <div><dt>Touch</dt><dd><b>Direct</b><span>Read from the panel, with a udev rule for access</span></dd></div>
           <div><dt>Saved keys</dt><dd><b>Secret Service</b><span>GNOME Keyring or KWallet holds the key to the encrypted vault</span></dd></div>
           <div><dt>Updates</dt><!-- since 0.41.0 --><dd><b>Automatic</b><span>Dashledge installs new versions itself. The .deb and .rpm ask for your password</span></dd><!-- else --><dd><b>Offered</b><span>Dashledge checks for new versions and opens the release page with the new package</span></dd><!-- /since --></div>
@@ -290,7 +292,7 @@
           </div>
           <div class="qa">
             <h3>Which distributions does it run on?</h3>
-            <!-- since 0.41.0 --><p>Any 64-bit Intel or AMD distribution. Use the <code>.deb</code> on Debian, Ubuntu, Pop!_OS and Mint, the <code>.rpm</code> with dnf on Fedora and RHEL or with zypper on openSUSE, and the AppImage everywhere else.</p><!-- else --><p>The AppImage runs on 64-bit Intel and AMD distributions, and the <code>.deb</code> installs on Debian, Ubuntu and their relatives.</p><!-- /since -->
+            <!-- since 0.41.0 --><p>Any 64-bit Intel, AMD or Arm distribution. Use the <code>.deb</code> on Debian, Ubuntu, Pop!_OS and Mint, the <code>.rpm</code> with dnf on Fedora and RHEL or with zypper on openSUSE, and the AppImage everywhere else.</p><!-- else --><p>The AppImage runs on 64-bit Intel and AMD distributions, and the <code>.deb</code> installs on Debian, Ubuntu and their relatives.</p><!-- /since -->
           </div>
           <div class="qa">
             <h3>Do I need a driver for touch?</h3>
@@ -337,7 +339,7 @@
     <section class="get" aria-labelledby="get-title">
       <img src="/brand/dashledge-icon.svg" width="96" height="96" alt="">
       <h2 id="get-title"><a data-download="linux" href="/download/linux">Download for&nbsp;Linux</a></h2>
-      <p>Free and open source. Needs a 64-bit Intel or AMD computer, and works with the XENEON EDGE or another USB touch monitor. Questions? See the <a href="/#faq">FAQ</a> or <a href="https://github.com/dgruhin-hrizn/dashledge/issues">ask on GitHub</a>.</p>
+      <p>Free and open source. Needs a 64-bit Intel, AMD or Arm computer, and works with the XENEON EDGE or another USB touch monitor. Questions? See the <a href="/#faq">FAQ</a> or <a href="https://github.com/dgruhin-hrizn/dashledge/issues">ask on GitHub</a>.</p>
       <p class="get-alts"><a class="get-alt" data-download="deb" href="/download/deb">Linux (.deb)</a><!-- since 0.41.0 --> <a class="get-alt" data-download="rpm" href="/download/rpm">Linux (.rpm)</a><!-- else --><!-- /since --> <a class="get-alt" data-download="mac" href="/download">Mac</a> <a class="get-alt" data-download="windows" href="/download/windows">Windows</a></p>
     </section>
   </main>
