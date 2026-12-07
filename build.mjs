@@ -571,8 +571,11 @@ const pageGuard = (where, html) => {
   // The widgets that come with Dashledge get a page where the site has one written for them,
   // src/widget-pages/<slug>.md, from the app's own code: front matter naming the widget's kind,
   // its one-line summary and its pictures ("src = caption; …"), then what it shows, its settings
-  // and, when it needs one, how to connect it ("## Connect …"). One whose kind the release no
-  // longer has stops the build, so a page never outlives its widget.
+  // and, when it needs one, how to connect it ("## Connect …").
+  // A built-in widget that moves to a first-party plugin keeps its address: while the release
+  // still ships the widget, the plugin's page takes /plugins/<slug> and the widget links to it;
+  // once the release drops the widget, its page is skipped with a warning. Neither stops a
+  // release rebuild, so delete the .md when you see the warning.
   const widgetDir = join(here, 'src/widget-pages');
   const written = (await readdir(widgetDir).catch(() => [])).filter(f => f.endsWith('.md')).sort();
   const ours = markdown({firstParty: true, homepage: SITE + '/'});
@@ -582,9 +585,15 @@ const pageGuard = (where, html) => {
     const [, front, text] = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) || [];
     if (!front) throw new Error(`Widget pages: ${f} has no front matter`);
     const meta = Object.fromEntries(front.split('\n').map(line => line.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map(([, k, v]) => [k, v.trim()]));
-    const b = bundled.find(w => w.kind === meta.kind);
-    if (!b) throw new Error(`Widget pages: ${f} is for "${meta.kind}", which Dashledge ${appVersion} doesn't ship`);
     const slug = f.replace(/\.md$/, '');
+    const b = bundled.find(w => w.kind === meta.kind);
+    if (!b) { console.warn(`Widget pages: skipped ${f}: Dashledge ${appVersion} no longer ships "${meta.kind}". Delete it.`); continue; }
+    const plugin = all.find(l => l.slug === slug && l.firstParty);
+    if (plugin) {
+      console.warn(`Widget pages: skipped ${f}: ${plugin.id} has /plugins/${slug} now`);
+      b.page = `/plugins/${slug}`;
+      continue;
+    }
     claim(slug, `the ${b.title} widget`);
     const shots = (meta.images || '').split(';').map(x => x.trim()).filter(Boolean).map(x => x.split('=').map(y => y.trim()));
     for (const [src] of shots) await stat(join(out, src)).catch(() => { throw new Error(`Widget pages: ${f} shows ${src}, which isn't on the site`); });
