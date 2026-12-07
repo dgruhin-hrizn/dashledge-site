@@ -38,12 +38,12 @@ document.documentElement.dataset.os = OS;
 // dataLayer. Pushing without it loaded is harmless.
 window.dataLayer = window.dataLayer || [];
 const track = (event, data) => window.dataLayer.push({event, ...data});
+const downloadLocation = link => link.closest('.masthead') ? 'masthead' : link.closest('.toc') ? 'toc'
+  : link.closest('section')?.classList[0] || 'page';
 document.addEventListener('click', e => {
   const link = e.target.closest('a[data-download]');
   if (!link) return;
-  const where = link.closest('.masthead') ? 'masthead' : link.closest('.toc') ? 'toc'
-    : link.closest('section')?.classList[0] || 'page';
-  track('download_click', {download_location: where, download_os: osOf(link), download_outcome: touchDevice ? 'device_note' : 'download'});
+  track('download_click', {download_location: downloadLocation(link), download_os: osOf(link), download_outcome: touchDevice ? 'device_note' : 'download'});
 }, true);
 // Links to GitHub: the app's repository, its releases and the plugins' source.
 document.addEventListener('click', e => {
@@ -141,8 +141,22 @@ document.addEventListener('click', e => { if (!e.target.closest('.masthead .mm')
 masthead?.addEventListener('click', e => { if (e.target.closest('.mm-links a')) openGroup(null, false); });
 wide.addEventListener('change', () => openGroup(null, false));
 
-// Download notice
-let note;
+// On phones and tablets a Download link reads "Send to my computer", and any download link opens a sheet that gets
+// the link to the visitor's computer: by email to themselves, through the share sheet (AirDrop,
+// Messages) or the clipboard. Nothing is sent to us; the email opens in their own mail app.
+const HANDOFF_URL = 'https://dashledge.com/?utm_source=phone_handoff&utm_medium=';
+if (touchDevice) {
+  // Links for one system keep their names; the generic ones name none, since the link goes to
+  // whichever computer they open it on.
+  for (const link of document.querySelectorAll('a[data-download="auto"]')) {
+    for (const n of link.querySelectorAll('.os-name, svg.os-icon')) n.remove();
+    const text = [...link.childNodes].reverse().find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+    const label = link.closest('.masthead') ? 'Send to computer' : 'Send to my computer';
+    if (text) text.textContent = text.textContent.replace(/\S[\s\S]*\S|\S/, label);
+    else link.textContent = label;
+  }
+}
+let note, opener, openerWhere = 'page';
 function macNote() {
   if (note) return note;
   note = document.createElement('div');
@@ -154,38 +168,48 @@ function macNote() {
   const title = document.createElement('p');
   title.id = 'mac-note-title';
   title.className = 'mac-note-title';
-  title.textContent = 'Download it on your computer';
+  title.textContent = 'Get Dashledge on your computer';
   const body = document.createElement('p');
-  body.textContent = 'Dashledge runs on Macs with Apple silicon and on Windows and Linux PCs. Open dashledge.com on your computer to download it.';
+  body.textContent = 'Dashledge runs on Macs with Apple silicon and on Windows and Linux PCs. Send yourself the link and download it when you\u2019re at your computer.';
+
+  const button = (text, cls = 'button light') => {
+    const b = document.createElement(text.href ? 'a' : 'button');
+    if (text.href) { b.href = text.href; b.textContent = text.label; } else { b.type = 'button'; b.textContent = text; }
+    b.className = cls;
+    return b;
+  };
+  const handoff = method => track('device_note_share', {share_method: method, download_location: openerWhere});
 
   const actions = document.createElement('div');
   actions.className = 'mac-note-actions';
-  const send = document.createElement('button');
-  send.type = 'button';
-  send.className = 'button light';
-  const canShare = typeof navigator.share === 'function';
-  send.textContent = canShare ? 'Send the link' : 'Copy the link';
-  send.addEventListener('click', async () => {
-    const url = 'https://dashledge.com/';
-    try {
-      track('device_note_share', {share_method: canShare ? 'share_sheet' : 'copy'});
-      if (canShare) await navigator.share({title: 'Dashledge', url});
-      else { await navigator.clipboard.writeText(url); send.textContent = 'Link copied'; }
-    } catch { /* The share sheet was dismissed. */ }
+  const subject = 'Dashledge for my computer';
+  const mailBody = `Download Dashledge on your computer: ${HANDOFF_URL}email\n\nFree and open source, for Macs with Apple silicon and for Windows and Linux PCs.`;
+  const email = button({href: `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(mailBody)}`, label: 'Email me the link'});
+  email.addEventListener('click', () => handoff('email'));
+  actions.append(email);
+
+  if (typeof navigator.share === 'function') {
+    const share = button('Share\u2026', 'button ghost');
+    share.addEventListener('click', async () => {
+      handoff('share_sheet');
+      try { await navigator.share({title: subject, url: `${HANDOFF_URL}share`}); } catch { /* The share sheet was dismissed. */ }
+    });
+    actions.append(share);
+  }
+  const copy = button('Copy link', 'button ghost');
+  copy.addEventListener('click', async () => {
+    handoff('copy');
+    try { await navigator.clipboard.writeText(`${HANDOFF_URL}copy`); copy.textContent = 'Link copied'; } catch {}
   });
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.className = 'button ghost';
-  close.textContent = 'Close';
+  const close = button('Close', 'button ghost');
   close.addEventListener('click', () => hide());
-  actions.append(send, close);
+  actions.append(copy, close);
 
   note.append(title, body, actions);
   document.body.append(note);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !note.hidden) hide(); });
   return note;
 }
-let opener;
 function hide() {
   note.hidden = true;
   opener?.focus();
@@ -197,9 +221,10 @@ if (touchDevice) {
     if (!link) return;
     e.preventDefault();
     opener = link;
+    openerWhere = downloadLocation(link);
     const n = macNote();
     n.hidden = false;
-    n.querySelector('button').focus();
+    n.querySelector('a, button').focus();
   });
 }
 
