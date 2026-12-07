@@ -271,6 +271,12 @@ const pluginListings = [];
     // The page's script needs neither the README nor the connection text: they're on each plugin's page.
     await writeFile(file, JSON.stringify(listings.map(({readme, connection, ...l}) => l), null, 2));
   } catch {}
+  // Production never ships without them: a site with no Plugin Directory and every /plugins/<slug>
+  // gone is worse than the one already live, which a failed build leaves in place. GitHub's
+  // anonymous rate limit is the usual cause; the project's GITHUB_TOKEN lifts it.
+  if (process.env.VERCEL_ENV === 'production' && !pluginListings.length) {
+    throw new Error(`Plugin Directory: no listings, so production keeps the site already live. Check GITHUB_TOKEN${process.env.GITHUB_TOKEN ? '' : ' (not set)'}, then redeploy.`);
+  }
 }
 
 // 6. Search and sharing: JSON-LD on each page, the Plugin Directory list rendered into its HTML (the
