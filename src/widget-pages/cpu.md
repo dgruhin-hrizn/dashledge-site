@@ -16,6 +16,6 @@ Your computer’s processor load, live on the EDGE. Dashledge reads it itself, a
 
 Each placement keeps its own.
 
-- **Look:** Family (the default), Orbit or Console, picked from a small sample of each. Family matches Dashledge’s Proxmox and Unraid widgets; Orbit puts 90 seconds of history around a ring with now at 12 o’clock; Console is monospace telemetry with block histograms.
+- **Look:** Family (the default), Orbit or Console, picked from a small sample of each. Family matches Dashledge’s Proxmox and Unraid plugins; Orbit puts 90 seconds of history around a ring with now at 12 o’clock; Console is monospace telemetry with block histograms.
 - **Refresh:** Live (every second), 2, 5 (the default), 10 or 30 seconds. Readings are still taken every second, and the load is averaged over the refresh, so a slow refresh doesn’t miss a spike.
 - **Colors:** the placement’s primary and accent colors.
