@@ -33,7 +33,7 @@ const slug = v => String(v || '').toLowerCase().normalize('NFKD').replace(/[^a-z
 const aliases = {music: 'spotify', nowplaying: 'spotify', player: 'spotify', metrics: 'system', instruments: 'system',
   mac: 'system', stats: 'system', ai: 'plans', claude: 'plans', codex: 'plans', aiplans: 'plans', llm: 'omlx',
   mail: 'desk', calendar: 'desk', email: 'desk', mailcalendar: 'desk', stocks: 'markets', marketwatch: 'markets',
-  todo: 'today', tasks: 'today', nas: 'unraid', server: 'unraid', homelab: 'proxmox', vm: 'proxmox', vms: 'proxmox',
+  todo: 'today', tasks: 'today', nas: 'unraid', server: 'unraid', homelab: 'unraid',
   render: 'comfy', media: 'emby', movies: 'emby', tv: 'emby'};
 function pageFor(value) {
   const want = slug(value);
@@ -161,9 +161,8 @@ const rows = [
   ['today', 'Reminders & Shortcuts', 'Tick off reminders with a fingertip and run Mac Shortcuts from big buttons. On the Mac.', icon('reminders')],
   ['markets', 'Market Watch', 'Real-time trades for the US stocks and ETFs you follow, before and after the bell.', '/app/widget-icons/markets.svg'],
   ['unraid', 'Unraid', 'Array health, disk temperatures, storage activity and your containers.', icon('unraid')],
-  ['proxmox', 'Proxmox', 'Cluster nodes, virtual machines and guest GPU telemetry.', icon('proxmox')],
   ['comfy', 'ComfyUI', 'Render queues, worker load and your newest images as they finish.', icon('comfy')],
-  ['emby', 'Emby', 'Who’s watching what, at what bitrate, on which screen, with playback controls.', icon('emby')],
+  ['emby', 'Emby', 'Who’s watching what, at what bitrate, on which screen, and how each stream plays.', icon('emby')],
 ];
 const index = $('#cards');
 index.replaceChildren(); // The build prerenders the list for crawlers; draw it again with icons.
